@@ -279,7 +279,7 @@ Bagno~Bathroom~Salle de bain~Bad
 Bagnetto~Small bathroom~Salle d'eau~Gästebad
 Lavanderia / bagnetto~Laundry / small bathroom~Buanderie / salle d'eau~Waschraum / Gästebad
 Vespa~Scooter~Scooter~Roller
-Garage~Garage~Garage~Garage
+Palestra~Gym~Salle de sport~Fitnessraum
 Piante~Plants~Plantes~Pflanzen
 Ingresso~Entrance~Entrée~Eingang
 Ripostiglio~Storage~Débarras~Abstellraum
