@@ -1,0 +1,3 @@
+
+body[data-col="robot-dark"]{--bg:#1B1C1E;--bg0:#1B1C1E00;--card:#2B2C2F;--ink:#F4F4F1;--mut:#9E9FA3;--line:#38393D;--deep:#8A7410;--on:#F5C518;--soft:#F5C51866;--halo:#F5C51840;--heat:#F5C518;--heatbg:#4A4118;--t1:#F8DC73;--t2:#F5C518;--h1:#B5CBE0;--h2:#8FB0CF;--w1:#A0A1A6;--w2:#6F7075;--l1:#FBE9A1;--l2:#F5C518;--lit:#5A4F1C;--onink:#16130a}
+body[data-col="robot-dark"] .hero::after{opacity:.4}

@@ -1,0 +1,271 @@
+{
+ "v": 3,
+ "temi": [
+  {
+   "id": "clay",
+   "label": "Argilla Soft",
+   "css": "argilla.css",
+   "stile": false,
+   "pal": [
+    [
+     "clay",
+     "Argilla Soft",
+     "#FF8FA3",
+     "#FDEFE6",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "aurora",
+   "label": "Aurora Vetro",
+   "css": "aurora.css",
+   "stile": false,
+   "pal": [
+    [
+     "aurora",
+     "Aurora Vetro",
+     "#9B8CFF",
+     "#14122B",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bento-chiaro",
+   "label": "Bento Chiaro",
+   "css": "bento-chiaro.css",
+   "stile": true,
+   "pal": [
+    [
+     "bento-chiaro",
+     "Bento Chiaro",
+     "#FF6A3D",
+     "#F1EFE8",
+     0
+    ]
+   ],
+   "look": {
+    "pal": "bento-chiaro",
+    "sty": "bento-chiaro"
+   }
+  },
+  {
+   "id": "domus-taupe",
+   "label": "Domus Taupe",
+   "css": "domus-taupe.css",
+   "stile": true,
+   "pal": [
+    [
+     "domus-taupe",
+     "Domus Taupe",
+     "#B7F36B",
+     "#2B2623",
+     1
+    ]
+   ],
+   "look": {
+    "pal": "domus-taupe",
+    "sty": "domus-taupe"
+   }
+  },
+  {
+   "id": "ebano-oro",
+   "label": "Ebano Oro",
+   "css": "ebano-oro.css",
+   "stile": true,
+   "pal": [
+    [
+     "ebano-oro",
+     "Ebano Oro",
+     "#D9A441",
+     "#17181A",
+     1
+    ]
+   ],
+   "look": {
+    "pal": "ebano-oro",
+    "sty": "ebano-oro"
+   }
+  },
+  {
+   "id": "gradiente-fresco",
+   "label": "Gradiente Fresco",
+   "css": "gradiente-fresco.css",
+   "stile": true,
+   "pal": [
+    [
+     "gradiente-fresco",
+     "Gradiente Fresco",
+     "#4C8DF6",
+     "#EDF2FA",
+     0
+    ]
+   ],
+   "look": {
+    "pal": "gradiente-fresco",
+    "sty": "gradiente-fresco"
+   }
+  },
+  {
+   "id": "lampo",
+   "label": "Lampo Netto",
+   "css": "lampo.css",
+   "stile": false,
+   "pal": [
+    [
+     "lampo",
+     "Lampo Netto",
+     "#FF5A1F",
+     "#FFEFE4",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "menta-capsula",
+   "label": "Menta Capsula",
+   "css": "menta-capsula.css",
+   "stile": true,
+   "pal": [
+    [
+     "menta-capsula",
+     "Menta Capsula",
+     "#6FA697",
+     "#E3E6E4",
+     0
+    ]
+   ],
+   "look": {
+    "pal": "menta-capsula",
+    "sty": "menta-capsula"
+   }
+  },
+  {
+   "id": "robot-dark",
+   "label": "Robot Scuro",
+   "css": "robot.css",
+   "stile": false,
+   "pal": [
+    [
+     "robot-dark",
+     "Robot Scuro",
+     "#F5C518",
+     "#1B1C1E",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "salvia-eco",
+   "label": "Salvia Eco",
+   "css": "salvia-eco.css",
+   "stile": true,
+   "pal": [
+    [
+     "salvia-eco",
+     "Salvia Eco",
+     "#5E8A6C",
+     "#E6EBE3",
+     0
+    ]
+   ],
+   "look": {
+    "pal": "salvia-eco",
+    "sty": "salvia-eco"
+   }
+  },
+  {
+   "id": "skeuo-viola",
+   "label": "Skeuo Viola",
+   "css": "skeuo-viola.css",
+   "stile": true,
+   "pal": [
+    [
+     "skeuo-viola",
+     "Skeuo Viola",
+     "#A87BFF",
+     "#17121F",
+     1
+    ]
+   ],
+   "look": {
+    "pal": "skeuo-viola",
+    "sty": "skeuo-viola"
+   }
+  },
+  {
+   "id": "sos-az",
+   "label": "Azzurro SOS",
+   "css": "sos.css",
+   "stile": true,
+   "pal": [
+    [
+     "sos-az",
+     "Azzurro SOS",
+     "#3B82D6",
+     "#EEF0F3",
+     0
+    ]
+   ],
+   "look": {
+    "pal": "sos-az",
+    "sty": "sos-az"
+   },
+   "js": "sos.js"
+  },
+  {
+   "id": "tokyo-night",
+   "label": "Notte Neon",
+   "css": "tokyo.css",
+   "stile": false,
+   "pal": [
+    [
+     "tokyo-night",
+     "Notte Neon",
+     "#7AA2F7",
+     "#1A1B26",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "utility-scuro",
+   "label": "Utility Scuro",
+   "css": "utility-scuro.css",
+   "stile": true,
+   "pal": [
+    [
+     "utility-scuro",
+     "Utility Scuro",
+     "#B6F24B",
+     "#0E1013",
+     1
+    ]
+   ],
+   "look": {
+    "pal": "utility-scuro",
+    "sty": "utility-scuro"
+   }
+  },
+  {
+   "id": "vetro-frost",
+   "label": "Vetro Frost",
+   "css": "vetro-frost.css",
+   "stile": true,
+   "pal": [
+    [
+     "vetro-frost",
+     "Vetro Frost",
+     "#5EE1E6",
+     "#0B1C26",
+     1
+    ]
+   ],
+   "look": {
+    "pal": "vetro-frost",
+    "sty": "vetro-frost"
+   }
+  }
+ ]
+}

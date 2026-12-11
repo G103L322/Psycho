@@ -1,0 +1,3 @@
+
+body[data-col="tokyo-night"]{--bg:#1A1B26;--bg0:#1A1B2600;--card:#24283B;--ink:#C0CAF5;--mut:#9AA5CE;--line:#3B4261;--deep:#485C8A;--on:#7AA2F7;--soft:#7AA2F766;--halo:#7AA2F740;--heat:#FF9E64;--heatbg:#544244;--t1:#FFC09A;--t2:#FF9E64;--h1:#A4DDFF;--h2:#7DCFFF;--w1:#8991B4;--w2:#7C86A9;--l1:#A9C3FA;--l2:#7AA2F7;--lit:#594A3B;--onink:#141a16}
+body[data-col="tokyo-night"] .hero::after{opacity:.4}

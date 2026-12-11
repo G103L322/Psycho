@@ -1,0 +1,3 @@
+
+body[data-col="clay"]{--bg:#FDEFE6;--bg0:#FDEFE600;--card:#FFF8F3;--ink:#4A3340;--mut:#A88C97;--line:#F3DCD2;--deep:#E0607A;--on:#FF8FA3;--soft:#FF8FA366;--halo:#FF8FA340;--heat:#FF9A55;--heatbg:#FFE4D0;--t1:#FF9A55cc;--t2:#FF9A55;--h1:#B6D8F2;--h2:#6FB1E0;--w1:#A88C97;--w2:#A88C97aa;--l1:#FFC23D66;--l2:#FFC23D;--lit:#FFE3E8;--onink:#ffffff}
+body[data-col="clay"] .hero::after{opacity:.35}

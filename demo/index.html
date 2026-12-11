@@ -1,25 +1,38 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Psycho — prova</title>
-<style>html,body{margin:0;height:100%}psycho-panel{height:100%!important}ha-icon{display:inline-block;width:var(--mdc-icon-size,22px);height:var(--mdc-icon-size,22px);vertical-align:middle}ha-icon svg{width:100%;height:100%;fill:currentColor}</style></head><body>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Psycho — casa di prova</title>
+<style>html,body{margin:0;height:100%}psycho-panel{display:block;height:100%!important}home-assistant{display:none}</style></head><body><home-assistant></home-assistant>
 <script type="module">
-import * as M from './mdi.js';
-customElements.define('ha-icon', class extends HTMLElement { static observedAttributes=['icon']; connectedCallback(){this.draw()} attributeChangedCallback(){this.draw()}
- draw(){ const k=(this.getAttribute('icon')||'').slice(4); this.innerHTML=`<svg viewBox="0 0 24 24"><path d="${M.I[k]||M.I.circle}"/></svg>`; this.style.display='inline-block'; this.style.width=this.style.height='var(--mdc-icon-size,22px)'; this.firstChild.style.cssText='width:100%;height:100%;fill:currentColor' } });
+// Casa inventata per provare Psycho senza Home Assistant. Servire la cartella del repository con un server web e aprire /demo/
+window.log=[];
+const now=new Date().toISOString(),S={};const add=(id,state,a={})=>S[id]={entity_id:id,state,attributes:a,last_changed:now,last_updated:now};
+add('light.lampada_salotto','on',{friendly_name:'Lampada',supported_color_modes:['color_temp','xy'],brightness:160,color_temp_kelvin:2700,rgb_color:[255,170,90]});
+add('light.piantana','on',{friendly_name:'Piantana',supported_color_modes:['brightness'],brightness:90});
+add('switch.faretti','off',{friendly_name:'Faretti'});
+add('sensor.salotto_temperatura','20.4',{device_class:'temperature',friendly_name:'Temperatura'});add('sensor.salotto_umidita','47',{device_class:'humidity',friendly_name:'Umidità'});
+add('climate.salotto','heat',{friendly_name:'Termostato',current_temperature:20.4,temperature:21.5,hvac_action:'heating',hvac_modes:['heat','off']});
+add('binary_sensor.finestra_balcone','on',{friendly_name:'Finestra balcone',device_class:'window'});
+add('light.abat_jour','off',{friendly_name:'Abat-jour',supported_color_modes:['brightness']});add('sensor.camera_temperatura','18.9',{device_class:'temperature',friendly_name:'Temperatura'});add('sensor.camera_umidita','55',{device_class:'humidity',friendly_name:'Umidità'});
+add('climate.camera','heat',{friendly_name:'Termostato',current_temperature:18.9,temperature:18,hvac_action:'idle',hvac_modes:['heat','off']});
+add('light.specchio','off',{friendly_name:'Specchio',supported_color_modes:['onoff']});add('sensor.bagno_temperatura','22.1',{device_class:'temperature',friendly_name:'Temperatura'});add('sensor.bagno_umidita','61',{device_class:'humidity',friendly_name:'Umidità'});
+add('switch.lavatrice_casa','on',{friendly_name:'Lavatrice'});add('sensor.lavatrice_watt','430',{unit_of_measurement:'W'});
+add('media_player.alexa_soggiorno','playing',{volume_level:.35,supported_features:21437,media_title:'Radio'});add('weather.forecast_home','cloudy',{temperature:7,humidity:74});
+add('media_player.tv','playing',{friendly_name:'TV',supported_features:21437});add('media_player.alexa_soggiorno','idle',{volume_level:.3});add('scene.cinema','x',{friendly_name:'Cinema'});add('cover.tenda','closed',{friendly_name:'Tenda'});add('switch.ventilatore_x','off',{friendly_name:'Ventilatore'});add('camera.ingresso','idle',{friendly_name:'Ingresso'});add('binary_sensor.ingresso_movimento','off');add('sensor.telefono_batteria','18',{device_class:'battery',unit_of_measurement:'%',friendly_name:'Telefono batteria'});
+const A={},E={};
+for(const [k,n,ids] of [['salotto','Salotto','light.lampada_salotto light.piantana switch.faretti sensor.salotto_temperatura sensor.salotto_umidita climate.salotto binary_sensor.finestra_balcone media_player.alexa_soggiorno media_player.tv'],
+['camera','Camera','light.abat_jour sensor.camera_temperatura sensor.camera_umidita climate.camera'],
+['bagno','Bagno','light.specchio sensor.bagno_temperatura sensor.bagno_umidita switch.lavatrice_casa']]){A[k]={area_id:k,name:n};for(const id of ids.split(' '))E[id]={entity_id:id,area_id:k}}
+for(const id in S)E[id]=E[id]||{entity_id:id,area_id:null};
+S['light.lampada_salotto'].attributes.friendly_name='Lampada';
+S['media_player.alexa_soggiorno'].attributes.friendly_name='Alexa';
+
+let saved=null;try{saved=JSON.parse(localStorage.getItem('psycho-demo'))}catch(e){}
+if(location.search.includes('guida'))saved=null;
+const ha=document.querySelector('home-assistant');
+const upd=(id,fn)=>{const o=S[id];if(!o)return;const n=JSON.parse(JSON.stringify(o));fn(n);n.last_updated=new Date(Date.now()+Math.random()).toISOString();S[id]=n};
+ha.hass={states:S,user:{name:'Anna',is_admin:true},entities:E,devices:{},areas:A,callService:async(d,s,x)=>{[].concat(x.entity_id||[]).forEach(e=>upd(e,n=>{
+ if(s==='toggle')n.state=n.state==='on'?'off':'on';else if(s==='turn_off')n.state='off';else if(s==='turn_on'){n.state='on';if(x.brightness_pct)n.attributes.brightness=x.brightness_pct*2.55}
+ else if(s==='set_temperature'){n.attributes.temperature=x.temperature;n.attributes.hvac_action=x.temperature>n.attributes.current_temperature?'heating':'idle'}
+ else if(s==='set_hvac_mode'){n.state=x.hvac_mode;n.attributes.hvac_action=x.hvac_mode==='off'?'off':'heating'}}))},callWS:async m=>{if(m.type==='psycho/get')return{config:saved};if(m.type==='psycho/save'){saved=m.config;try{localStorage.setItem('psycho-demo',JSON.stringify(saved))}catch(e){}}return{}},callApi:async(m,u)=>{const id=(u.match(/filter_entity_id=([\w.]+)/)||[])[1],c=id&&id.startsWith('climate.'),o=[];for(let i=96;i>=0;i--)o.push({entity_id:id,state:c?'heat':String((20+Math.sin(i/9)*1.4).toFixed(1)),last_changed:new Date(Date.now()-i*9e5).toISOString(),last_updated:new Date(Date.now()-i*9e5).toISOString(),attributes:c?{current_temperature:+(20+Math.sin(i/9)*1.4).toFixed(1),temperature:21,hvac_action:Math.sin(i/9)<0?'heating':'idle'}:{}});return[o]}};
+
 await import('../custom_components/psycho/frontend/psycho.js');
-const states={}, entities={}, areas={}; const now=new Date().toISOString();
-const add=(id,state,name,area,attr={})=>{states[id]={entity_id:id,state,attributes:{friendly_name:name,...attr},last_changed:now,last_updated:now};entities[id]={entity_id:id,area_id:area||null}};
-const A=[['sog','Soggiorno',21.4,48,1,1],['cuc','Cucina',20.8,52,0,0],['cam','Camera',19.2,55,0,0],['ct','Cameretta',20.1,50,1,0],['bag','Bagno',22.3,63,0,1],['ing','Ingresso',19.8,47,0,0]];
-for(const [k,n,t,h,l,heat] of A){areas[k]={area_id:k,name:n};
- add('light.'+k,l?'on':'off','Lampada '+n,k,{supported_color_modes:['brightness'],brightness:l?180:null});
- add('sensor.t_'+k,String(t),'Temperatura '+n,k,{device_class:'temperature'});add('sensor.h_'+k,String(h),'Umidità '+n,k,{device_class:'humidity'});
- if(k!=='ing')add('climate.'+k,'heat','Termostato '+n,k,{current_temperature:t,temperature:heat?21.5:19,hvac_action:heat?'heating':'idle',hvac_modes:['off','heat'],target_temp_step:.5});}
-add('switch.tv','off','Presa TV','sog');add('binary_sensor.f_cuc','on','Finestra Cucina','cuc',{device_class:'window'});add('binary_sensor.p_ing','off','Porta Ingresso','ing',{device_class:'door'});
-add('weather.casa','cloudy','Meteo',null,{temperature:6.5});add('person.anna','home','Anna',null);add('person.luca','not_home','Luca',null);
-add('alarm_control_panel.casa','disarmed','Allarme',null);add('vacuum.robot','docked','Robot',null);add('sensor.bat','14','Batteria porta',null,{device_class:'battery',unit_of_measurement:'%'});
-const p=document.createElement('psycho-panel'); const q=new URLSearchParams(location.search);
-let saved=null; try{saved=JSON.parse(localStorage.getItem('psycho-demo'))}catch(e){}
-if(q.has('guida'))saved=null;
-const hass={states,entities,devices:{},areas,user:{name:'Anna',is_admin:true},hassUrl:u=>u,formatEntityState:s=>s.state,
- async callWS(m){ if(m.type==='psycho/get')return {config:saved}; if(m.type==='psycho/save'){saved=m.config;try{localStorage.setItem('psycho-demo',JSON.stringify(saved))}catch(e){}} return {} },
- async callService(d,s,data){ for(const id of [].concat(data.entity_id)){const st=states[id]; if(!st)continue; if(s==='turn_on'){st.state='on'; if(data.brightness_pct)st.attributes.brightness=data.brightness_pct*2.55; else if(d!=='climate'&&id.startsWith('light.'))st.attributes.brightness=180} if(s==='turn_off')st.state='off'; if(s==='set_temperature'){st.attributes.temperature=data.temperature; st.attributes.hvac_action=data.temperature>st.attributes.current_temperature?'heating':'idle'} if(s==='set_hvac_mode')st.state=data.hvac_mode; st.last_updated=new Date().toISOString()+Math.random()} setTimeout(()=>p.hass={...hass},60) }};
-window.hass=hass; document.body.appendChild(p); p.hass=hass; p.narrow=false;
+const p=document.createElement('psycho-panel');document.body.appendChild(p);p.hass=ha.hass;p.narrow=false;
 </script></body></html>

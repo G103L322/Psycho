@@ -1,0 +1,3 @@
+
+body[data-col="lampo"]{--bg:#FFEFE4;--bg0:#FFEFE400;--card:#FFFFFF;--ink:#3A1A0C;--mut:#8F6C59;--line:#F6DAC6;--deep:#A33300;--on:#FF5A1F;--soft:#FF5A1F66;--halo:#FF5A1F40;--heat:#E07A00;--heatbg:#FFE6C4;--t1:#FFC27A;--t2:#E57A12;--h1:#B8D4E6;--h2:#5B93B8;--w1:#E0CDBF;--w2:#A07F6A;--l1:#FFC27A;--l2:#FF5A1F;--lit:#FFE3B8;--onink:#141a16}
+body[data-col="lampo"] .hero::after{opacity:.45}

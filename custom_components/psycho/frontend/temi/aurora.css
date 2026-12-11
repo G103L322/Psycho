@@ -1,0 +1,4 @@
+
+body[data-col="aurora"]{--bg:#14122B;--bg0:#14122B00;--card:#241F4A;--ink:#F3F0FF;--mut:#A9A2D6;--line:#3A3470;--deep:#5E4FD1;--on:#9B8CFF;--soft:#9B8CFF66;--halo:#9B8CFF40;--heat:#FFB86B;--heatbg:#4A3A3A;--t1:#FFB86Bcc;--t2:#FFB86B;--h1:#B9C8FF;--h2:#7FA8FF;--w1:#A9A2D6;--w2:#A9A2D6aa;--l1:#FFE08A66;--l2:#FFE08A;--lit:#3B3470;--onink:#14122B}
+body[data-col="aurora"] .hero::after{opacity:.35}
+body[data-col="aurora"]{background:radial-gradient(120%% 60%% at 20%% 0,#3A2A8A 0,#14122B 60%%)!important}
