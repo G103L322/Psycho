@@ -592,6 +592,16 @@ accesa~on~allumé~an
 acceso~on~allumé~an
 ↶ Indietro~↶ Back~↶ Retour~↶ Zurück
 ☕ Offrimi un caffè~☕ Buy me a coffee~☕ Offrez-moi un café~☕ Spendier mir einen Kaffee
+Vetro Frost~Frosted Glass~Verre givré~Milchglas
+Utility Scuro~Dark Utility~Utilitaire sombre~Utility dunkel
+Azzurro SOS~SOS Blue~Bleu SOS~SOS-Blau
+Skeuo Viola~Skeuo Violet~Skeuo violet~Skeuo Violett
+Salvia Eco~Eco Sage~Sauge éco~Eco Salbei
+Menta Capsula~Mint Capsule~Capsule menthe~Minzkapsel
+Gradiente Fresco~Fresh Gradient~Dégradé frais~Frischer Verlauf
+Ebano Oro~Ebony Gold~Ébène et or~Ebenholz Gold
+Domus Taupe~Taupe Domus~Domus taupe~Domus Taupe
+Bento Chiaro~Light Bento~Bento clair~Bento hell
 `;
 
 export function psychoI18n(lang) {

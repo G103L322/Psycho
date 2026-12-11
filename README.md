@@ -1,6 +1,6 @@
 <p align="center"><img src="custom_components/psycho/brand/icon.png" width="110" alt="Psycho"></p>
 <h1 align="center">Psycho</h1>
-<p align="center"><b>Your whole home in one dashboard, built by a setup wizard. No code.</b><br>For Home Assistant · phone and desktop · English, Italiano, Français, Deutsch · <b>Beta 0.4.1</b><br><a href="README.it.md">Leggi in italiano</a></p>
+<p align="center"><b>Your whole home in one dashboard, built by a setup wizard. No code.</b><br>For Home Assistant · phone and desktop · English, Italiano, Français, Deutsch · <b>Beta 0.4.2</b></p>
 
 <p align="center"><img src="media/copertina.png" alt="The same home in four looks"></p>
 
@@ -25,8 +25,8 @@ One tap changes everything. Then adjust shape, fill, buttons, layout, sliders, c
 <p align="center"><img src="media/themes.gif" width="320" alt="Themes"></p>
 
 <table>
-<tr><td align="center"><img src="media/screens/theme-glass.png" width="250" alt="Vetro Frost"><br><sub>Vetro Frost</sub></td><td align="center"><img src="media/screens/theme-gold.png" width="250" alt="Ebano Oro"><br><sub>Ebano Oro</sub></td><td align="center"><img src="media/screens/theme-violet.png" width="250" alt="Skeuo Viola"><br><sub>Skeuo Viola</sub></td></tr>
-<tr><td align="center"><img src="media/screens/theme-bento.png" width="250" alt="Bento Chiaro"><br><sub>Bento Chiaro</sub></td><td align="center"><img src="media/screens/theme-blue.png" width="250" alt="Azzurro SOS"><br><sub>Azzurro SOS</sub></td><td align="center"><img src="media/screens/customise.png" width="250" alt="Customise"><br><sub>Customise</sub></td></tr>
+<tr><td align="center"><img src="media/screens/theme-glass.png" width="250" alt="Frosted Glass"><br><sub>Frosted Glass</sub></td><td align="center"><img src="media/screens/theme-gold.png" width="250" alt="Ebony Gold"><br><sub>Ebony Gold</sub></td><td align="center"><img src="media/screens/theme-violet.png" width="250" alt="Skeuo Violet"><br><sub>Skeuo Violet</sub></td></tr>
+<tr><td align="center"><img src="media/screens/theme-bento.png" width="250" alt="Light Bento"><br><sub>Light Bento</sub></td><td align="center"><img src="media/screens/theme-blue.png" width="250" alt="SOS Blue"><br><sub>SOS Blue</sub></td><td align="center"><img src="media/screens/customise.png" width="250" alt="Customise"><br><sub>Customise</sub></td></tr>
 </table>
 
 <p align="center"><img src="media/customise.gif" width="320" alt="Customise"></p>
