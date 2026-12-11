@@ -1,0 +1,25 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Psycho — prova</title>
+<style>html,body{margin:0;height:100%}psycho-panel{height:100%!important}ha-icon{display:inline-block;width:var(--mdc-icon-size,22px);height:var(--mdc-icon-size,22px);vertical-align:middle}ha-icon svg{width:100%;height:100%;fill:currentColor}</style></head><body>
+<script type="module">
+import * as M from './mdi.js';
+customElements.define('ha-icon', class extends HTMLElement { static observedAttributes=['icon']; connectedCallback(){this.draw()} attributeChangedCallback(){this.draw()}
+ draw(){ const k=(this.getAttribute('icon')||'').slice(4); this.innerHTML=`<svg viewBox="0 0 24 24"><path d="${M.I[k]||M.I.circle}"/></svg>`; this.style.display='inline-block'; this.style.width=this.style.height='var(--mdc-icon-size,22px)'; this.firstChild.style.cssText='width:100%;height:100%;fill:currentColor' } });
+await import('../custom_components/psycho/frontend/psycho.js');
+const states={}, entities={}, areas={}; const now=new Date().toISOString();
+const add=(id,state,name,area,attr={})=>{states[id]={entity_id:id,state,attributes:{friendly_name:name,...attr},last_changed:now,last_updated:now};entities[id]={entity_id:id,area_id:area||null}};
+const A=[['sog','Soggiorno',21.4,48,1,1],['cuc','Cucina',20.8,52,0,0],['cam','Camera',19.2,55,0,0],['ct','Cameretta',20.1,50,1,0],['bag','Bagno',22.3,63,0,1],['ing','Ingresso',19.8,47,0,0]];
+for(const [k,n,t,h,l,heat] of A){areas[k]={area_id:k,name:n};
+ add('light.'+k,l?'on':'off','Lampada '+n,k,{supported_color_modes:['brightness'],brightness:l?180:null});
+ add('sensor.t_'+k,String(t),'Temperatura '+n,k,{device_class:'temperature'});add('sensor.h_'+k,String(h),'Umidità '+n,k,{device_class:'humidity'});
+ if(k!=='ing')add('climate.'+k,'heat','Termostato '+n,k,{current_temperature:t,temperature:heat?21.5:19,hvac_action:heat?'heating':'idle',hvac_modes:['off','heat'],target_temp_step:.5});}
+add('switch.tv','off','Presa TV','sog');add('binary_sensor.f_cuc','on','Finestra Cucina','cuc',{device_class:'window'});add('binary_sensor.p_ing','off','Porta Ingresso','ing',{device_class:'door'});
+add('weather.casa','cloudy','Meteo',null,{temperature:6.5});add('person.anna','home','Anna',null);add('person.luca','not_home','Luca',null);
+add('alarm_control_panel.casa','disarmed','Allarme',null);add('vacuum.robot','docked','Robot',null);add('sensor.bat','14','Batteria porta',null,{device_class:'battery',unit_of_measurement:'%'});
+const p=document.createElement('psycho-panel'); const q=new URLSearchParams(location.search);
+let saved=null; try{saved=JSON.parse(localStorage.getItem('psycho-demo'))}catch(e){}
+if(q.has('guida'))saved=null;
+const hass={states,entities,devices:{},areas,user:{name:'Anna',is_admin:true},hassUrl:u=>u,formatEntityState:s=>s.state,
+ async callWS(m){ if(m.type==='psycho/get')return {config:saved}; if(m.type==='psycho/save'){saved=m.config;try{localStorage.setItem('psycho-demo',JSON.stringify(saved))}catch(e){}} return {} },
+ async callService(d,s,data){ for(const id of [].concat(data.entity_id)){const st=states[id]; if(!st)continue; if(s==='turn_on'){st.state='on'; if(data.brightness_pct)st.attributes.brightness=data.brightness_pct*2.55; else if(d!=='climate'&&id.startsWith('light.'))st.attributes.brightness=180} if(s==='turn_off')st.state='off'; if(s==='set_temperature')st.attributes.temperature=data.temperature; if(s==='set_hvac_mode')st.state=data.hvac_mode; st.last_updated=new Date().toISOString()+Math.random()} setTimeout(()=>p.hass={...hass},60) }};
+window.hass=hass; document.body.appendChild(p); p.hass=hass; p.narrow=false;
+</script></body></html>
