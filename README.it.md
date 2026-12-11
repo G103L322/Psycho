@@ -1,8 +1,10 @@
 <p align="center"><img src="custom_components/psycho/brand/icon.png" width="110" alt="Psycho"></p>
 <h1 align="center">Psycho</h1>
-<p align="center"><b>La tua casa in una dashboard, creata da una guida. Senza scrivere codice.</b><br>Per Home Assistant · telefono e computer · Italiano, English, Français, Deutsch · <b>Beta 0.4.0</b><br><a href="README.md">Read in English</a></p>
+<p align="center"><b>La tua casa in una dashboard, creata da una guida. Senza scrivere codice.</b><br>Per Home Assistant · telefono e computer · Italiano, English, Français, Deutsch · <b>Beta 0.4.1</b><br><a href="README.md">Read in English</a></p>
 
 <p align="center"><img src="media/copertina.png" alt="La stessa casa in quattro look"></p>
+
+<p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Offrimi_un_caff%C3%A8-PayPal-ffdd00?style=for-the-badge" alt="Offrimi un caffè"></a></p>
 
 ▶️ **[Guarda il giro completo (2 minuti)](media/psycho.mp4)**
 

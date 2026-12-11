@@ -591,6 +591,7 @@ spento~off~éteint~aus
 accesa~on~allumé~an
 acceso~on~allumé~an
 ↶ Indietro~↶ Back~↶ Retour~↶ Zurück
+☕ Offrimi un caffè~☕ Buy me a coffee~☕ Offrez-moi un café~☕ Spendier mir einen Kaffee
 `;
 
 export function psychoI18n(lang) {

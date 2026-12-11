@@ -1,6 +1,6 @@
-const VERSION = '0.4.0';
+const VERSION = '0.4.1';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.4.0';
+import {psychoI18n} from './i18n.js?v=0.4.1';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Garage'],['Cabinet','Piante']];
@@ -226,6 +226,7 @@ class PsychoPanel extends HTMLElement {
         + (this.onRooms.some(r => r.climate) ? `<h3>Caldaia a gas (facoltativo)</h3><small>Servono per stimare gas e spesa. Lascia vuoto se non ti serve.</small>
           <label class="f">Consumo caldaia (Smc/ora)<input data-gas="smc_h" inputmode="decimal" value="${esc(d.gas?.smc_h)}"></label>
           <label class="f">Prezzo del gas (€/Smc)<input data-gas="price" inputmode="decimal" value="${esc(d.gas?.price)}"></label>` : '');
+      body += `<a class="coffee" href="https://paypal.me/fedethole" target="_blank" rel="noopener noreferrer">☕ Offrimi un caffè</a>`;
       next = '<button class="main" data-a="finish">Crea la mia casa</button>';
     }
     return `<div class="wiz"><div class="top">${this._narrow ? '<button class="ib" data-a="menu" aria-label="Menu">☰</button>' : ''}<div class="dots">${STEPS.map((_, i) => `<i class="${i <= s ? 'on' : ''}"></i>`).join('')}</div>${this.cfg?.done ? '<button class="ib" data-a="cancel" aria-label="Chiudi">✕</button>' : ''}</div>
@@ -254,6 +255,7 @@ input,select{background:var(--card);border:1px solid var(--line);border-radius:1
 .arrow{border:0;background:transparent;color:var(--sub);padding:6px}
 .prev{height:130px;border-radius:16px;background-size:cover;background-position:center;margin-top:10px;position:relative}.prev button{position:absolute;right:8px;top:8px;border:0;border-radius:14px;padding:6px 12px}
 .foot{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:12px 0}
+.coffee{display:block;width:max-content;margin:22px auto 6px;padding:10px 18px;border-radius:22px;background:#ffdd00;color:#222;text-decoration:none;font-weight:600}
 .main{border:0;background:var(--acc);color:#fff;border-radius:22px;padding:12px 26px}.back{border:0;background:transparent}
 .empty{padding:24px 8px;text-align:center;color:var(--sub)}`;
 

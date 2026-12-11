@@ -1,8 +1,10 @@
 <p align="center"><img src="custom_components/psycho/brand/icon.png" width="110" alt="Psycho"></p>
 <h1 align="center">Psycho</h1>
-<p align="center"><b>Your whole home in one dashboard, built by a setup wizard. No code.</b><br>For Home Assistant · phone and desktop · English, Italiano, Français, Deutsch · <b>Beta 0.4.0</b><br><a href="README.it.md">Leggi in italiano</a></p>
+<p align="center"><b>Your whole home in one dashboard, built by a setup wizard. No code.</b><br>For Home Assistant · phone and desktop · English, Italiano, Français, Deutsch · <b>Beta 0.4.1</b><br><a href="README.it.md">Leggi in italiano</a></p>
 
 <p align="center"><img src="media/copertina.png" alt="The same home in four looks"></p>
+
+<p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-ffdd00?style=for-the-badge" alt="Buy me a coffee"></a></p>
 
 ▶️ **[Watch the full tour (2 minutes)](media/psycho.mp4)**
 
