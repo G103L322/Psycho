@@ -37,6 +37,10 @@ Tap the four-arrows button, drag the cards where you want, pull a corner to resi
 
 <p align="center"><img src="media/move.gif" width="320" alt="Move and resize"></p>
 
+## 🖥️ Phone, tablet and browser
+
+One column on a phone, two or three on wider screens. In **Appearance** you can force the *Smartphone* or *Browser* view, choose the number of columns and pick what goes in the second and third one: running now, lights, heating, fans, openings, batteries, cameras. The choice is saved per device.
+
 ## 🔥 Heating: how it works
 
 *No scripts, automations or helpers to create: the engine is built into Psycho.*

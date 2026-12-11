@@ -280,6 +280,14 @@ Bagnetto~Small bathroom~Salle d'eau~Gästebad
 Lavanderia / bagnetto~Laundry / small bathroom~Buanderie / salle d'eau~Waschraum / Gästebad
 Vespa~Scooter~Scooter~Roller
 Palestra~Gym~Salle de sport~Fitnessraum
+Schermo~Screen~Écran~Bildschirm
+Vista~View~Affichage~Ansicht
+Automatica~Automatic~Automatique~Automatisch
+Automatiche~Automatic~Automatiques~Automatisch
+Seconda colonna~Second column~Deuxième colonne~Zweite Spalte
+Terza colonna~Third column~Troisième colonne~Dritte Spalte
+La scelta vale solo per questo dispositivo.~This choice applies to this device only.~Ce choix ne vaut que pour cet appareil.~Diese Wahl gilt nur für dieses Gerät.
+Tutto spento~Everything is off~Tout est éteint~Alles ist aus
 Piante~Plants~Plantes~Pflanzen
 Ingresso~Entrance~Entrée~Eingang
 Ripostiglio~Storage~Débarras~Abstellraum

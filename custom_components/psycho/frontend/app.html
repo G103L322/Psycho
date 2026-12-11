@@ -1067,7 +1067,32 @@ html body .rm .vl>img.th{width:28px!important;height:28px!important;object-fit:c
 @media (prefers-reduced-motion:reduce){.mo.act.luci .mi::before{animation:none;opacity:.6}}
 </style>
 <style id="v94-cyw">@media(min-width:820px){html body .cyw{display:none!important}}</style>
-<style>.xi i.u{cursor:pointer;opacity:.45;filter:grayscale(1)}.xi i.u.on{opacity:1;filter:none}.xi i.u img{width:18px;height:18px;object-fit:contain}.zq.modi{display:flex;flex-wrap:wrap;gap:6px}.zq.modi button{flex:1 0 28%}.fc[hidden]{display:none!important}.card.lr>img{width:44px;height:44px;object-fit:contain}</style></head><body><div id="a"></div><script>
+<style>.xi i.u{cursor:pointer;opacity:.45;filter:grayscale(1)}.xi i.u.on{opacity:1;filter:none}.xi i.u img{width:18px;height:18px;object-fit:contain}.zq.modi{display:flex;flex-wrap:wrap;gap:6px}.zq.modi button{flex:1 0 28%}.fc[hidden]{display:none!important}.card.lr>img{width:44px;height:44px;object-fit:contain}</style><style id="psycols">
+.ecoCols.n2,.ecoCols.n3{display:grid!important;gap:18px;padding:14px 18px;align-items:start}
+.ecoCols.n2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ecoCols.n3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.ecoCols .ecoC{min-width:0;display:flex;flex-direction:column}.ecoCols .ecoC>.pad{padding-left:0;padding-right:0}
+.ecoCols .ecoC>.hero{width:100%!important;margin:0 0 10px!important;border-radius:24px;overflow:hidden;position:relative;flex:none}
+.ecoFun>h2{margin:14px 0 8px}.ecoFun>h2:first-child{margin-top:0}.ecoFun>.pad{padding:0}
+body.psy-wide{max-width:1480px!important;margin-left:auto!important;margin-right:auto!important}
+body.psy-phone{max-width:480px!important;margin-left:auto!important;margin-right:auto!important}
+.psyscr .r{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.psyscr button{border:0;border-radius:16px;padding:7px 12px;font:inherit;font-size:12.5px;background:var(--card,#f7faf4);color:var(--ink);cursor:pointer;box-shadow:0 1px 4px #0001}.psyscr button.on{background:var(--on);color:#fff}.psyscr small{display:block;color:var(--mut)}
+</style><script>
+const PSYV={key:'psy-vista',ids:[['fun','In funzione'],['luci','Luci'],['zone','Riscaldamento'],['fan','Ventilatori'],['varchi','Aperture'],['batt','Batterie'],['cam','Telecamere']],
+ get(){let o={};try{o=JSON.parse(localStorage.getItem(this.key)||'{}')||{}}catch(e){}return Object.assign({view:'auto',n:0,c2:['fun'],c3:['cam','zone']},o)},
+ set(o){try{localStorage.setItem(this.key,JSON.stringify(o))}catch(e){}},
+ cols(){const o=this.get(),w=innerWidth;if(o.view==='phone')return 1;let n=o.n||(w>=1200?3:w>=820?2:1);if(o.view==='pc')n=o.n||(w>=1100?3:2);return Math.max(1,Math.min(n,Math.floor(w/300)||1))},
+ body(){const o=this.get(),n=this.cols(),c=document.body.classList;c.toggle('psy-phone',o.view==='phone');c.toggle('psy-wide',n>1)}};
+function psyScr(){const o=PSYV.get(),b=(k,v,t,on)=>'<button data-psv="'+k+':'+v+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+t+'</button>';
+ const row=(t,h)=>'<small>'+t+'</small><div class="r">'+h+'</div>';
+ const col=(k,t)=>row(t,PSYV.ids.map(([id,nm])=>b(k,id,nm,o[k].includes(id))).join(''));
+ return '<div class="pad cp psyscr"><h2>Schermo</h2>'+row('Vista',[['auto','Automatica'],['phone','Smartphone'],['pc','Browser']].map(([v,t])=>b('view',v,t,o.view===v)).join(''))
+  +(o.view==='phone'?'':row('Colonne',[[0,'Automatiche'],[1,'1'],[2,'2'],[3,'3']].map(([v,t])=>b('n',v,t,o.n===v)).join(''))+col('c2','Seconda colonna')+col('c3','Terza colonna'))
+  +'<small>La scelta vale solo per questo dispositivo.</small></div>'}
+addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-psv]');if(!t)return;ev.preventDefault();ev.stopPropagation();
+ const [k,v]=t.dataset.psv.split(':'),o=PSYV.get();
+ if(k==='view')o.view=v;else if(k==='n')o.n=+v;else{const i=o[k].indexOf(v);i<0?o[k].push(v):o[k].splice(i,1)}
+ PSYV.set(o);PSYV.body();if(typeof draw==='function')draw()},true);
+</script></head><body><div id="a"></div><script>
 const PS=(()=>{try{return parent.PSYCHO||null}catch(e){return null}})();
 // Lingue di Psycho: le scritte sono in italiano nel codice, qui c'è la versione en / fr / de.
 // {} = parte variabile (numero, ora, nome). Una riga: italiano~inglese~francese~tedesco
@@ -1350,7 +1375,15 @@ Bagno~Bathroom~Salle de bain~Bad
 Bagnetto~Small bathroom~Salle d'eau~Gästebad
 Lavanderia / bagnetto~Laundry / small bathroom~Buanderie / salle d'eau~Waschraum / Gästebad
 Vespa~Scooter~Scooter~Roller
-Garage~Garage~Garage~Garage
+Palestra~Gym~Salle de sport~Fitnessraum
+Schermo~Screen~Écran~Bildschirm
+Vista~View~Affichage~Ansicht
+Automatica~Automatic~Automatique~Automatisch
+Automatiche~Automatic~Automatiques~Automatisch
+Seconda colonna~Second column~Deuxième colonne~Zweite Spalte
+Terza colonna~Third column~Troisième colonne~Dritte Spalte
+La scelta vale solo per questo dispositivo.~This choice applies to this device only.~Ce choix ne vaut que pour cet appareil.~Diese Wahl gilt nur für dieses Gerät.
+Tutto spento~Everything is off~Tout est éteint~Alles ist aus
 Piante~Plants~Plantes~Pflanzen
 Ingresso~Entrance~Entrée~Eingang
 Ripostiglio~Storage~Débarras~Abstellraum
@@ -2240,7 +2273,7 @@ Object.assign(ROOM,{"Camera": "data:image/webp;base64,UklGRpZBAABXRUJQVlA4IIpBAA
 (()=>{
 const A=document.getElementById('a');if(!A)return;
 const KEY='psy-ord';let edit=false,drag=null,lp=null,pend=false,busy=false,lastN=1,tmr=0;
-const cols=()=>innerWidth>=1200?3:innerWidth>=820?2:1;let phH=0;const CK='psy-ciac',MK='psy-more',moreOpen=()=>{try{return localStorage.getItem(MK)==='1'}catch(e){return false}};const ciaOpen=()=>{try{return localStorage.getItem(CK)==='1'}catch(e){return false}};
+const cols=()=>PSYV.cols();let phH=0;const CK='psy-ciac',MK='psy-more',moreOpen=()=>{try{return localStorage.getItem(MK)==='1'}catch(e){return false}};const ciaOpen=()=>{try{return localStorage.getItem(CK)==='1'}catch(e){return false}};
 const GR=[['mns','.mns','.mo'],['qk','.qk','.qk1'],['rm','.g2','.rm']];
 const rd=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}};
 const wr=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
@@ -2250,20 +2283,10 @@ function applyOrder(){const o=rd();grp().forEach(g=>{const it=[...g.el.querySele
 function saveOrder(){const o=rd();grp().forEach(g=>{o[g.k]=[...g.el.querySelectorAll(':scope>'+g.is)].map(x=>+x.dataset.k)});wr(o)}
 function wrap(n){if(A.querySelector('.ecoCols'))return;const pad=A.querySelector(':scope>.pad.cp'),hero=A.querySelector(':scope>.hero');if(!pad||!hero)return;
  const mk=c=>{const d=document.createElement('div');d.className=c;return d};
- const W=mk('ecoCols n'+n),c1=mk('ecoC'),c2=mk('ecoC ecoFun');
- try{c2.innerHTML=SG.ecoFun()}catch(e){console.log('FUNERR',e.message)}
- hero.replaceWith(W);c1.append(hero,pad);W.append(c1,c2);
- if(n===3){const c3=mk('ecoC ecoCab');let h='';try{h=SG.cabHTML()}catch(e){console.log('CABERR',e.message)}
-  c3.innerHTML=h;const tp=c3.querySelector('.top');if(tp)tp.remove();const ph0=c3.querySelector('.photo');if(ph0){try{
-   
-   const pd=c3.querySelector('.pad'),ci0=pd&&pd.querySelector('.ciac');
-   if(pd&&ci0){const mo=document.createElement('div');mo.className='ecoMore'+(moreOpen()?' open':'');
-    mo.innerHTML='<button type="button" class="ecoMoreB" data-eco="more"><span>Dispositivi, piante, clima e ciabatta</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="ecoMoreC">'+SG.cabExtra()+'</div>';
-    const body=mo.querySelector('.ecoMoreC');{const hp=ci0.previousElementSibling;if(hp&&/^H2$/.test(hp.tagName))body.append(hp)}{const dg=pd.querySelector(':scope>.g2');if(dg){const dh=dg.previousElementSibling;body.prepend(dg);if(dh&&/^H2$/.test(dh.tagName))body.prepend(dh)}}body.append(ci0);const ls=[...pd.querySelectorAll(':scope>.card.lr')];if(ls.length){const g=document.createElement('div');g.className='ecoLg';ls[0].before(g);ls.forEach(x=>g.append(x))}[...pd.querySelectorAll(':scope>button.all')].forEach(b=>body.append(b));pd.append(mo)}
-   c3.insertAdjacentHTML('beforeend',SG.camMini());
-  }catch(e){console.log('CXERR',e.message)}}
-  const ch=c3.querySelector('.ciac .ch');if(ch){const b=document.createElement('button');b.type='button';b.className='ecoChev';b.dataset.eco='cia';b.setAttribute('aria-label','Apri o chiudi le prese');b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';const sg=ch.dataset.sga;ch.removeAttribute('data-sga');[...ch.children].forEach(x=>x.dataset.sga=sg);ch.appendChild(b);ch.classList.add('ecoCh')}
-  const ci=c3.querySelector('.ciac');if(ci&&ciaOpen())ci.classList.add('open');W.append(c3)}
+ const W=mk('ecoCols n'+n),c1=mk('ecoC');const o=PSYV.get();
+ const col=L=>{const c=mk('ecoC ecoFun');c.innerHTML=PSYV.ids.filter(x=>L.includes(x[0])).map(x=>{try{return SG.block(x[0])}catch(e){console.log('BLOCKERR',x[0],e.message);return ''}}).join('');return c};
+ const extra=[col(o.c2)];if(n===3)extra.push(col(o.c3));
+ hero.replaceWith(W);c1.append(hero,pad);W.append(c1,...extra);
  fit()}
 function fit(){const W=A.querySelector('.ecoCols');if(!W)return;const c1=W.children[0],c2=W.querySelector('.ecoCab'),ph=c2&&c2.querySelector('.photo');if(!ph)return;
  const mo=c2.querySelector('.ecoMore');
@@ -2284,7 +2307,7 @@ function shorts(){document.querySelectorAll('.ecoSc').forEach(e=>e.remove());if(
  const L=[['x:fun',IC4,fs.n,'In funzione',fs.txt],['cab',LF,fs.cab||'🌿','Cabinet','piante esotiche']].slice(0,Math.min(holes,2));
  L.forEach(([go,ic,big,t,sub])=>{const b=document.createElement('button');b.type='button';b.className='card ecoSc';b.dataset.go=go;b.style.minHeight=h+'px';b.innerHTML='<span class="sci">'+ic+'<b>'+big+'</b></span><b class="t">'+t+'</b><small>'+sub+'</small>';g.appendChild(b)})}
 setInterval(()=>{if(document.hidden)return;document.querySelectorAll('.ecoCam img[src*="&t="]').forEach(i=>{i.src=i.src.replace(/&t=\d+/,'&t='+Math.floor(Date.now()/10000))})},10000);
-function layout(){if(busy)return;busy=true;try{const n=cols();
+function layout(){if(busy)return;busy=true;try{const n=cols();PSYV.body();
  if(n>1&&A.querySelector(':scope>.pad.cp'))wrap(n);
  if(A.querySelector('.pad.cp,.ecoCols')){applyOrder();ctl();mark();const ph=A.querySelector('.ecoCab .photo');if(ph){ph.dataset.f='';phH=0;fit()}dots();shorts()}}finally{busy=false}}
 function sched(){layout()}
@@ -3032,7 +3055,7 @@ ${Z.map(zcard).join('')}${valvole()}${PSZ.Z.length&&st('sensor.gas_riscaldamento
  if(p==='prog')return progPage();
  if(p==='week')return head2('Settimana',risc()?'programma '+RISC.es(RISC.P())+(['','Spento',undefined].includes(RISC.P().stagione)?' (non attivo)':''):'orari e temperature','rad')+`<div class="pad cp">${riepilogo()||'<small class="hv0">carico il programma…</small>'}</div>`;
  if(p==='varchi')return varchi();if(p==='batt')return batterie();if(p==='cam')return camPage();
- if(p==='stile')return head2('Aspetto','personalizza tutto','style')+'<div class="pad cp"><button class="all" data-sga="setup">Modifica stanze e dispositivi</button></div>'+aspPanel();
+ if(p==='stile')return head2('Aspetto','personalizza tutto','style')+'<div class="pad cp"><button class="all" data-sga="setup">Modifica stanze e dispositivi</button></div>'+psyScr()+aspPanel();
  return ''}
 
 const aspPrev=()=>{
@@ -3210,7 +3233,22 @@ function hd2(t,sub,svg){return `<div class="gh"><span class="ri" style="width:56
 
 
 
-return{html,has:id=>!!ROOMS[id],rooms,head,top,cyc,sheet,xi}})();
+function psyBlock(id){
+ const R=Object.values(ROOMS),head=t=>'<h2>'+t+'</h2>';
+ const has={luci:R.some(r=>r.LIGHTS.length),zone:R.some(r=>r.CL),fan:R.some(r=>r.FANS.length),varchi:R.some(r=>r.OPEN.length),batt:batIds().length>0,cam:CAMS.length>0,fun:true}[id];
+ if(!has)return '';
+ if(id==='fun'){const L=R.flatMap(r=>r.LIGHTS).filter(l=>st(l[0]).state==='on'),A=R.flatMap(r=>r.AP).filter(a=>st(a.sw).state==='on'),F=R.flatMap(r=>r.FANS).filter(f=>st(f[0]).state==='on'),Z=rooms().filter(r=>r[4]),n=nOpen();
+  let h='';
+  if(Z.length)h+=Z.map(zcard).join('');
+  if(L.length)h+='<div class="lgr">'+L.map(lcard).join('')+'</div>';
+  if(A.length)h+=A.map(a=>apCard(a)).join('');
+  if(F.length)h+=F.map(fanCard).join('');
+  if(n)h+='<button class="all" data-go="x:varchi">'+(n===1?'1 aperto':n+' aperti')+'</button>';
+  return head('In funzione')+'<div class="pad cp">'+(h||'<div class="card" style="padding:14px">Tutto spento</div>')+'</div>'}
+ const d=document.createElement('template');d.innerHTML=sheet('x:'+id);
+ d.content.querySelectorAll('.gh,.x,[data-close]').forEach(e=>e.remove());
+ return head(PSYV.ids.find(x=>x[0]===id)[1])+d.innerHTML}
+return{block:psyBlock,html,has:id=>!!ROOMS[id],rooms,head,top,cyc,sheet,xi}})();
 
 addEventListener('popstate',()=>{page=history.state&&history.state.eco?history.state.p||'home':'home';open=null;draw()});addEventListener('keydown',e=>{if(e.key==='Escape'&&page!=='home')history.back()});
 document.addEventListener('click',e=>{const q=k=>e.target.closest(k);let b;if(b=q('button[data-sty]')){sty=b.dataset.sty}else if(b=q('input[data-acp]')){}else if(b=q('button[data-pv]')){pvTab=b.dataset.pv}else if(b=q('button[data-asp]')){const m=b.dataset.asp;if(m==='pin')asPin=asPin?0:1;if(m==='save'){asSave();asMsg='Applicato ✓';setTimeout(()=>{asMsg='';draw()},1600)}else if(m==='undo'){asRestore()}else if(m==='reset'){if(rstArm){asReset();rstArm=0;asMsg='Ripristinato ✓';setTimeout(()=>{asMsg='';draw()},1600)}else{rstArm=1;setTimeout(()=>{rstArm=0;draw()},3500)}}}else if(b=q('button[data-look]')){setLook(b.dataset.look);pvTab='st'}else if(b=q('button[data-as]')){const kv=b.dataset.as.split(':');if(AXT[kv[0]])pvTab=AXT[kv[0]];AS[kv[0]]=kv[1];if(window.applyRm)applyRm()}else if(b=q('button[data-pal]')){pal=b.dataset.pal}else if(q('[data-close]')||q('[data-go="home"]')){if(history.state&&history.state.eco){history.back();return}page='home';open=null}else if(b=q('[data-go]')){page=b.dataset.go;open=null;history.pushState({eco:1,p:page},'')}else return;draw()});
