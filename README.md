@@ -1,65 +1,96 @@
 <p align="center"><img src="custom_components/psycho/brand/icon.png" width="110" alt="Psycho"></p>
 <h1 align="center">Psycho</h1>
-<p align="center"><b>La tua casa in una dashboard, creata da una guida. Senza scrivere codice.</b><br>
-Per Home Assistant · telefono e computer · <b>Beta 0.3.0</b></p>
+<p align="center"><b>Your whole home in one dashboard, built by a setup wizard. No code.</b><br>For Home Assistant · phone and desktop · English, Italiano, Français, Deutsch · <b>Beta 0.4.0</b><br><a href="README.it.md">Leggi in italiano</a></p>
 
-<p align="center"><img src="media/copertina.png" alt="La stessa casa in quattro look diversi"></p>
+<p align="center"><img src="media/copertina.png" alt="The same home in four looks"></p>
 
-## 🎨 28 look pronti, e poi li modifichi
+▶️ **[Watch the full tour (2 minutes)](media/psycho.mp4)**
 
-Un tocco cambia tutto. Sotto puoi regolare forma, riempimento, pulsanti, disposizione, slider, grafici, caratteri, icone, rilievo delle card (argilla, neumorfismo, vetro, brutale, tonale), movimento e colore di accento. Anteprima prima di applicare.
+## 🏠 Your home at a glance
 
-<p align="center"><img src="media/temi.gif" width="320" alt="Cambio di tema"></p>
+One card per room with temperature, humidity, lights, windows and devices. Tap it for a pop-up with a picture of the room, the thermostat, light sliders, sockets with power use, Alexa and TV. The top bar opens heating, open windows, lights, low batteries and cameras.
 
-## 💡 Pop-up con foto, riscaldamento e luci
+<table>
+<tr><td align="center"><img src="media/screens/home.png" width="250" alt="Home"><br><sub>Home</sub></td><td align="center"><img src="media/screens/room.png" width="250" alt="Room pop-up"><br><sub>Room pop-up</sub></td><td align="center"><img src="media/screens/lights.png" width="250" alt="All lights"><br><sub>All lights</sub></td></tr>
+</table>
 
-Tocca una stanza: si apre la finestra con la sua immagine, temperatura e umidità. Dentro trovi termostato con storico, slider delle luci, prese con i consumi, Alexa e TV. Dalla barra in alto apri tutto il riscaldamento, le finestre aperte, le luci accese, le batterie scariche e le telecamere.
+<p align="center"><img src="media/rooms.gif" width="320" alt="Room pop-up"></p>
 
-<p align="center"><img src="media/popup.gif" width="320" alt="Pop-up, riscaldamento e luci"></p>
+## 🎨 28 ready-made looks, then make them yours
 
-## ✋ Sposta e ingrandisci
+One tap changes everything. Then adjust shape, fill, buttons, layout, sliders, charts, fonts, icon sets, card relief (clay, neumorphism, glass, brutal, tonal), motion and accent colour, with a preview before applying.
 
-Tocca il pulsante con le quattro frecce, trascina le card dove vuoi, tira l'angolo per ridimensionarle e premi **Salva**.
+<p align="center"><img src="media/themes.gif" width="320" alt="Themes"></p>
 
-<p align="center"><img src="media/sposta.gif" width="320" alt="Trascinamento e ridimensionamento"></p>
+<table>
+<tr><td align="center"><img src="media/screens/theme-glass.png" width="250" alt="Vetro Frost"><br><sub>Vetro Frost</sub></td><td align="center"><img src="media/screens/theme-gold.png" width="250" alt="Ebano Oro"><br><sub>Ebano Oro</sub></td><td align="center"><img src="media/screens/theme-violet.png" width="250" alt="Skeuo Viola"><br><sub>Skeuo Viola</sub></td></tr>
+<tr><td align="center"><img src="media/screens/theme-bento.png" width="250" alt="Bento Chiaro"><br><sub>Bento Chiaro</sub></td><td align="center"><img src="media/screens/theme-blue.png" width="250" alt="Azzurro SOS"><br><sub>Azzurro SOS</sub></td><td align="center"><img src="media/screens/customise.png" width="250" alt="Customise"><br><sub>Customise</sub></td></tr>
+</table>
 
-## 🧭 Si installa rispondendo a una guida in 4 passi
+<p align="center"><img src="media/customise.gif" width="320" alt="Customise"></p>
 
-Psycho legge le tue aree e propone già le scelte. Per ogni stanza decidi quali entità mostrare (luci, termostato, sensori, porte e finestre, ventilatori, elettrodomestici, TV e Alexa, altro), quali icone mettere sulla card e cosa nascondere. La guida non modifica aree o dispositivi di Home Assistant.
+## ✋ Move and resize
 
-<p align="center"><img src="media/guida.gif" width="320" alt="Guida iniziale"></p>
+Tap the four-arrows button, drag the cards where you want, pull a corner to resize them and press **Save**.
 
-Per rifarla: **Aspetto e personalizzazione → Modifica stanze e dispositivi**.
+<p align="center"><img src="media/move.gif" width="320" alt="Move and resize"></p>
 
-## Installazione
+## 🔥 Heating
 
-Serve Home Assistant **2026.12** o successivo e un account GitHub gratuito. La guida va completata da un amministratore.
+- Weekly programmes with time slots and modes, editable in the dashboard
+- Hold a temperature, boost +2°, or heat **until** it is reached, then go back to the programme
+- Window pause: after 3 minutes with a window open the room is set to 7° (with automatic programming on)
+- Optional gas and cost estimate: enter your boiler use and gas price in the wizard
 
-1. Fai un backup.
-2. Apri **Impostazioni → Marketplace** e scegli **Add from link** (aggiungi da link).
-3. Incolla `https://github.com/G103L322/Psycho`. La prima volta Home Assistant chiede di collegare GitHub.
-4. Scarica **Psycho** e riavvia Home Assistant.
-5. Vai in **Impostazioni → Dispositivi e servizi → Aggiungi integrazione** e cerca **Psycho**.
-6. Apri **Psycho** dal menu e segui la guida.
+Automatic programming is **off** by default: Psycho does not drive your thermostats until you switch it on or use a heating button.
 
-Prima di installare assegna le entità alle aree: la guida parte da lì.
+<p align="center"><img src="media/heating.gif" width="320" alt="Heating"></p>
 
-## Beta
+<table>
+<tr><td align="center"><img src="media/screens/heating.png" width="250" alt="Heating"><br><sub>Heating</sub></td><td align="center"><img src="media/screens/until.png" width="250" alt="Heat until…"><br><sub>Heat until…</sub></td><td align="center"><img src="media/screens/week.png" width="250" alt="Week"><br><sub>Week</sub></td></tr>
+<tr><td align="center"><img src="media/screens/editor.png" width="250" alt="Programme editor"><br><sub>Programme editor</sub></td><td align="center"><img src="media/screens/move.png" width="250" alt="Move and resize"><br><sub>Move and resize</sub></td></tr>
+</table>
 
-È una versione di prova. Se qualcosa non è chiaro o non funziona, apri una [segnalazione](https://github.com/G103L322/Psycho/issues) con uno screenshot, indicando telefono e versione di Home Assistant.
+## 🧭 A 4-step setup
 
-Non ci sono ancora: programmi settimanali del riscaldamento, bollette e consumi di casa, contatore gas, scheda piante, allarme, presenza, robot aspirapolvere. L'interfaccia è in italiano.
+Psycho reads your areas and suggests the choices. For each room you pick which entities to show, which icons go on the card and what to hide. The language follows Home Assistant and can be changed on the first step. The wizard does not modify your areas or devices.
 
-## Crediti per le icone
+<p align="center"><img src="media/guide.gif" width="280" alt="Setup wizard"></p>
 
-- [Twemoji](https://github.com/jdecked/twemoji), grafica CC BY 4.0
+To run it again: **Look and personalisation → Edit rooms and devices**.
+
+<table>
+<tr><td align="center"><img src="media/screens/wizard1.png" width="250" alt="1. Your home"><br><sub>1. Your home</sub></td><td align="center"><img src="media/screens/wizard2.png" width="250" alt="2. Rooms"><br><sub>2. Rooms</sub></td><td align="center"><img src="media/screens/wizard3.png" width="250" alt="3. What to show"><br><sub>3. What to show</sub></td></tr>
+<tr><td align="center"><img src="media/screens/wizard4.png" width="250" alt="4. Extras"><br><sub>4. Extras</sub></td></tr>
+</table>
+
+## 📦 Installation
+
+You need Home Assistant **2026.12** or newer and a free GitHub account. An administrator has to complete the wizard.
+
+1. Make a backup.
+2. Open **Settings → Marketplace** and choose **Add from link**.
+3. Paste `https://github.com/G103L322/Psycho`. The first time Home Assistant asks you to connect GitHub.
+4. Download **Psycho** and restart Home Assistant.
+5. Go to **Settings → Devices & services → Add integration** and search for **Psycho**.
+6. Open **Psycho** from the sidebar and follow the wizard.
+
+Assign your entities to areas first: the wizard starts from them.
+
+## 🌿 Got a plant cabinet?
+
+A dedicated cabinet card with a plant guide is planned, in a separate repository: you list the plants you own and where they live, to tune temperature and humidity.
+
+## 🧪 Beta
+
+This is a test version. If something is unclear or does not work, open an [issue](https://github.com/G103L322/Psycho/issues) with a screenshot, your device and your Home Assistant version.
+
+## Icon credits
+
+- [Twemoji](https://github.com/jdecked/twemoji), CC BY 4.0
 - [OpenMoji](https://openmoji.org), CC BY-SA 4.0
 - [Noto Emoji](https://github.com/googlefonts/noto-emoji), Google
 - [Lucide](https://lucide.dev), ISC
 - [Tabler Icons](https://tabler.io/icons), MIT
 - [Phosphor](https://phosphoricons.com), MIT
 - [Material Symbols](https://github.com/google/material-design-icons), Apache 2.0
-
----
-
-**English:** Psycho is a Home Assistant dashboard built by a setup wizard from your areas and entities, with 28 ready-made looks and drag-and-drop cards. Italian interface only, beta.

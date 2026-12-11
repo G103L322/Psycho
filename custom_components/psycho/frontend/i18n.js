@@ -1,0 +1,658 @@
+// Lingue di Psycho: le scritte sono in italiano nel codice, qui c'è la versione en / fr / de.
+// {} = parte variabile (numero, ora, nome). Una riga: italiano~inglese~francese~tedesco
+const DICT = `
+Casa~Home~Maison~Zuhause
+Spento~Off~Éteint~Aus
+Spenta~Off~Désactivée~Aus
+Acceso~On~Allumé~An
+Accesa~On~Activée~An
+Economico~Saver~Éco~Sparen
+Notte~Night~Nuit~Nacht
+Mattina~Morning~Matin~Morgen
+Via di casa~Away~Absent~Abwesend
+Via~Away~Absent~Abwesend
+Cucina~Kitchen~Cuisine~Küche
+Comfort~Comfort~Confort~Komfort
+Comfort Plus~Comfort Plus~Confort Plus~Komfort Plus
+Comfort+~Comfort+~Confort+~Komfort+
+Sera~Evening~Soirée~Abend
+Mattinata~Late morning~Matinée~Vormittag
+Pranzo~Lunch~Midi~Mittag
+Pomeriggio~Afternoon~Après-midi~Nachmittag
+Lunedì~Monday~Lundi~Montag
+Martedì~Tuesday~Mardi~Dienstag
+Mercoledì~Wednesday~Mercredi~Mittwoch
+Giovedì~Thursday~Jeudi~Donnerstag
+Venerdì~Friday~Vendredi~Freitag
+Sabato~Saturday~Samedi~Samstag
+Domenica~Sunday~Dimanche~Sonntag
+Lun~Mon~Lun~Mo
+Mar~Tue~Mar~Di
+Mer~Wed~Mer~Mi
+Gio~Thu~Jeu~Do
+Ven~Fri~Ven~Fr
+Sab~Sat~Sam~Sa
+Dom~Sun~Dim~So
+Lun–Ven~Mon–Fri~Lun–Ven~Mo–Fr
+Sab–Dom~Sat–Sun~Sam–Dim~Sa–So
+Tutti~All~Tous~Alle
+Tutti i giorni~Every day~Tous les jours~Jeden Tag
+gen~Jan~janv~Jan
+feb~Feb~févr~Feb
+mar~Mar~mars~Mär
+apr~Apr~avr~Apr
+mag~May~mai~Mai
+giu~Jun~juin~Jun
+lug~Jul~juil~Jul
+ago~Aug~août~Aug
+set~Sep~sept~Sep
+ott~Oct~oct~Okt
+nov~Nov~nov~Nov
+dic~Dec~déc~Dez
+Lavoro~Work~Travail~Arbeit
+Tiepido~Mild~Tiède~Mild
+mezza stag.~mid season~mi-saison~Übergang
+Natale~Christmas~Noël~Weihnachten
+Nome del nuovo programma (copia di "{}~Name of the new programme (copy of "{}~Nom du nouveau programme (copie de « {}~Name des neuen Programms (Kopie von „{}
+Esiste già un programma "{}~There is already a programme "{}~Il existe déjà un programme « {}~Es gibt schon ein Programm „{}
+Creato il programma "{}~Programme created "{}~Programme créé « {}~Programm erstellt „{}
+Nuovo nome per "{}~New name for "{}~Nouveau nom pour « {}~Neuer Name für „{}
+Non puoi eliminare l'unico programma~You can't delete the only programme~Impossible de supprimer le seul programme~Das einzige Programm kann nicht gelöscht werden
+{}" è il programma attivo: scegline un altro prima di eliminarlo~{}" is the active programme: pick another one before deleting it~{} » est le programme actif : choisissez-en un autre avant de le supprimer~{}“ ist das aktive Programm: erst ein anderes wählen, dann löschen
+Eliminare il programma "{}" con tutti i suoi orari e modalità?~Delete programme "{}" with all its times and modes?~Supprimer le programme « {} » avec tous ses horaires et modes ?~Programm „{}“ mit allen Zeiten und Modi löschen?
+Nome della nuova modalità (gradi copiati da "{}~Name of the new mode (temperatures copied from "{}~Nom du nouveau mode (températures copiées de « {}~Name des neuen Modus (Temperaturen kopiert von „{}
+Creata "{}": toccala sotto Modalità per usarla in questa fascia~Created "{}": tap it under Modes to use it in this slot~Créé « {} » : touchez-le sous Modes pour l'utiliser sur ce créneau~„{}“ erstellt: unter Modi antippen, um ihn in diesem Zeitfenster zu nutzen
+Nuovo nome per la modalità "{}~New name for mode "{}~Nouveau nom pour le mode « {}~Neuer Name für den Modus „{}
+Esiste già la modalità "{}~Mode already exists "{}~Le mode existe déjà « {}~Modus existiert schon „{}
+Non puoi eliminare l'unica modalità~You can't delete the only mode~Impossible de supprimer le seul mode~Der einzige Modus kann nicht gelöscht werden
+Eliminare la modalità "{}~Delete mode "{}~Supprimer le mode « {}~Modus löschen „{}
+RISC.~HEAT.~CHAUF.~HEIZ.
+RISC~HEAT~CHAUF~HEIZ
+Modifiche annullate~Changes discarded~Modifications annulées~Änderungen verworfen
+Il programma è stato cambiato altrove: premi Annulla e rifai la modifica~The programme was changed elsewhere: press Cancel and redo your edit~Le programme a été modifié ailleurs : appuyez sur Annuler et recommencez~Das Programm wurde woanders geändert: Abbrechen drücken und erneut ändern
+Salvato~Saved~Enregistré~Gespeichert
+Modifiche non salvate~Unsaved changes~Modifications non enregistrées~Nicht gespeicherte Änderungen
+Nessuna modifica da salvare~Nothing to save~Rien à enregistrer~Nichts zu speichern
+Salva~Save~Enregistrer~Speichern
+Annulla~Cancel~Annuler~Abbrechen
+Nessuna modifica: è già come quella salvata~No changes: same as the saved one~Aucun changement : identique à la version enregistrée~Keine Änderung: wie gespeichert
+La prima fascia parte a mezzanotte~The first slot starts at midnight~Le premier créneau commence à minuit~Das erste Zeitfenster beginnt um Mitternacht
+Fascia troppo corta (minimo 15 minuti)~Slot too short (15 minutes minimum)~Créneau trop court (15 minutes minimum)~Zeitfenster zu kurz (mind. 15 Minuten)
+L'ultima fascia finisce a mezzanotte~The last slot ends at midnight~Le dernier créneau finit à minuit~Das letzte Zeitfenster endet um Mitternacht
+Fascia troppo corta per dividerla~Slot too short to split~Créneau trop court pour le diviser~Zeitfenster zu kurz zum Teilen
+Serve almeno una fascia~At least one slot is needed~Il faut au moins un créneau~Mindestens ein Zeitfenster nötig
+Scegli almeno un giorno~Pick at least one day~Choisissez au moins un jour~Mindestens einen Tag wählen
+replicata su {}~copied to {}~recopié sur {}~übertragen auf {}
+Copiato su {}~Copied to {}~Copié sur {}~Kopiert auf {}
+Prima premi Salva o Annulla~Press Save or Cancel first~Appuyez d'abord sur Enregistrer ou Annuler~Erst Speichern oder Abbrechen drücken
+Nuovo programma~New programme~Nouveau programme~Neues Programm
+Scrivi un nome~Type a name~Saisissez un nom~Namen eingeben
+Il nome non può contenere |~The name can't contain |~Le nom ne peut pas contenir |~Der Name darf kein | enthalten
+Esiste già un programma con questo nome~A programme with this name already exists~Un programme porte déjà ce nom~Ein Programm mit diesem Namen existiert schon
+Il nome è uguale a quello di prima~Same name as before~Même nom qu'avant~Gleicher Name wie vorher
+Esiste già una modalità con questo nome~A mode with this name already exists~Un mode porte déjà ce nom~Ein Modus mit diesem Namen existiert schon
+Programma creato~Programme created~Programme créé~Programm erstellt
+Programma duplicato: ora modifichi la copia~Programme duplicated: you're now editing the copy~Programme dupliqué : vous modifiez la copie~Programm dupliziert: du bearbeitest jetzt die Kopie
+Modalità creata come copia di {}~Mode created as a copy of {}~Mode créé comme copie de {}~Modus als Kopie erstellt von {}
+È il programma attivo: attiva prima un altro programma~It's the active programme: activate another one first~C'est le programme actif : activez-en un autre d'abord~Das ist das aktive Programm: erst ein anderes aktivieren
+Serve almeno un programma~At least one programme is needed~Il faut au moins un programme~Mindestens ein Programm nötig
+Programma eliminato~Programme deleted~Programme supprimé~Programm gelöscht
+Non si può eliminare: è usata in {}~Can't delete: used in {}~Suppression impossible : utilisé dans {}~Löschen nicht möglich: verwendet in {}
+Serve almeno una modalità~At least one mode is needed~Il faut au moins un mode~Mindestens ein Modus nötig
+Modalità eliminata~Mode deleted~Mode supprimé~Modus gelöscht
+non è usata in nessun orario~not used in any time slot~utilisé dans aucun horaire~in keinem Zeitfenster verwendet
+Eliminare «{}»? Non si può annullare.~Delete "{}"? This can't be undone.~Supprimer « {} » ? Action irréversible.~„{}“ löschen? Nicht rückgängig zu machen.
+Elimina~Delete~Supprimer~Löschen
+Modifica programma~Edit programme~Modifier le programme~Programm bearbeiten
+La programmazione automatica è spenta: il programma non sta comandando i termostati.~Automatic programming is off: the programme is not controlling the thermostats.~La programmation automatique est désactivée : le programme ne commande pas les thermostats.~Die Automatik ist aus: das Programm steuert die Thermostate nicht.
+Nuovo~New~Nouveau~Neu
+Nuova~New~Nouveau~Neu
+Duplica~Duplicate~Dupliquer~Duplizieren
+Rinomina~Rename~Renommer~Umbenennen
+Nome del nuovo programma~Name of the new programme~Nom du nouveau programme~Name des neuen Programms
+Nome della copia~Name of the copy~Nom de la copie~Name der Kopie
+Nuovo nome~New name~Nouveau nom~Neuer Name
+Programma~Programme~Programme~Programm
+Programmi~Programmes~Programmes~Programme
+Inizio~Start~Début~Beginn
+Fine~End~Fin~Ende
+Modalità~Mode~Mode~Modus
+Temperature~Temperatures~Températures~Temperaturen
+Temperature ·~Temperatures ·~Températures ·~Temperaturen ·
+Valgono in tutti gli orari dove {}~They apply to every time slot where {}~Valables sur tous les créneaux où {}~Gelten für alle Zeitfenster, in denen {}
+è usata:~is used:~est utilisé :~verwendet wird:
+Replica questa fascia su~Copy this slot to~Recopier ce créneau sur~Zeitfenster übertragen auf
+Replica su~Copy to~Recopier sur~Übertragen auf
++ Aggiungi fascia~+ Add slot~+ Ajouter un créneau~+ Zeitfenster
+Elimina fascia~Delete slot~Supprimer le créneau~Zeitfenster löschen
+Tocca un blocco della barra per cambiare orario, modalità o temperature.~Tap a block on the bar to change time, mode or temperatures.~Touchez un bloc de la barre pour changer l'horaire, le mode ou les températures.~Tippe auf einen Block, um Zeit, Modus oder Temperaturen zu ändern.
+Modalità · tocca per le temperature~Modes · tap for temperatures~Modes · touchez pour les températures~Modi · antippen für Temperaturen
+Copia~Copy~Copier~Kopieren
+Mezzanotte non si sposta~Midnight can't be moved~Minuit ne se déplace pas~Mitternacht ist fest
+Orari ·~Times ·~Horaires ·~Zeiten ·
+Orari~Times~Horaires~Zeiten
+non è usata di {}~not used on {}~non utilisé le {}~nicht verwendet am {}
+Le modifiche valgono in tutti gli orari dove {}~Changes apply to every time slot where {}~Les changements valent pour tous les créneaux où {}~Änderungen gelten für alle Zeitfenster, in denen {}
+Nessuna~None~Aucun~Keine
+Nessuno~None~Aucun~Keiner
+Bosco~Forest~Forêt~Wald
+Lino~Linen~Lin~Leinen
+Nebbia~Mist~Brume~Nebel
+Argilla~Clay~Argile~Ton
+Brace~Ember~Braise~Glut
+Salvia~Sage~Sauge~Salbei
+Pesca~Peach~Pêche~Pfirsich
+Cielo~Sky~Ciel~Himmel
+Fucsia~Fuchsia~Fuchsia~Fuchsia
+Ciano~Cyan~Cyan~Cyan
+Grafite~Graphite~Graphite~Graphit
+Crema~Cream~Crème~Creme
+Cacao chiaro~Light cocoa~Cacao clair~Heller Kakao
+Cacao~Cocoa~Cacao~Kakao
+Caffè~Coffee~Café~Kaffee
+Vampiro~Vampire~Vampire~Vampir
+Fiordo~Fjord~Fjord~Fjord
+Fiordo Neve~Snow fjord~Fjord enneigé~Schneefjord
+Neon Notte~Neon night~Néon nuit~Neon Nacht
+Neon Giorno~Neon day~Néon jour~Neon Tag
+Retrò Scuro~Retro dark~Rétro sombre~Retro dunkel
+Retrò Chiaro~Retro light~Rétro clair~Retro hell
+Pino Rosato~Rosé pine~Pin rosé~Rosé-Kiefer
+Alba Rosata~Rosy dawn~Aube rosée~Rosa Morgen
+Sole Chiaro~Solar light~Solaire clair~Solar hell
+Sole Scuro~Solar dark~Solaire sombre~Solar dunkel
+Carbone~Charcoal~Charbon~Kohle
+Foresta~Woodland~Sous-bois~Forst
+Onda~Wave~Vague~Welle
+Codice Scuro~Code dark~Code sombre~Code dunkel
+Codice Chiaro~Code light~Code clair~Code hell
+Domus Vetro~Glass Domus~Domus verre~Domus Glas
+Eco Pastello~Eco pastel~Éco pastel~Eco Pastell
+Salvia Minimal~Minimal sage~Sauge minimal~Salbei minimal
+Robot Scuro~Dark robot~Robot sombre~Roboter dunkel
+Connee Verde~Connee green~Connee vert~Connee Grün
+Neumorfismo~Neumorphism~Neumorphisme~Neumorphismus
+Aurora Vetro~Aurora glass~Aurore verre~Aurora Glas
+Brutalista~Brutalist~Brutaliste~Brutalistisch
+Argilla Soft~Soft clay~Argile douce~Weicher Ton
+Material Tonale~Tonal material~Material tonal~Material tonal
+Essenziale~Essential~Essentiel~Schlicht
+Bolla~Bubble~Bulle~Blase
+Morbido~Soft~Doux~Weich
+Forma~Shape~Forme~Form
+Dello stile~From the style~Celle du style~Vom Stil
+Morbida~Soft~Douce~Weich
+Tonda~Round~Ronde~Rund
+Netta~Sharp~Nette~Eckig
+Netto~Sharp~Net~Eckig
+Riempimento~Fill~Remplissage~Füllung
+Neutro~Neutral~Neutre~Neutral
+Neutra~Neutral~Neutre~Neutral
+Tinta~Tint~Teinte~Tönung
+Pieno~Solid~Plein~Voll
+Pulsanti e chip~Buttons and chips~Boutons et pastilles~Tasten und Chips
+Pillola~Pill~Pilule~Pille
+Densità~Density~Densité~Dichte
+Compatta~Compact~Compacte~Kompakt
+Ampia~Roomy~Aérée~Großzügig
+Disposizione card~Card layout~Disposition des cartes~Kartenanordnung
+Griglia~Grid~Grille~Raster
+Righe~Rows~Lignes~Zeilen
+3 colonne~3 columns~3 colonnes~3 Spalten
+Slider luci~Light sliders~Curseurs lumière~Lichtregler
+Alto~Tall~Haut~Hoch
+Sottile~Thin~Fin~Dünn
+Navigazione in alto~Top navigation~Navigation en haut~Navigation oben
+Schede~Tabs~Onglets~Reiter
+Icone~Icons~Icônes~Symbole
+Sottolineate~Underlined~Soulignées~Unterstrichen
+Solo parole~Words only~Texte seul~Nur Text
+Barre e grafici~Bars and charts~Barres et graphiques~Balken und Diagramme
+Classico~Classic~Classique~Klassisch
+Segmentato~Segmented~Segmenté~Segmentiert
+Bagliore~Glow~Halo~Leuchten
+Colonne~Columns~Colonnes~Säulen
+Gradini~Steps~Marches~Stufen
+Banda~Band~Bandeau~Band
+Testata~Header~En-tête~Kopfbereich
+Immagine~Image~Image~Bild
+Carattere~Font~Police~Schrift
+Sistema~System~Système~System
+Tipo di icone~Icon set~Type d'icônes~Symbolart
+3D (attuali)~3D (current)~3D (actuelles)~3D (aktuell)
+Elettrodomestici illustrati~Illustrated appliances~Électroménager illustré~Illustrierte Geräte
+Google colorate~Google colour~Google couleur~Google farbig
+Google monocromo~Google mono~Google monochrome~Google einfarbig
+Emoji del telefono~Phone emoji~Émojis du téléphone~Handy-Emojis
+Linea pulita~Clean line~Trait épuré~Klare Linie
+Linea geometrica~Geometric line~Trait géométrique~Geometrische Linie
+Geometrica~Geometric~Géométrique~Geometrisch
+Icone delle stanze~Room icons~Icônes des pièces~Raumsymbole
+Realistico 3D~Realistic 3D~3D réaliste~Realistisches 3D
+Morbido (precedente)~Soft (previous)~Doux (précédent)~Weich (vorher)
+Rilievo card~Card relief~Relief des cartes~Kartenrelief
+Argilla (panciuto)~Clay (puffy)~Argile (bombé)~Ton (gewölbt)
+Vetro~Glass~Verre~Glas
+Brutale~Brutal~Brutal~Brutal
+Tonale~Tonal~Tonal~Tonal
+Filigrana sulle card~Card watermark~Filigrane des cartes~Wasserzeichen auf Karten
+Leggera~Light~Léger~Leicht
+Marcata~Strong~Marqué~Kräftig
+Movimento~Motion~Mouvement~Bewegung
+Animazioni attive~Animations on~Animations actives~Animationen an
+Ferme~Still~Fixes~Still
+Misuratori~Gauges~Jauges~Anzeigen
+Quadrante~Dial~Cadran~Zifferblatt
+Anello pieno~Full ring~Anneau plein~Voller Ring
+Anello sottile~Thin ring~Anneau fin~Dünner Ring
+Liquido~Liquid~Liquide~Flüssig
+Cornice~Frame~Cadre~Rahmen
+A tutto schermo~Full screen~Plein écran~Vollbild
+Flottante~Floating~Flottant~Schwebend
+Accento~Accent~Accent~Akzent
+Della palette~From the palette~De la palette~Aus der Palette
+Rosa~Pink~Rose~Rosa
+Arancio~Orange~Orange~Orange
+Ambra~Amber~Ambre~Bernstein
+Verde~Green~Vert~Grün
+Acqua~Aqua~Aqua~Aqua
+Blu~Blue~Bleu~Blau
+Viola~Purple~Violet~Violett
+Lampone~Raspberry~Framboise~Himbeere
+Ghiaccio~Ice~Glace~Eis
+Terra~Earth~Terre~Erde
+Sole~Sun~Soleil~Sonne
+Pastello~Pastel~Pastel~Pastell
+Smeraldo~Emerald~Émeraude~Smaragd
+Stanze~Rooms~Pièces~Räume
+Le stanze~The rooms~Les pièces~Die Räume
+Luci~Lights~Lumières~Licht
+Riscaldamento~Heating~Chauffage~Heizung
+Grafici~Charts~Graphiques~Diagramme
+Stanze e menu: cambiano Forma, Riempimento, Densità, Disposizione, Navigazione, Icone, Filigrana, Carattere~Rooms and menu: affected by Shape, Fill, Density, Layout, Navigation, Icons, Watermark, Font~Pièces et menu : Forme, Remplissage, Densité, Disposition, Navigation, Icônes, Filigrane, Police~Räume und Menü: Form, Füllung, Dichte, Anordnung, Navigation, Symbole, Wasserzeichen, Schrift
+Luci e dispositivi: cambiano Disposizione, Slider luci, Forma, Riempimento, Icone~Lights and devices: affected by Layout, Light sliders, Shape, Fill, Icons~Lumières et appareils : Disposition, Curseurs, Forme, Remplissage, Icônes~Licht und Geräte: Anordnung, Lichtregler, Form, Füllung, Symbole
+Riscaldamento: cambiano Forma, Riempimento, Pulsanti, Densità~Heating: affected by Shape, Fill, Buttons, Density~Chauffage : Forme, Remplissage, Boutons, Densité~Heizung: Form, Füllung, Tasten, Dichte
+Grafici: cambiano Barre e grafici, Misuratori (anche la curva delle temperature)~Charts: affected by Bars and charts, Gauges (also the temperature curve)~Graphiques : Barres et graphiques, Jauges (aussi la courbe des températures)~Diagramme: Balken, Anzeigen (auch die Temperaturkurve)
+Camera~Bedroom~Chambre~Schlafzimmer
+Cameretta~Kids' room~Chambre d'enfant~Kinderzimmer
+Bagno~Bathroom~Salle de bain~Bad
+Bagnetto~Small bathroom~Salle d'eau~Gästebad
+Lavanderia / bagnetto~Laundry / small bathroom~Buanderie / salle d'eau~Waschraum / Gästebad
+Vespa~Scooter~Scooter~Roller
+Garage~Garage~Garage~Garage
+Piante~Plants~Plantes~Pflanzen
+Ingresso~Entrance~Entrée~Eingang
+Ripostiglio~Storage~Débarras~Abstellraum
+Cantina~Cellar~Cave~Keller
+Soggiorno~Living room~Séjour~Wohnzimmer
+Salotto~Lounge~Salon~Wohnzimmer
+Dispositivi, piante, clima e ciabatta~Devices, plants, climate and power strip~Appareils, plantes, climat et multiprise~Geräte, Pflanzen, Klima und Steckdosenleiste
+Apri o chiudi le prese~Show or hide the sockets~Afficher ou masquer les prises~Steckdosen ein-/ausblenden
+Modifica disposizione~Edit layout~Modifier la disposition~Anordnung bearbeiten
+Modifica layout~Edit layout~Modifier la disposition~Layout bearbeiten
+Ripristina ordine~Reset order~Rétablir l'ordre~Reihenfolge zurücksetzen
+Indietro~Back~Retour~Zurück
+Indietro di un passo~Undo one step~Annuler d'un pas~Einen Schritt zurück
+Azzera pagina~Reset page~Réinitialiser la page~Seite zurücksetzen
+Ripristina tutto~Reset everything~Tout réinitialiser~Alles zurücksetzen
+Ripristina~Reset~Réinitialiser~Zurücksetzen
+Sicuro?~Sure?~Sûr ?~Sicher?
+In funzione~Running~En marche~In Betrieb
+piante esotiche~exotic plants~plantes exotiques~exotische Pflanzen
+luci accese~lights on~lumières allumées~Lichter an
+luci spente~lights off~lumières éteintes~Lichter aus
+{} luci accese~{} lights on~{} lumières allumées~{} Lichter an
+1 luce accesa~1 light on~1 lumière allumée~1 Licht an
+Aspetto e personalizzazione~Look and personalisation~Apparence et personnalisation~Aussehen und Anpassung
+Aspetto~Look~Apparence~Aussehen
+personalizza tutto~customise everything~tout personnaliser~alles anpassen
+Buongiorno~Good morning~Bonjour~Guten Morgen
+Buon pomeriggio~Good afternoon~Bon après-midi~Guten Tag
+Buonasera~Good evening~Bonsoir~Guten Abend
+Casa tua, al caldo~Your home, warm~Chez vous, au chaud~Dein Zuhause, schön warm
+Casa tua~Your home~Chez vous~Dein Zuhause
+La tua casa~Your home~Votre maison~Dein Zuhause
+nessuna zona scalda~no zone heating~aucune zone ne chauffe~keine Zone heizt
+1 zona scalda~1 zone heating~1 zone chauffe~1 Zone heizt
+{} zone scaldano~{} zones heating~{} zones chauffent~{} Zonen heizen
+zone scaldano~zones heating~zones chauffent~Zonen heizen
+nessuna valvola scalda~no valve heating~aucune vanne ne chauffe~kein Ventil heizt
+tutte spente~all off~tout éteint~alle aus
+1 con luci accese~1 with lights on~1 avec lumières allumées~1 mit Licht an
+{} con luci accese~{} with lights on~{} avec lumières allumées~{} mit Licht an
+con luci accese~with lights on~avec lumières allumées~mit Licht an
+1 finestra aperta~1 window open~1 fenêtre ouverte~1 Fenster offen
+{} finestre aperte~{} windows open~{} fenêtres ouvertes~{} Fenster offen
+finestre aperte~windows open~fenêtres ouvertes~Fenster offen
+accesa dalle {}~on since {}~allumé depuis {}~an seit {}
+accesa da~on for~allumé depuis~an seit
+accesa da {}~on for {}~allumé depuis {}~an seit {}
+oggi accesa~on today~aujourd'hui~heute an
+oggi consumo~used today~conso du jour~heute verbraucht
+oggi~today~aujourd'hui~heute
+non disponibile~unavailable~indisponible~nicht verfügbar
+in funzione~running~en marche~läuft
+in standby~standby~en veille~Standby
+ultima accensione {}~last on {}~dernier allumage {}~zuletzt an {}
+ultima accensione~last on~dernier allumage~zuletzt an
+Chiuso~Closed~Fermé~Geschlossen
+Chiusa~Closed~Fermée~Geschlossen
+Aperto~Open~Ouvert~Offen
+Aperta~Open~Ouverte~Offen
+mai in 60 gg~never in 60 days~jamais en 60 j~nie in 60 Tagen
+velocità giù~speed down~vitesse −~langsamer
+velocità su~speed up~vitesse +~schneller
+Ciabatta~Power strip~Multiprise~Steckdosenleiste
+{} su {} accese{}~{} of {} on{}~{} sur {} allumées{}~{} von {} an{}
+{} su {} accese~{} of {} on~{} sur {} allumées~{} von {} an
+oltre 24 h~over 24 h~plus de 24 h~über 24 h
+Termostato~Thermostat~Thermostat~Thermostat
+tra poco pausa~pausing soon~pause imminente~Pause in Kürze
+in pausa, verifica~paused, checking~en pause, vérification~pausiert, Prüfung
+valvola in pausa~valve paused~vanne en pause~Ventil pausiert
+valvola chiusa~valve closed~vanne fermée~Ventil zu
+valvola aperta~valve open~vanne ouverte~Ventil offen
+sensore sospetto~suspicious sensor~capteur suspect~Sensor verdächtig
+scaldo~heating~je chauffe~heize
+finestra ignorata~window ignored~fenêtre ignorée~Fenster ignoriert
+sta scaldando~heating~chauffe~heizt
+sotto obiettivo, in attesa~below target, waiting~sous la consigne, en attente~unter Soll, wartet
+in temperatura~at temperature~à température~auf Temperatur
+1 ora · {}°~1 hour · {}°~1 heure · {}°~1 Stunde · {}°
+1 ora~1 hour~1 heure~1 Stunde
+già a {}°~already at {}°~déjà à {}°~schon {}°
+fino a {}°~up to {}°~jusqu'à {}°~bis {}°
+fino a…~until…~jusqu'à…~bis…
+meno mezzo grado~half a degree less~un demi-degré de moins~ein halbes Grad weniger
+più mezzo grado~half a degree more~un demi-degré de plus~ein halbes Grad mehr
+umidità {} %~humidity {} %~humidité {} %~Feuchte {} %
+umidità~humidity~humidité~Feuchte
+Umidità~Humidity~Humidité~Feuchtigkeit
+scalda sotto~heats below~chauffe sous~heizt unter
+raffresca sopra~cools above~refroidit au-dessus~kühlt über
+manuale fino alle {}~manual until {}~manuel jusqu'à {}~manuell bis {}
+da programma~from programme~du programme~laut Programm
+programma {}~programme {}~programme {}~Programm {}
+programma~programme~programme~Programm
+spegni~off~éteindre~aus
+Riattiva la pausa finestra~Re-enable window pause~Réactiver la pause fenêtre~Fensterpause wieder an
+Scalda comunque~Heat anyway~Chauffer quand même~Trotzdem heizen
+Valvole~Valves~Vannes~Ventile
+Relè caldaia~Boiler relay~Relais chaudière~Kesselrelais
+offline~offline~hors ligne~offline
+tutte chiuse~all closed~toutes fermées~alle zu
+stato sconosciuto~unknown state~état inconnu~Status unbekannt
+caldaia accesa~boiler on~chaudière allumée~Kessel an
+caldaia spenta~boiler off~chaudière éteinte~Kessel aus
+caldaia oggi~boiler today~chaudière du jour~Kessel heute
+caldaia~boiler~chaudière~Kessel
+Gas riscaldamento~Heating gas~Gaz chauffage~Heizgas
+gas oggi~gas today~gaz du jour~Gas heute
+Stanze del mese~Rooms this month~Pièces du mois~Räume im Monat
+Ultimi 14 giorni~Last 14 days~14 derniers jours~Letzte 14 Tage
+Mesi precedenti~Previous months~Mois précédents~Vormonate
+Settimana~Week~Semaine~Woche
+Stagione~Season~Saison~Saison
+Mese~Month~Mois~Monat
+nessun dato~no data~aucune donnée~keine Daten
+obiettivo~target~consigne~Soll
+obiettivo · ora~target · now~consigne · actuel~Soll · jetzt
+ora~now~actuel~jetzt
+adesso~now~maintenant~jetzt
+luminosità~brightness~luminosité~Helligkeit
+solo accensione~on/off only~marche/arrêt seul~nur Ein/Aus
+Dispositivi~Devices~Appareils~Geräte
+Elettrodomestici~Appliances~Électroménager~Haushaltsgeräte
+TV, Alexa e audio~TV, Alexa and audio~TV, Alexa et audio~TV, Alexa und Audio
+Aperture~Openings~Ouvertures~Öffnungen
+Altro~Other~Autre~Sonstiges
+Spegni la stanza~Turn the room off~Éteindre la pièce~Raum ausschalten
+tocca per avviare~tap to start~toucher pour lancer~zum Starten tippen
+in attesa~waiting~en attente~wartet
+alla base~docked~à la base~in der Station
+sta pulendo~cleaning~nettoie~saugt
+in riproduzione~playing~lecture en cours~spielt
+in pausa~paused~en pause~pausiert
+volume {}~volume {}~volume {}~Lautstärke {}
+accendi o spegni~turn on or off~allumer ou éteindre~ein- oder ausschalten
+riproduci o pausa~play or pause~lecture ou pause~Wiedergabe/Pause
+volume giù~volume down~volume −~leiser
+volume su~volume up~volume +~lauter
+nessun dato in questo periodo~no data in this period~aucune donnée sur la période~keine Daten in diesem Zeitraum
+non attivo~not active~inactif~nicht aktiv
+(non attivo)~(not active)~(inactif)~(nicht aktiv)
+a casa~at home~à la maison~zu Hause
+carico lo storico…~loading history…~chargement de l'historique…~Verlauf wird geladen…
+tempo aperto~time open~temps ouvert~Zeit offen
+tempo acceso~time on~temps allumé~Einschaltdauer
+nessun cambio in questo periodo~no changes in this period~aucun changement sur la période~keine Änderung in diesem Zeitraum
+Impostazioni in Home Assistant~Settings in Home Assistant~Réglages dans Home Assistant~Einstellungen in Home Assistant
+24 ore~24 hours~24 heures~24 Stunden
+7 giorni~7 days~7 jours~7 Tage
+60 giorni~60 days~60 jours~60 Tage
+Varchi~Doors & windows~Accès~Öffnungen
+tutto chiuso~all closed~tout fermé~alles zu
+1 aperto~1 open~1 ouvert~1 offen
+{} aperti~{} open~{} ouverts~{} offen
+Batterie~Batteries~Piles~Batterien
+nessuna al 30% o meno~none at 30% or less~aucune à 30 % ou moins~keine bei 30 % oder weniger
+1 al 30% o meno~1 at 30% or less~1 à 30 % ou moins~1 bei 30 % oder weniger
+{} al 30% o meno~{} at 30% or less~{} à 30 % ou moins~{} bei 30 % oder weniger
+al 30% o meno~at 30% or less~à 30 % ou moins~bei 30 % oder weniger
+da cambiare~replace~à changer~wechseln
+in calo~going down~en baisse~sinkend
+a posto~fine~OK~in Ordnung
+orari e temperature~times and temperatures~horaires et températures~Zeiten und Temperaturen
+carico l'editor…~loading editor…~chargement de l'éditeur…~Editor wird geladen…
+carico il programma…~loading programme…~chargement du programme…~Programm wird geladen…
+Pom.~Aft.~Apr.~Nachm.
+Matt.~Morn.~Mat.~Morg.
+Temperature per stanza~Temperatures by room~Températures par pièce~Temperaturen je Raum
+Programmazione automatica~Automatic programming~Programmation automatique~Automatik
+Modifica programma, fasce e temperature~Edit programme, slots and temperatures~Modifier programme, créneaux et températures~Programm, Zeitfenster und Temperaturen bearbeiten
+Fascia {} {}–{} · cambia adesso, fino al prossimo orario~Slot {} {}–{} · switches now, until the next time~Créneau {} {}–{} · change maintenant, jusqu'au prochain horaire~Fenster {} {}–{} · wechselt jetzt, bis zur nächsten Zeit
+cambia adesso, fino al prossimo orario~switches now, until the next time~change maintenant, jusqu'au prochain horaire~wechselt jetzt, bis zur nächsten Zeit
+Fascia {}~Slot {}~Créneau {}~Fenster {}
+movimento adesso~motion now~mouvement en cours~Bewegung jetzt
+nessun movimento~no motion~aucun mouvement~keine Bewegung
+Telecamere~Cameras~Caméras~Kameras
+nessuna accesa~none on~aucune allumée~keine an
+1 accesa~1 on~1 allumée~1 an
+{} accese~{} on~{} allumées~{} an
+1 acceso~1 on~1 allumé~1 an
+{} accesi~{} on~{} allumés~{} an
+Spegni tutte le luci~Turn all lights off~Éteindre toutes les lumières~Alle Lichter aus
+Interruttori~Switches~Interrupteurs~Schalter
+Ventilatori~Fans~Ventilateurs~Ventilatoren
+Orari e temperature della settimana~Weekly times and temperatures~Horaires et températures de la semaine~Wochenzeiten und Temperaturen
+Modifica stanze e dispositivi~Edit rooms and devices~Modifier pièces et appareils~Räume und Geräte bearbeiten
+24 h fa~24 h ago~il y a 24 h~vor 24 h
+12 h fa~12 h ago~il y a 12 h~vor 12 h
+Divano~Sofa~Canapé~Sofa
+Plafoniera~Ceiling light~Plafonnier~Deckenleuchte
+Soffitto~Ceiling~Plafond~Decke
+Comodino~Bedside~Chevet~Nachttisch
+Placca~Wall switch~Interrupteur mural~Wandschalter
+Presa TV~TV socket~Prise TV~TV-Steckdose
+Carica~Charging~Charge~Laden
+Disco~Disk~Disque~Datenträger
+Sblocca~Unlock~Déverrouiller~Entsperren
+📌 Fissa~📌 Lock~📌 Verrouiller~📌 Fixieren
+Arrotondamento di card e riquadri.~Corner rounding of cards and boxes.~Arrondi des cartes et des cadres.~Eckenrundung der Karten.
+Come si colorano le card accese: sfondo neutro, tinta leggera o colore pieno.~How active cards are coloured: neutral, light tint or solid.~Couleur des cartes actives : neutre, teinte légère ou pleine.~Farbe aktiver Karten: neutral, leicht getönt oder voll.
+Forma dei pulsanti (Acceso, +2°, fino a…).~Button shape (On, +2°, until…).~Forme des boutons (Allumé, +2°, jusqu'à…).~Tastenform (An, +2°, bis…).
+Spazio dentro le card.~Space inside the cards.~Espace dans les cartes.~Abstand in den Karten.
+Come sono disposte stanze, luci e dispositivi. Compatta mette 3 card per riga.~How rooms, lights and devices are arranged. Compact puts 3 cards per row.~Disposition des pièces, lumières et appareils. Compacte : 3 cartes par ligne.~Anordnung von Räumen, Licht und Geräten. Kompakt: 3 Karten pro Zeile.
+Dove sta lo slider della luminosità nelle card luci.~Where the brightness slider sits on light cards.~Position du curseur de luminosité sur les cartes.~Position des Helligkeitsreglers auf Lichtkarten.
+Aspetto dei tasti rapidi in alto (Presenza, Allarme…).~Look of the quick buttons at the top (Presence, Alarm…).~Aspect des boutons rapides en haut (Présence, Alarme…).~Aussehen der Schnelltasten oben (Anwesenheit, Alarm…).
+Stile di barre e curva delle temperature.~Style of bars and temperature curve.~Style des barres et de la courbe des températures.~Stil der Balken und Temperaturkurve.
+Foto in cima alla Home. Non è in anteprima: si vede nella Home.~Photo at the top of Home. Not previewed: you'll see it on Home.~Photo en haut de l'accueil. Pas d'aperçu : visible sur l'accueil.~Foto oben auf der Startseite. Keine Vorschau: dort sichtbar.
+Carattere dei testi.~Text font.~Police des textes.~Schriftart.
+Icone di stanze, luci e menu. Le foto delle lampade Hue restano foto.~Icons for rooms, lights and menu. Hue lamp photos stay photos.~Icônes des pièces, lumières et menu. Les photos des lampes Hue restent des photos.~Symbole für Räume, Licht und Menü. Hue-Lampenfotos bleiben Fotos.
+Disegno sfumato sul fondo delle card.~Faded drawing behind the cards.~Dessin estompé en fond de carte.~Blasses Motiv im Kartenhintergrund.
+Animazioni attive o ferme.~Animations on or off.~Animations actives ou fixes.~Animationen an oder aus.
+Forma dei misuratori circolari della pagina Sistema.~Shape of the round gauges on the System page.~Forme des jauges rondes de la page Système.~Form der Rundanzeigen auf der Systemseite.
+Cornice della pagina. Non è in anteprima: si vede sulla pagina.~Page frame. Not previewed: you'll see it on the page.~Cadre de la page. Pas d'aperçu : visible sur la page.~Seitenrahmen. Keine Vorschau: auf der Seite sichtbar.
+Colore principale al posto di quello della palette.~Main colour instead of the palette one.~Couleur principale à la place de celle de la palette.~Hauptfarbe statt der Palettenfarbe.
+Look pronti~Ready-made looks~Looks prêts~Fertige Looks
+Stile card~Card style~Style des cartes~Kartenstil
+Colore libero~Custom colour~Couleur libre~Eigene Farbe
+Applica~Apply~Appliquer~Anwenden
+Tocca ancora~Tap again~Touchez encore~Nochmal tippen
+non risponde~not responding~ne répond pas~antwortet nicht
+In corso…~Working…~En cours…~Läuft…
+Non riuscito:~Failed:~Échec :~Fehlgeschlagen:
+Non riuscito~Failed~Échec~Fehlgeschlagen
+Applicato ✓~Applied ✓~Appliqué ✓~Angewendet ✓
+Ripristinato ✓~Restored ✓~Rétabli ✓~Zurückgesetzt ✓
+Chiudi~Close~Fermer~Schließen
+Menu~Menu~Menu~Menü
+Quali stanze?~Which rooms?~Quelles pièces ?~Welche Räume?
+Extra~Extras~Extras~Extras
+Come ti salutiamo, che foto vuoi in alto e quali sensori usare. Puoi lasciare tutto com'è.~How to greet you, which photo goes on top and which sensors to use. You can leave everything as it is.~Comment vous saluer, quelle photo en haut et quels capteurs utiliser. Vous pouvez tout laisser tel quel.~Wie wir dich begrüßen, welches Foto oben steht und welche Sensoren genutzt werden. Du kannst alles so lassen.
+Accendi le stanze da mostrare, mettile in ordine con le frecce e scegli il disegno.~Switch on the rooms to show, order them with the arrows and pick a picture.~Activez les pièces à afficher, classez-les avec les flèches et choisissez le dessin.~Räume zum Anzeigen einschalten, mit den Pfeilen ordnen und ein Bild wählen.
+Quello che è colorato comparirà in Psycho. Tocca per aggiungere o togliere.~Highlighted items will appear in Psycho. Tap to add or remove.~Les éléments colorés apparaîtront dans Psycho. Touchez pour ajouter ou retirer.~Farbig markierte Elemente erscheinen in Psycho. Tippen zum Hinzufügen oder Entfernen.
+Telecamere e batterie. Il tema lo scegli dopo, da "Aspetto e personalizzazione".~Cameras and batteries. You pick the theme later, in "Look and personalisation".~Caméras et piles. Le thème se choisit ensuite, dans « Apparence et personnalisation ».~Kameras und Batterien. Das Design wählst du später unter „Aussehen und Anpassung“.
+Temperatura~Temperature~Température~Temperatur
+Temperatura impostata~Set temperature~Consigne~Solltemperatur
+Avviso finestra~Window warning~Alerte fenêtre~Fensterwarnung
+Tasto luci~Light button~Bouton lumière~Lichttaste
+Serve un amministratore.~An administrator is required.~Un administrateur est requis.~Administrator erforderlich.
+Salvataggio non riuscito:~Saving failed:~Échec de l'enregistrement :~Speichern fehlgeschlagen:
+Carico…~Loading…~Chargement…~Lädt…
+Psycho non risponde: {}~Psycho is not responding: {}~Psycho ne répond pas : {}~Psycho antwortet nicht: {}
+La guida va completata da un amministratore.~The setup must be completed by an administrator.~La configuration doit être faite par un administrateur.~Die Einrichtung muss ein Administrator abschließen.
+Avanti~Next~Suivant~Weiter
+Inizia~Start~Commencer~Los geht's
+Nome nel saluto~Name in the greeting~Prénom dans le message d'accueil~Name in der Begrüßung
+Foto in alto (facoltativa)~Header photo (optional)~Photo en haut (facultative)~Foto oben (optional)
+Meteo~Weather~Météo~Wetter
+Qualità dell'aria (PM2.5)~Air quality (PM2.5)~Qualité de l'air (PM2.5)~Luftqualität (PM2.5)
+Togli~Remove~Retirer~Entfernen
+Disegno~Picture~Dessin~Bild
+{} entità~{} entities~{} entités~{} Entitäten
+Non ci sono aree. Creale in Impostazioni → Aree, etichette e zone, poi riapri Psycho.~There are no areas. Create them in Settings → Areas, labels & zones, then reopen Psycho.~Aucune pièce. Créez-les dans Paramètres → Pièces, étiquettes et zones, puis rouvrez Psycho.~Keine Bereiche. Lege sie unter Einstellungen → Bereiche, Labels & Zonen an und öffne Psycho neu.
+Nessuna stanza scelta.~No room selected.~Aucune pièce choisie.~Kein Raum gewählt.
+Stanza {} di {}~Room {} of {}~Pièce {} sur {}~Raum {} von {}
+Interruttori delle luci~Light switches~Interrupteurs des lumières~Lichtschalter
+Porte e finestre~Doors and windows~Portes et fenêtres~Türen und Fenster
+Altre entità della stanza~Other entities in the room~Autres entités de la pièce~Weitere Entitäten im Raum
+Icone in più sulla card~Extra icons on the card~Icônes en plus sur la carte~Zusätzliche Symbole auf der Karte
+Cosa si vede sulla card~What the card shows~Ce que montre la carte~Was die Karte zeigt
+Questa stanza non ha entità: assegnale in Home Assistant.~This room has no entities: assign them in Home Assistant.~Cette pièce n'a pas d'entités : attribuez-les dans Home Assistant.~Dieser Raum hat keine Entitäten: in Home Assistant zuweisen.
+Stanza dopo~Next room~Pièce suivante~Nächster Raum
+Batterie scariche~Low batteries~Piles faibles~Schwache Batterien
+Crea la mia casa~Create my home~Créer ma maison~Mein Zuhause erstellen
+Passo {} di {}~Step {} of {}~Étape {} sur {}~Schritt {} von {}
+Lingua~Language~Langue~Sprache
+Come in Home Assistant~Same as Home Assistant~Comme Home Assistant~Wie in Home Assistant
+Caldaia a gas (facoltativo)~Gas boiler (optional)~Chaudière à gaz (facultatif)~Gasheizung (optional)
+Consumo caldaia (Smc/ora)~Boiler use (Sm³/hour)~Consommation chaudière (Sm³/heure)~Verbrauch Kessel (Sm³/Stunde)
+Prezzo del gas (€/Smc)~Gas price (€/Sm³)~Prix du gaz (€/Sm³)~Gaspreis (€/Sm³)
+Servono per stimare gas e spesa. Lascia vuoto se non ti serve.~Used to estimate gas and cost. Leave empty if you don't need it.~Pour estimer gaz et dépense. Laissez vide si inutile.~Zur Schätzung von Gas und Kosten. Leer lassen, wenn nicht nötig.
+Buongiorno {}~Good morning {}~Bonjour {}~Guten Morgen {}
+Buon pomeriggio {}~Good afternoon {}~Bon après-midi {}~Guten Tag {}
+Buonasera {}~Good evening {}~Bonsoir {}~Guten Abend {}
+fuori~outside~dehors~draußen
+casa~home~maison~Haus
+luci~lights~lumières~Lichter
+zona~zone~zone~Zone
+zone~zones~zones~Zonen
+accesi~on~allumés~an
+aperto~open~ouvert~offen
+aperte~open~ouvertes~offen
+{} aperte~{} open~{} ouvertes~{} offen
+chiusa~closed~fermée~zu
+aperta~open~ouverte~offen
+scarica~low~faible~leer
+scariche~low~faibles~leer
+camere~cameras~caméras~Kameras
+valvola~valve~vanne~Ventil
+valvole~valves~vannes~Ventile
+ferma~idle~à l'arrêt~inaktiv
+stimato~estimated~estimé~geschätzt
+mese~month~mois~Monat
+stagione~season~saison~Saison
+Fascia {} {}–{}~Slot {} {}–{}~Créneau {} {}–{}~Fenster {} {}–{}
+● = programma attivo~● = active programme~● = programme actif~● = aktives Programm
+{} ●~{} ●~{} ●~{} ●
+Copia {} su~Copy {} to~Copier {} sur~{} kopieren auf
+venerdì~Friday~vendredi~Freitag
+lunedì~Monday~lundi~Montag
+martedì~Tuesday~mardi~Dienstag
+mercoledì~Wednesday~mercredi~Mittwoch
+giovedì~Thursday~jeudi~Donnerstag
+sabato~Saturday~samedi~Samstag
+domenica~Sunday~dimanche~Sonntag
+{} giorni~{} days~{} jours~{} Tage
+{} replicata su {}~{} copied to {}~{} recopié sur {}~{} übertragen auf {}
+spenta~off~éteint~aus
+spento~off~éteint~aus
+accesa~on~allumé~an
+acceso~on~allumé~an
+↶ Indietro~↶ Back~↶ Retour~↶ Zurück
+`;
+
+export function psychoI18n(lang) {
+  const col = {en:1, fr:2, de:3}[lang];
+  const exact = new Map(), rules = [], done = new WeakMap(), cache = new Map();
+  if (col) for (const line of DICT.split('\n')) {
+    const p = line.split('~');
+    if (p.length < 4) continue;
+    if (!p[0].includes('{}')) exact.set(p[0], p[col]);
+    else rules.push({n:p[0].replace(/\{\}/g, '').length, out:p[col],
+      re:new RegExp('^' + p[0].split('{}').map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.*?)') + '$')});
+  }
+  rules.sort((a, b) => b.n - a.n);
+  function one(s, depth) {
+    if (exact.has(s)) return exact.get(s);
+    for (const sep of [' · ', ' | ', ', ']) if (s.includes(sep)) {
+      const parts = s.split(sep), out = parts.map(x => one(x, depth + 1));
+      if (out.some((x, i) => x !== parts[i])) return out.join(sep);
+    }
+    if (s.startsWith('· ')) return '· ' + one(s.slice(2), depth + 1);
+    if (depth < 4) for (const r of rules) {
+      const m = s.match(r.re);
+      if (m) { let i = 0; return r.out.replace(/\{\}/g, () => { const x = m[++i] ?? ''; return x ? one(x, depth + 1) : x; }); }
+    }
+    return s;
+  }
+  function tr(raw) {
+    if (!col || !raw) return raw;
+    let out = cache.get(raw);
+    if (out === undefined) {
+      const m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/), core = m[2].replace(/\s+/g, ' ');
+      const t = core ? one(core, 0) : core;
+      out = t === core ? raw : m[1] + t + m[3];
+      if (cache.size > 4000) cache.clear();
+      cache.set(raw, out);
+    }
+    return out;
+  }
+  const ATTR = ['placeholder', 'title', 'aria-label'];
+  function node(n) {
+    if (n.nodeType === 3) {
+      if (done.get(n) === n.nodeValue) return;
+      const t = tr(n.nodeValue);
+      done.set(n, t);
+      if (t !== n.nodeValue) n.nodeValue = t;
+    } else if (n.nodeType === 1 || n.nodeType === 11) {
+      if (/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName) || n.dataset?.noi18n !== undefined) return;
+      if (n.nodeType === 1) for (const a of ATTR) if (n.hasAttribute(a)) { const v = n.getAttribute(a), t = tr(v); if (t !== v) n.setAttribute(a, t); }
+      for (const c of n.childNodes) node(c);
+    }
+  }
+  return {tr, watch(root) {
+    if (!col) return {disconnect() {}};
+    node(root);
+    const o = new MutationObserver(list => {
+      for (const m of list) {
+        if (m.type === 'characterData') node(m.target);
+        else if (m.type === 'attributes') node(m.target);
+        else m.addedNodes.forEach(node);
+      }
+    });
+    o.observe(root, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:ATTR});
+    return o;
+  }};
+}

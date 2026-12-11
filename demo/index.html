@@ -26,13 +26,24 @@ S['media_player.alexa_soggiorno'].attributes.friendly_name='Alexa';
 
 let saved=null;try{saved=JSON.parse(localStorage.getItem('psycho-demo'))}catch(e){}
 if(location.search.includes('guida'))saved=null;
+const q=new URLSearchParams(location.search);
 const ha=document.querySelector('home-assistant');
 const upd=(id,fn)=>{const o=S[id];if(!o)return;const n=JSON.parse(JSON.stringify(o));fn(n);n.last_updated=new Date(Date.now()+Math.random()).toISOString();S[id]=n};
 ha.hass={states:S,user:{name:'Anna',is_admin:true},entities:E,devices:{},areas:A,callService:async(d,s,x)=>{[].concat(x.entity_id||[]).forEach(e=>upd(e,n=>{
  if(s==='toggle')n.state=n.state==='on'?'off':'on';else if(s==='turn_off')n.state='off';else if(s==='turn_on'){n.state='on';if(x.brightness_pct)n.attributes.brightness=x.brightness_pct*2.55}
  else if(s==='set_temperature'){n.attributes.temperature=x.temperature;n.attributes.hvac_action=x.temperature>n.attributes.current_temperature?'heating':'idle'}
- else if(s==='set_hvac_mode'){n.state=x.hvac_mode;n.attributes.hvac_action=x.hvac_mode==='off'?'off':'heating'}}))},callWS:async m=>{if(m.type==='psycho/get')return{config:saved};if(m.type==='psycho/save'){saved=m.config;try{localStorage.setItem('psycho-demo',JSON.stringify(saved))}catch(e){}}return{}},callApi:async(m,u)=>{const id=(u.match(/filter_entity_id=([\w.]+)/)||[])[1],c=id&&id.startsWith('climate.'),o=[];for(let i=96;i>=0;i--)o.push({entity_id:id,state:c?'heat':String((20+Math.sin(i/9)*1.4).toFixed(1)),last_changed:new Date(Date.now()-i*9e5).toISOString(),last_updated:new Date(Date.now()-i*9e5).toISOString(),attributes:c?{current_temperature:+(20+Math.sin(i/9)*1.4).toFixed(1),temperature:21,hvac_action:Math.sin(i/9)<0?'heating':'idle'}:{}});return[o]}};
+ else if(s==='set_hvac_mode'){n.state=x.hvac_mode;n.attributes.hvac_action=x.hvac_mode==='off'?'off':'heating'}}))},language:q.get('lang')||'it',callWS:async m=>{if(m.type==='psycho/risc')return risc(m);if(m.type==='psycho/get')return{config:saved};if(m.type==='psycho/save'){saved=m.config;try{localStorage.setItem('psycho-demo',JSON.stringify(saved))}catch(e){}}return{}},callApi:async(m,u)=>{const id=(u.match(/filter_entity_id=([\w.]+)/)||[])[1],c=id&&id.startsWith('climate.'),o=[];for(let i=96;i>=0;i--)o.push({entity_id:id,state:c?'heat':String((20+Math.sin(i/9)*1.4).toFixed(1)),last_changed:new Date(Date.now()-i*9e5).toISOString(),last_updated:new Date(Date.now()-i*9e5).toISOString(),attributes:c?{current_temperature:+(20+Math.sin(i/9)*1.4).toFixed(1),temperature:21,hvac_action:Math.sin(i/9)<0?'heating':'idle'}:{}});return[o]}};
+
+const day=[['00:00','Notte'],['06:30','Mattina'],['08:30','Notte'],['17:00','Comfort'],['22:30','Notte']],ZK=['salotto','camera'],o={},fa={};
+for(const[n,h]of[['Lavoro',20],['Tiepido',19],['Natale',20.5]]){o[n]=Array.from({length:7},()=>JSON.parse(JSON.stringify(day)));fa[n]={Mattina:{},Comfort:{},Notte:{}};ZK.forEach(k=>{fa[n].Mattina[k]=h;fa[n].Comfort[k]=h+.5;fa[n].Notte[k]=16})}
+const dk=i=>new Date(Date.now()-i*864e5).toISOString().slice(0,10),sto={};for(let i=13;i>=0;i--)sto[dk(i)]={salotto:+(1.6+Math.sin(i)*.7).toFixed(2),camera:+(1.1+Math.cos(i)*.5).toFixed(2),_h:+(3.4+Math.sin(i)*1.2).toFixed(1)};
+const mm=dk(0).slice(0,7),RS={stagione:'Lavoro',auto:true,manuali:{},fasce:fa,orari:o,fin:{},aggiornato:now,smc_h:.8,prezzo:1.05,gas:{giorno_rif:dk(0),mese_rif:mm,oggi:{salotto:1.2,camera:.7},ore_oggi:2.4,mese:{salotto:18.4,camera:12.1},ore_mese:38,stagione:{salotto:74,camera:51},ore_stagione:156,mesi:{[mm]:{salotto:18.4,camera:12.1,_h:38},'2026-11':{salotto:44,camera:30,_h:92}},storico:sto}};
+const risc=m=>{if(m.op==='auto')RS.auto=!RS.auto;if(m.op==='save')for(const k of['stagione','fasce','orari','manuali'])if(m[k])RS[k]=m[k];
+ if(m.op==='bypass')RS.fin[m.zona]=RS.fin[m.zona]==='bypass'?'':'bypass';
+ if(m.op==='manual'){const c='climate.'+m.zona,t=+m.temperatura;RS.manuali[m.zona]={t,fino:new Date(Date.now()+(m.minuti||60)*6e4).toISOString()};upd(c,n=>{n.state='heat';n.attributes.temperature=t;n.attributes.hvac_action=t>n.attributes.current_temperature?'heating':'idle'});ha.hass={...ha.hass,states:{...S}}}
+ if(m.op==='cancel'){delete RS.manuali[m.zona]}RS.aggiornato=new Date(Date.now()+Math.random()).toISOString();return JSON.parse(JSON.stringify(RS))};
 
 await import('../custom_components/psycho/frontend/psycho.js');
 const p=document.createElement('psycho-panel');document.body.appendChild(p);p.hass=ha.hass;p.narrow=false;
+
 </script></body></html>

@@ -7,10 +7,12 @@ from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.storage import Store
 
 from .const import DOMAIN, URL_BASE, VERSION
+from .risc import Heating
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
@@ -25,6 +27,9 @@ async def async_setup(hass: HomeAssistant, config) -> bool:
     )
     websocket_api.async_register_command(hass, ws_get)
     websocket_api.async_register_command(hass, ws_save)
+    heating = hass.data[f"{DOMAIN}_risc"] = Heating(hass, _store(hass))
+    await heating.async_load()
+    websocket_api.async_register_command(hass, ws_risc)
     return True
 
 
@@ -63,3 +68,40 @@ async def ws_get(hass, connection, msg):
 async def ws_save(hass, connection, msg):
     await _store(hass).async_save(msg["config"])
     connection.send_result(msg["id"])
+
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "psycho/risc",
+        vol.Required("op"): vol.In(["get", "save", "auto", "bypass", "manual", "cancel"]),
+        vol.Optional("zona"): str,
+        vol.Optional("temperatura"): vol.Coerce(float),
+        vol.Optional("minuti"): vol.All(vol.Coerce(int), vol.Range(min=5, max=480)),
+        vol.Optional("raggiungi", default=False): bool,
+        vol.Optional("stagione"): str,
+        vol.Optional("fasce"): dict,
+        vol.Optional("orari"): dict,
+        vol.Optional("manuali"): dict,
+    }
+)
+@websocket_api.async_response
+async def ws_risc(hass, connection, msg):
+    heating = hass.data[f"{DOMAIN}_risc"]
+    context = connection.context(msg)
+    op = msg["op"]
+    try:
+        if op == "save":
+            await heating.async_save_program(msg, context)
+        elif op == "auto":
+            await heating.async_toggle_auto(context)
+        elif op == "bypass":
+            await heating.async_bypass(msg["zona"])
+        elif op == "manual":
+            await heating.async_manual(msg["zona"], msg["temperatura"], msg.get("minuti"), msg["raggiungi"], context)
+        elif op == "cancel":
+            await heating.async_cancel(msg["zona"], context)
+    except (KeyError, ValueError, HomeAssistantError) as err:
+        connection.send_error(msg["id"], "failed", str(err))
+        return
+    connection.send_result(msg["id"], await heating.async_get())

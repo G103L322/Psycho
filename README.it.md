@@ -1,0 +1,96 @@
+<p align="center"><img src="custom_components/psycho/brand/icon.png" width="110" alt="Psycho"></p>
+<h1 align="center">Psycho</h1>
+<p align="center"><b>La tua casa in una dashboard, creata da una guida. Senza scrivere codice.</b><br>Per Home Assistant · telefono e computer · Italiano, English, Français, Deutsch · <b>Beta 0.4.0</b><br><a href="README.md">Read in English</a></p>
+
+<p align="center"><img src="media/copertina.png" alt="La stessa casa in quattro look"></p>
+
+▶️ **[Guarda il giro completo (2 minuti)](media/psycho.mp4)**
+
+## 🏠 La casa a colpo d’occhio
+
+Una card per stanza con temperatura, umidità, luci, finestre e dispositivi. Toccandola si apre il pop-up con la foto della stanza, il termostato, gli slider delle luci, le prese con i consumi, Alexa e TV. Dalla barra in alto apri riscaldamento, finestre aperte, luci, batterie scariche e telecamere.
+
+<table>
+<tr><td align="center"><img src="media/screens/home.png" width="250" alt="Home"><br><sub>Home</sub></td><td align="center"><img src="media/screens/room.png" width="250" alt="Pop-up stanza"><br><sub>Pop-up stanza</sub></td><td align="center"><img src="media/screens/lights.png" width="250" alt="Tutte le luci"><br><sub>Tutte le luci</sub></td></tr>
+</table>
+
+<p align="center"><img src="media/rooms.gif" width="320" alt="Pop-up stanza"></p>
+
+## 🎨 28 look pronti, e poi li modifichi
+
+Un tocco cambia tutto. Poi regoli forma, riempimento, pulsanti, disposizione, slider, grafici, caratteri, icone, rilievo delle card (argilla, neumorfismo, vetro, brutale, tonale), movimento e colore di accento, con l’anteprima prima di applicare.
+
+<p align="center"><img src="media/themes.gif" width="320" alt="Themes"></p>
+
+<table>
+<tr><td align="center"><img src="media/screens/theme-glass.png" width="250" alt="Vetro Frost"><br><sub>Vetro Frost</sub></td><td align="center"><img src="media/screens/theme-gold.png" width="250" alt="Ebano Oro"><br><sub>Ebano Oro</sub></td><td align="center"><img src="media/screens/theme-violet.png" width="250" alt="Skeuo Viola"><br><sub>Skeuo Viola</sub></td></tr>
+<tr><td align="center"><img src="media/screens/theme-bento.png" width="250" alt="Bento Chiaro"><br><sub>Bento Chiaro</sub></td><td align="center"><img src="media/screens/theme-blue.png" width="250" alt="Azzurro SOS"><br><sub>Azzurro SOS</sub></td><td align="center"><img src="media/screens/customise.png" width="250" alt="Personalizza"><br><sub>Personalizza</sub></td></tr>
+</table>
+
+<p align="center"><img src="media/customise.gif" width="320" alt="Personalizza"></p>
+
+## ✋ Sposta e ridimensiona
+
+Tocca il pulsante con le quattro frecce, trascina le card dove vuoi, tira l’angolo per ridimensionarle e premi **Salva**.
+
+<p align="center"><img src="media/move.gif" width="320" alt="Sposta e ridimensiona"></p>
+
+## 🔥 Riscaldamento
+
+- Programmi settimanali con fasce e modalità, modificabili dalla dashboard
+- Temperatura manuale, +2°, oppure **fino a** una temperatura e poi torna al programma
+- Pausa finestra: dopo 3 minuti di finestra aperta la stanza va a 7° (con la programmazione automatica accesa)
+- Stima di gas e spesa, facoltativa: nella guida inserisci consumo della caldaia e prezzo
+
+La programmazione automatica parte **spenta**: Psycho non comanda i termostati finché non la accendi o usi un tasto del riscaldamento.
+
+<p align="center"><img src="media/heating.gif" width="320" alt="Riscaldamento"></p>
+
+<table>
+<tr><td align="center"><img src="media/screens/heating.png" width="250" alt="Riscaldamento"><br><sub>Riscaldamento</sub></td><td align="center"><img src="media/screens/until.png" width="250" alt="Fino a…"><br><sub>Fino a…</sub></td><td align="center"><img src="media/screens/week.png" width="250" alt="Settimana"><br><sub>Settimana</sub></td></tr>
+<tr><td align="center"><img src="media/screens/editor.png" width="250" alt="Editor programmi"><br><sub>Editor programmi</sub></td><td align="center"><img src="media/screens/move.png" width="250" alt="Sposta e ridimensiona"><br><sub>Sposta e ridimensiona</sub></td></tr>
+</table>
+
+## 🧭 Guida in 4 passi
+
+Psycho legge le tue aree e propone le scelte. Per ogni stanza decidi quali entità mostrare, quali icone mettere sulla card e cosa nascondere. La lingua segue Home Assistant e si può cambiare al primo passo. La guida non modifica aree o dispositivi.
+
+Per rifarla: **Aspetto e personalizzazione → Modifica stanze e dispositivi**.
+
+<table>
+<tr><td align="center"><img src="media/screens/wizard1.png" width="250" alt="1. La tua casa"><br><sub>1. La tua casa</sub></td><td align="center"><img src="media/screens/wizard2.png" width="250" alt="2. Stanze"><br><sub>2. Stanze</sub></td><td align="center"><img src="media/screens/wizard3.png" width="250" alt="3. Cosa mostrare"><br><sub>3. Cosa mostrare</sub></td></tr>
+<tr><td align="center"><img src="media/screens/wizard4.png" width="250" alt="4. Extra"><br><sub>4. Extra</sub></td></tr>
+</table>
+
+## 📦 Installazione
+
+Serve Home Assistant **2026.12** o successivo e un account GitHub gratuito. La guida va completata da un amministratore.
+
+1. Fai un backup.
+2. Apri **Impostazioni → Marketplace** e scegli **Add from link**.
+3. Incolla `https://github.com/G103L322/Psycho`. La prima volta Home Assistant chiede di collegare GitHub.
+4. Scarica **Psycho** e riavvia Home Assistant.
+5. Vai in **Impostazioni → Dispositivi e servizi → Aggiungi integrazione** e cerca **Psycho**.
+6. Apri **Psycho** dal menu e segui la guida.
+
+Prima assegna le entità alle aree: la guida parte da lì.
+
+## 🌿 Hai un cabinet per le piante?
+
+È in programma una card dedicata con guida piante, in una repository a parte: indicherai le varietà che hai e dove le tieni, per regolare temperatura e umidità.
+
+## 🧪 Beta
+
+È una versione di prova. Se qualcosa non è chiaro o non funziona, apri una [segnalazione](https://github.com/G103L322/Psycho/issues) con uno screenshot, indicando dispositivo e versione di Home Assistant.
+
+## Crediti per le icone
+
+- [Twemoji](https://github.com/jdecked/twemoji), CC BY 4.0
+- [OpenMoji](https://openmoji.org), CC BY-SA 4.0
+- [Noto Emoji](https://github.com/googlefonts/noto-emoji), Google
+- [Lucide](https://lucide.dev), ISC
+- [Tabler Icons](https://tabler.io/icons), MIT
+- [Phosphor](https://phosphoricons.com), MIT
+- [Material Symbols](https://github.com/google/material-design-icons), Apache 2.0
+
+Le schermate sono dell’interfaccia in inglese.

@@ -1,8 +1,10 @@
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const BASE = new URL('.', import.meta.url).pathname;
+import {psychoI18n} from './i18n.js?v=0.4.0';
+const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Garage'],['Cabinet','Piante']];
-const GUESS = [['soggiorno','Soggiorno'],['salotto','Soggiorno'],['living','Soggiorno'],['sala','Soggiorno'],['cucina','Cucina'],['kitchen','Cucina'],['cameretta','Cameretta'],['camera','Camera'],['bedroom','Camera'],['bagnetto','Bagnetto'],['lavanderia','Bagnetto'],['bagno','Bagno'],['bath','Bagno'],['ingresso','Ingresso'],['entrata','Ingresso'],['corridoio','Ingresso'],['ripostiglio','Ripostiglio'],['cantina','Cantina'],['garage','Vespa'],['piante','Cabinet']];
+const GUESS = [['soggiorno','Soggiorno'],['salotto','Soggiorno'],['living','Soggiorno'],['sala','Soggiorno'],['cucina','Cucina'],['kitchen','Cucina'],['cameretta','Cameretta'],['camera','Camera'],['bedroom','Camera'],['bagnetto','Bagnetto'],['lavanderia','Bagnetto'],['bagno','Bagno'],['bath','Bagno'],['ingresso','Ingresso'],['entrata','Ingresso'],['corridoio','Ingresso'],['ripostiglio','Ripostiglio'],['cantina','Cantina'],['garage','Vespa'],['piante','Cabinet'],['salon','Soggiorno'],['séjour','Soggiorno'],['wohnzimmer','Soggiorno'],['cuisine','Cucina'],['küche','Cucina'],['kinderzimmer','Cameretta'],['chambre','Camera'],['schlafzimmer','Camera'],['salle de bain','Bagno'],['bad','Bagno'],['entrée','Ingresso'],['flur','Ingresso'],['keller','Cantina'],['cave','Cantina']];
 const LIGHT_ICON = [[/piantana|lampada|lamp\b/i,'lampada'],[/comodino|abat/i,'abat'],[/scrivania|desk/i,'scriv'],[/strip/i,'striscia'],[/applique|parete/i,'appl'],[/specchio/i,'glowbar']];
 const APPL = [[/lavatrice|washer|washing/i,'lavatrice'],[/asciugatrice|dryer/i,'asciugatrice'],[/lavastoviglie|dishwasher/i,'lavastoviglie'],[/frigo|fridge|freezer|congelatore/i,'frigorifero'],[/microonde|microwave/i,'microonde'],[/friggitrice|fryer/i,'friggitrice'],[/induzione|piano cottura/i,'induzione'],[/stufa|stufetta|heater/i,'stufetta'],[/ventilatore/i,'ventilatore']];
 const OPEN_CLASSES = ['door','window','opening','garage_door'];
@@ -28,6 +30,15 @@ class PsychoPanel extends HTMLElement {
   }
   set narrow(v) { this._narrow = v; const m = this.shadowRoot.querySelector('.menu'); if (m) m.hidden = !v; }
   set hass(h) { const first = !this._hass; this._hass = h; if (first) this.load(); }
+  get lang() {
+    const l = this.draft?.lang || this.cfg?.lang || (this.hass?.locale?.language || this.hass?.language || 'en').slice(0, 2);
+    return LANGS.some(x => x[0] === l) ? l : 'en';
+  }
+  translate() {
+    if (this.i18nLang === this.lang) return;
+    this.i18nLang = this.lang; this.i18n?.disconnect();
+    this.i18n = psychoI18n(this.lang).watch(this.shadowRoot);
+  }
   get hass() { return this._hass; }
   async load() {
     try { this.cfg = (await this.hass.callWS({type:'psycho/get'})).config; }
@@ -97,7 +108,7 @@ class PsychoPanel extends HTMLElement {
       const motion = dev && this.all('binary_sensor').find(b => this.reg(b).device_id === dev && ['motion', 'occupancy'].includes(this.dc(b)));
       return [i, this.name(i), motion || ''];
     });
-    return {name:c.name, photo:c.photo || '', batteries:c.batteries !== false, home:{weather:has(c.weather) ? c.weather : null, air:has(c.air) ? c.air : null}, cams:cams(c.cams), rooms,
+    return {lang:this.lang, name:c.name, photo:c.photo || '', batteries:c.batteries !== false, home:{weather:has(c.weather) ? c.weather : null, air:has(c.air) ? c.air : null}, cams:cams(c.cams), rooms,
       sheet:open => { const m = this.shadowRoot.querySelector('.menu'); if (m) m.hidden = open || !this._narrow; },
       setup:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.startWizard(); this.render(); }};
   }
@@ -121,13 +132,15 @@ class PsychoPanel extends HTMLElement {
     if (a === 'batt') d.batteries = !d.batteries;
     if (a === 'nophoto') d.photo = '';
     if (a === 'finish') return this.finish();
-    if (a === 'cancel') this.view = 'app';
+    if (a === 'cancel') { this.view = 'app'; delete this.draft; }
     this.render();
   }
   onChange(e) {
     const t = e.target, d = this.draft;
     if (t.dataset.photo !== undefined) return this.photo(t.files[0]);
     if (t.dataset.f) d[t.dataset.f] = t.value;
+    if (t.dataset.gas) d.gas = {...d.gas, [t.dataset.gas]:t.value};
+    if (t.dataset.f === 'lang') { this.box.innerHTML = ''; return this.render(); }
     if (t.dataset.r) this.onRooms[this.ri][t.dataset.r] = t.value;
     if (t.dataset.art !== undefined) { d.rooms[+t.dataset.art].icon = t.value; }
   }
@@ -146,11 +159,12 @@ class PsychoPanel extends HTMLElement {
     const cfg = {...this.draft, version:2, done:true};
     try { await this.hass.callWS({type:'psycho/save', config:cfg}); }
     catch (e) { return alert('Salvataggio non riuscito: ' + e.message); }
-    this.cfg = cfg; this.view = 'app'; this.render();
+    this.cfg = cfg; this.view = 'app'; delete this.draft; this.render();
   }
 
   /* ---------- disegno ---------- */
   render() {
+    this.translate();
     if (this.view === 'app') {
       window.PSYCHO = this.appCfg();
       this.box.innerHTML = `<iframe title="Psycho" src="${BASE}app.html?v=${VERSION}"></iframe><button class="menu" data-a="menu" aria-label="Menu"${this._narrow ? '' : ' hidden'}>☰</button>`;
@@ -170,7 +184,8 @@ class PsychoPanel extends HTMLElement {
   wizard() {
     const d = this.draft, s = this.step;
     let title = STEPS[s], body = '', next = `<button class="main" data-a="next">${s ? 'Avanti' : 'Inizia'}</button>`, back = s ? 'prev' : '';
-    if (s === 0) body = `<label class="f">Nome nel saluto<input data-in="name" value="${esc(d.name)}"></label>
+    if (s === 0) body = `<label class="f">Lingua<select data-f="lang"><option value="">Come in Home Assistant</option>${LANGS.map(([id, n]) => `<option value="${id}" data-noi18n${d.lang === id ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="f">Nome nel saluto<input data-in="name" value="${esc(d.name)}"></label>
       <label class="f">Foto in alto (facoltativa)<input type="file" accept="image/*" data-photo></label>
       ${d.photo ? `<div class="prev" style="background-image:url(${d.photo})"><button data-a="nophoto">Togli</button></div>` : ''}
       <label class="f">Meteo<select data-f="weather">${this.options(this.all('weather'), d.weather)}</select></label>
@@ -207,7 +222,10 @@ class PsychoPanel extends HTMLElement {
     if (s === 3) {
       const cams = this.all('camera');
       body = (cams.length ? `<h3>Telecamere</h3><div class="chips">${cams.map(i => `<button class="chip${d.cams.includes(i) ? ' on' : ''}" data-a="cam" data-v="${esc(i)}">${esc(this.name(i))}</button>`).join('')}</div>` : '')
-        + `<div class="row"><div class="grow"><b>Batterie scariche</b></div>${this.sw(d.batteries, 'batt')}</div>`;
+        + `<div class="row"><div class="grow"><b>Batterie scariche</b></div>${this.sw(d.batteries, 'batt')}</div>`
+        + (this.onRooms.some(r => r.climate) ? `<h3>Caldaia a gas (facoltativo)</h3><small>Servono per stimare gas e spesa. Lascia vuoto se non ti serve.</small>
+          <label class="f">Consumo caldaia (Smc/ora)<input data-gas="smc_h" inputmode="decimal" value="${esc(d.gas?.smc_h)}"></label>
+          <label class="f">Prezzo del gas (€/Smc)<input data-gas="price" inputmode="decimal" value="${esc(d.gas?.price)}"></label>` : '');
       next = '<button class="main" data-a="finish">Crea la mia casa</button>';
     }
     return `<div class="wiz"><div class="top">${this._narrow ? '<button class="ib" data-a="menu" aria-label="Menu">☰</button>' : ''}<div class="dots">${STEPS.map((_, i) => `<i class="${i <= s ? 'on' : ''}"></i>`).join('')}</div>${this.cfg?.done ? '<button class="ib" data-a="cancel" aria-label="Chiudi">✕</button>' : ''}</div>
