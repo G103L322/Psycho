@@ -1,6 +1,15 @@
 // Lingue di Psycho: le scritte sono in italiano nel codice, qui c'è la versione en / fr / de.
 // {} = parte variabile (numero, ora, nome). Una riga: italiano~inglese~francese~tedesco
 const DICT = `
+Aggiungi entità alle stanze~Add entities to rooms~Ajouter des entités aux pièces~Entitäten zu Räumen hinzufügen
+Entità nuove trovate~New entities found~Nouvelles entités trouvées~Neue Entitäten gefunden
+Aggiungi alle stanze~Add to rooms~Ajouter aux pièces~Zu Räumen hinzufügen
+Vengono aggiunte solo quelle selezionate. Tocca per sceglierle.~Only the selected ones are added. Tap to choose.~Seules les entités sélectionnées sont ajoutées. Touchez pour choisir.~Nur die ausgewählten werden hinzugefügt. Zum Auswählen tippen.
+Escluse in precedenza~Previously left out~Écartées auparavant~Zuvor ausgeschlossen
+Mostra anche le escluse in precedenza~Also show the ones left out before~Afficher aussi les entités écartées~Auch die ausgeschlossenen anzeigen
+Non c'è niente da aggiungere.~There is nothing to add.~Il n'y a rien à ajouter.~Es gibt nichts hinzuzufügen.
+Non ora~Not now~Pas maintenant~Nicht jetzt
+Aggiungi le selezionate~Add selected~Ajouter la sélection~Ausgewählte hinzufügen
 Casa~Home~Maison~Zuhause
 Spento~Off~Éteint~Aus
 Spenta~Off~Désactivée~Aus

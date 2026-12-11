@@ -1074,6 +1074,7 @@ html body .rm .vl>img.th{width:28px!important;height:28px!important;object-fit:c
 .ecoCols .ecoC>.hero{width:100%!important;margin:0 0 10px!important;border-radius:24px;overflow:hidden;position:relative;flex:none}
 .ecoCols .ecoC>.shot{width:100%!important;box-sizing:border-box;margin:0 0 10px!important;height:auto!important;aspect-ratio:4/3;border-radius:24px;overflow:hidden;position:relative;flex:none}
 .ecoCols .ecoC>.shot{background-size:cover!important;background-position:center bottom!important}.ecoCols .ecoC>.shot.sg{aspect-ratio:842/444}
+.hero .fc,.mns .mo,.mns .mo *,[data-go],[data-sga]{cursor:pointer!important}
 .ecoFun>h2{margin:14px 0 8px}.ecoFun>h2:first-child{margin-top:0}.ecoFun>.pad{padding:0}
 body.psy-wide{max-width:1480px!important;margin-left:auto!important;margin-right:auto!important}
 body.psy-phone{max-width:480px!important;margin-left:auto!important;margin-right:auto!important}
@@ -2635,7 +2636,7 @@ const ORD=Object.entries(ROOMS).map(([id,r])=>[r.name,id]);
 const lamps=id=>ROOMS[id].LIGHTS.filter(l=>l[2]!=='ventola').map(l=>l[0]);
 const num=e=>{const v=parseFloat(st(e).state);return isNaN(v)?null:v};
 
-const rooms=()=>ORD.map(([n,id])=>{const c=ROOMS[id],v=c.CL?st(c.CL):null,t=c.T?num(c.T):v?v.attributes.current_temperature??null:null;
+const rooms=()=>ORD.map(([n,id])=>{const c=ROOMS[id],v=c.CL?st(c.CL):null,t=(c.T?num(c.T):null)??(v?v.attributes.current_temperature??null:null);
  return[n,t,c.U?num(c.U):null,v?v.attributes.temperature??null:null,v&&v.attributes.hvac_action==='heating'?1:0,id,lamps(id).some(e=>st(e).state==='on')?1:0,c.art,c.hide,lamps(id).length]});
 const avg=a=>{const v=a.filter(x=>x!=null&&!isNaN(x));return v.length?v.reduce((s,x)=>s+ +x,0)/v.length:null};
 const homeVal=()=>{const H=CFG.home||{},w=H.weather?st(H.weather):null,a=(w&&w.attributes)||{},R=rooms();
@@ -2879,6 +2880,7 @@ function act(a){const[k,e,v]=a.split(':');
  else if(k==='alloff'){if(OFF.length)call('homeassistant','turn_off',{entity_id:OFF})}
  else if(k==='info'){go(e);return}
  else if(k==='ha'||k==='live'){more(e);return}
+ else if(k==='addent'){try{parent.PSYCHO.add()}catch(x){}return}
  else if(k==='setup'){try{parent.PSYCHO.setup()}catch(x){}return}
  else if(k==='hr')hr=+e;
  draw()}
@@ -3074,7 +3076,7 @@ ${Z.map(zcard).join('')}${valvole()}${PSZ.Z.length&&st('sensor.gas_riscaldamento
  if(p==='prog')return progPage();
  if(p==='week')return head2('Settimana',risc()?'programma '+RISC.es(RISC.P())+(['','Spento',undefined].includes(RISC.P().stagione)?' (non attivo)':''):'orari e temperature','rad')+`<div class="pad cp">${riepilogo()||'<small class="hv0">carico il programma…</small>'}</div>`;
  if(p==='varchi')return varchi();if(p==='batt')return batterie();if(p==='cam')return camPage();
- if(p==='stile')return head2('Aspetto','personalizza tutto','style')+'<div class="pad cp"><button class="all" data-sga="setup">Modifica stanze e dispositivi</button></div>'+psyScr()+aspPanel();
+ if(p==='stile')return head2('Aspetto','personalizza tutto','style')+'<div class="pad cp"><button class="all" data-sga="setup">Modifica stanze e dispositivi</button><button class="all" data-sga="addent">Aggiungi entità alle stanze</button></div>'+psyScr()+aspPanel();
  return ''}
 
 const aspPrev=()=>{
@@ -3260,7 +3262,7 @@ function psyAsk(){const b=(v,t)=>'<button data-psv="room:'+esc(v)+'">'+esc(t)+'<
  return '<div class="card psyscr" style="padding:14px"><b>Quale stanza vuoi in questa colonna?</b><div class="r">'+psyRooms().map(([,nm])=>b(nm,nm)).join('')+b('-','Nessuna')+'</div></div>'}
 // una sola card per telecamera: HD, SD, Direct ecc. sono la stessa; quelle non disponibili restano fuori
 function psyCamList(){const best=new Map();for(const c of CAMS){const x=st('camera.'+c[0]);if(x.state==='unavailable'||x.state==='unknown')continue;
-  const nm=String((x.attributes||{}).friendly_name||c[1]||c[0]).toLowerCase(),base=nm.replace(/\([^)]*\)/g,' ').replace(/[_-]/g,' ').replace(/\b(hd|sd|stream|direct|sub|main|substream|mainstream|fluent|clear|snapshot|live)\b/g,' ').replace(/\s+/g,' ').trim()||nm;
+  const nm=String((x.attributes||{}).friendly_name||c[1]||c[0]).toLowerCase(),base=nm.replace(/\([^)]*\)/g,' ').replace(/[_-]/g,' ').replace(/\b(main|sub|clear|live)\s*stream\b/g,' ').replace(/\b(hd|sd|stream|direct|substream|mainstream|fluent|snapshot)\b/g,' ').replace(/\s+/g,' ').trim()||nm;
   const rank=(nm.trim()===base?0:/\bsd\b|\bsub/.test(nm)?3:/direct|snapshot/.test(nm)?2:1);
   const cur=best.get(base);if(!cur||rank<cur[0])best.set(base,[rank,c])}
  return [...best.values()].map(v=>v[1])}
@@ -3340,7 +3342,8 @@ draw();
   }catch(e){}
  }
  need();try{new MutationObserver(need).observe(document.body,{attributes:true,attributeFilter:['data-sty']})}catch(e){}
- try{const v=localStorage.getItem('psy-ic');const o=OPT.find(x=>x[0]==='ic');if(v&&o&&o[2].some(x=>x[0]===v))AS.ic=v}catch(e){}
+ try{const v=localStorage.getItem('psy-ic');const o=OPT.find(x=>x[0]==='ic');if(v&&o&&o[2].some(x=>x[0]===v))AS.ic=SV.AS.ic=v}catch(e){}
+ try{const v=localStorage.getItem('psy-pal');if(v&&PAL.some(x=>x[0]===v))pal=SV.pal=v}catch(e){}
  try{draw()}catch(e){}
 })();
 </script>

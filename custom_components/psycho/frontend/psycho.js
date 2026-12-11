@@ -1,6 +1,6 @@
-const VERSION = '0.5.2';
+const VERSION = '0.5.3';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.5.2';
+import {psychoI18n} from './i18n.js?v=0.5.3';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante']];
@@ -16,6 +16,7 @@ const ROOM_T = /termometro|thermomet|termostato|thermostat/i;
 const NOT_WINDOW = /armadio|wardrobe|closet|armoire|schrank|buca|cassetta|mailbox|letter|briefkasten|cupboard|cassetto|drawer|frigo|fridge/i;
 // "interruttore" che non accende una luce
 const NOT_LIGHT = /presa|plug|outlet|prise|steckdose|principale|\bmain\b/i;
+const LISTS = ['lights', 'switches', 'appliances', 'openings', 'fans', 'media', 'more'];
 const OPEN_CLASSES = ['door','window','opening','garage_door'];
 const STEPS = ['La tua casa','Quali stanze?','Le stanze','Extra'];
 const HELP = ['Come ti salutiamo, che foto vuoi in alto e quali sensori usare. Puoi lasciare tutto com\'è.',
@@ -52,7 +53,14 @@ class PsychoPanel extends HTMLElement {
   async load() {
     try { this.cfg = (await this.hass.callWS({type:'psycho/get'})).config; }
     catch (e) { this.view = 'error'; this.err = e.message; return this.render(); }
-    if (this.cfg?.done && this.cfg.version === 2) this.view = 'app'; else this.startWizard();
+    const fixed = this.migrate(this.cfg), grown = this.sync(this.cfg);
+    if ((fixed || grown) && this.hass.user?.is_admin !== false) {
+      try { await this.hass.callWS({type:'psycho/save', config:this.cfg}); } catch (e) { console.error('psycho', e); }
+    }
+    if (this.cfg?.done && this.cfg.version === 2) {
+      this.view = 'app';
+      if (this.hass.user?.is_admin !== false && this.offer(this.cfg).some(x => x.fresh)) this.openNews();
+    } else this.startWizard();
     this.render();
   }
 
@@ -104,11 +112,133 @@ class PsychoPanel extends HTMLElement {
     r.on = !WHOLE_HOME.test(n.trim()) && !!(r.lights.length + r.switches.length + r.climate.length + r.openings.length + r.temp.length + r.media.length + r.fans.length + r.appliances.length);
     return r;
   }
-  // di serie una sola voce per telecamera (HD, SD, Direct sono la stessa) e niente telecamere spente
-  mainCams() {
-    const base = i => this.name(i).toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[_-]/g, ' ').replace(/\b(hd|sd|stream|direct|sub|main|substream|mainstream|fluent|clear|snapshot|live)\b/g, ' ').replace(/\s+/g, ' ').trim();
-    const seen = new Set();
-    return this.all('camera').filter(i => this.hass.states[i].state !== 'unavailable').sort((a, b) => this.name(a).length - this.name(b).length).filter(i => { const k = base(i) || i; return !seen.has(k) && !!seen.add(k); });
+  // la stessa telecamera in HD, SD, Direct ecc. conta una volta sola
+  camBase(i) {
+    return this.name(i).toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[_-]/g, ' ').replace(/\b(main|sub|clear|live)\s*stream\b/g, ' ').replace(/\b(hd|sd|stream|direct|substream|mainstream|fluent|snapshot)\b/g, ' ').replace(/\s+/g, ' ').trim() || i;
+  }
+  oneEach(ids) {
+    const best = new Map(), score = i => (this.hass.states[i].state === 'unavailable' ? 1000 : 0) + this.name(i).length;
+    for (const i of ids) { const k = this.camBase(i), cur = best.get(k); if (!cur || score(i) < score(cur)) best.set(k, i); }
+    return ids.filter(i => best.get(this.camBase(i)) === i);
+  }
+  mainCams() { return this.oneEach(this.all('camera')); }
+  // chi aggiorna tiene le scelte salvate: gli errori delle vecchie scelte automatiche si correggono una volta sola
+  migrate(c) {
+    if (!c?.done || c.version !== 2 || c.rev >= 1) return false;
+    const has = i => !!this.hass.states[i], label = i => i + ' ' + this.name(i), same = (a, b) => this.name(a).trim().toLowerCase() === this.name(b).trim().toLowerCase();
+    for (const r of c.rooms || []) {
+      if (!this.hass.areas[r.area]) continue;
+      const f = this.groups(r.area), n = this.hass.areas[r.area].name.toLowerCase(), guess = GUESS.find(g => n.includes(g[0]))?.[1];
+      for (const k of ['lights', 'switches', 'appliances', 'openings', 'more']) r[k] = r[k] || [];
+      if (WHOLE_HOME.test(n.trim())) r.on = false;
+      if (guess && (!r.icon || r.icon === 'Soggiorno')) r.icon = guess;
+      const t = r.temp && has(r.temp) ? r.temp : '', good = this.roomTemp(f.temps);
+      if (!r.temp || (t && (NOT_ROOM_T.test(label(t)) || (!ROOM_T.test(label(t)) && good && ROOM_T.test(label(good)))))) { r.temp = good; r.hum = this.roomHum(f.hums, good); }
+      else if (!r.hum || !has(r.hum)) r.hum = this.roomHum(f.hums, r.temp);
+      const grp = this.roomClimate(f.climates);
+      if (grp && (!r.climate || !has(r.climate) || /valvole|gruppo|group/i.test(this.name(grp)))) r.climate = grp;
+      const named = i => { const x = this.name(i).trim().toLowerCase(); return x === n || GUESS.some(g => g[0] === x); };
+      const out = r.switches.filter(i => has(i) && !named(i) && NOT_LIGHT.test(this.name(i)));
+      r.switches = r.switches.filter(i => !out.includes(i)); r.more = [...new Set([...r.more, ...out])];
+      for (const i of f.switches) if (named(i) && ![...r.switches, ...r.more, ...r.appliances].includes(i)) r.switches.push(i);
+      r.lights = r.lights.filter((i, k, L) => !has(i) || L.findIndex(j => has(j) && same(i, j)) === k);
+      r.openings = r.openings.filter(i => !NOT_WINDOW.test(label(i)));
+    }
+    const cams = (c.cams || []).filter(has), keep = this.oneEach(cams);
+    c.cams = (c.cams || []).filter(i => !has(i) || keep.includes(i));
+    c.rev = 1;
+    return true;
+  }
+  // in quale area stava ogni entità l'ultima volta: serve a riconoscere quelle appena assegnate
+  areaMap() {
+    const m = {};
+    for (const i of Object.keys(this.hass.states)) {
+      const d = dom(i);
+      if (!['light','switch','climate','sensor','binary_sensor','fan','media_player','camera'].includes(d) || !this.usable(i)) continue;
+      if (d === 'sensor' && !['temperature','humidity'].includes(this.dc(i))) continue;
+      if (d === 'binary_sensor' && !OPEN_CLASSES.includes(this.dc(i))) continue;
+      m[i] = this.areaOf(i) || '';
+    }
+    return m;
+  }
+  // cosa c'è nelle aree e non è nelle stanze: nuove (mai viste lì) o escluse in precedenza
+  offer(c) {
+    const now = this.areaMap(), old = c.known, out = [], low = i => this.name(i).trim().toLowerCase();
+    for (const r of c.rooms) {
+      if (!this.hass.areas[r.area]) continue;
+      const empty = !r.climate && !r.temp && LISTS.every(k => !r[k]?.length);
+      // le stanze spente a mano (o quella che indica tutta la casa) non vengono riproposte
+      if (!r.on && (!empty || WHOLE_HOME.test(this.hass.areas[r.area].name.trim()))) continue;
+      const n = this.newRoom(r.area), have = new Set(LISTS.flatMap(k => r[k] || []));
+      const put = (k, i) => { if (!have.has(i)) { have.add(i); out.push({area:r.area, k, id:i, fresh:!old || old[i] !== now[i]}); } };
+      for (const i of n.lights) if (!(r.lights || []).some(j => this.hass.states[j] && low(j) === low(i))) put('lights', i);
+      for (const k of ['switches', 'appliances', 'openings', 'fans', 'media']) for (const i of n[k]) put(k, i);
+      for (const i of this.groups(r.area).switches) if (!n.switches.includes(i) && !n.appliances.includes(i)) put('more', i);
+      for (const k of ['climate', 'temp', 'hum']) if (!r[k] && n[k]) put(k, n[k]);
+    }
+    const seen = new Set((c.cams || []).filter(i => this.hass.states[i]).map(i => this.camBase(i)));
+    for (const i of this.mainCams()) if (!seen.has(this.camBase(i))) out.push({area:'', k:'cams', id:i, fresh:!!old && old[i] === undefined});
+    return out;
+  }
+  // chi è uscito da un'area esce dalla stanza; le entità nuove restano in attesa della risposta
+  sync(c) {
+    if (!c?.done || c.version !== 2) return false;
+    const before = JSON.stringify(c), now = this.areaMap(), known = {...c.known};
+    c.rooms = c.rooms || [];
+    for (const area of Object.keys(this.hass.areas)) if (!c.rooms.some(r => r.area === area)) c.rooms.push({...this.newRoom(area), on:false, lights:[], switches:[], appliances:[], openings:[], fans:[], media:[], more:[], climate:'', temp:'', hum:''});
+    for (const r of c.rooms) {
+      const moved = i => known[i] === r.area && !!this.hass.states[i] && this.areaOf(i) !== r.area;
+      const gone = [...LISTS.flatMap(k => r[k] || []), r.climate, r.temp, r.hum].filter(i => i && moved(i));
+      for (const k of LISTS) r[k] = (r[k] || []).filter(i => !gone.includes(i));
+      for (const k of ['climate', 'temp', 'hum']) if (gone.includes(r[k])) r[k] = '';
+      for (const i of gone) delete known[i];
+    }
+    c.known = c.known ? known : undefined;
+    const wait = new Set(this.offer(c).filter(x => x.fresh).map(x => x.id));
+    for (const [i, area] of Object.entries(now)) if (!wait.has(i)) known[i] = area;
+    c.known = known;
+    return JSON.stringify(c) !== before;
+  }
+  openNews() {
+    const items = this.offer(this.cfg).map(x => ({...x, on:x.fresh}));
+    this.news = {items, old:!items.some(x => x.fresh)};
+    this.view = 'news';
+  }
+  async addNews() {
+    const c = this.cfg;
+    for (const x of this.news.items) {
+      if (!x.on) continue;
+      if (x.k === 'cams') { c.cams = [...(c.cams || []), x.id]; continue; }
+      const r = c.rooms.find(r => r.area === x.area);
+      if (!r.on) r.on = true;
+      if (['climate', 'temp', 'hum'].includes(x.k)) r[x.k] = x.id; else (r[x.k] = r[x.k] || []).push(x.id);
+    }
+    c.known = this.areaMap();
+    try { await this.hass.callWS({type:'psycho/save', config:c}); }
+    catch (e) { alert('Non riesco a salvare: ' + (e.message || e.code)); return; }
+    this.view = 'app'; this.render();
+  }
+  newsPage() {
+    const {items, old} = this.news;
+    const KIND = {lights:'Luci', switches:'Interruttori delle luci', appliances:'Elettrodomestici', openings:'Porte e finestre', fans:'Ventilatori', media:'TV, Alexa e audio', more:'Altre entità della stanza', climate:'Termostato', temp:'Temperatura', hum:'Umidità', cams:'Telecamere'};
+    const list = fresh => {
+      let html = '', area, kind;
+      items.forEach((x, i) => {
+        if (x.fresh !== fresh) return;
+        if (x.area !== area) { area = x.area; kind = null; html += `<h3>${area ? esc(this.hass.areas[area].name) : 'Telecamere'}</h3>`; }
+        if (x.k !== kind) { if (kind !== null) html += '</div>'; kind = x.k; html += (area ? `<small>${KIND[kind]}</small>` : '') + '<div class="chips">'; }
+        html += `<button class="chip${x.on ? ' on' : ''}" data-a="pick" data-v="${i}" aria-pressed="${x.on}">${esc(this.name(x.id, x.area || undefined))}</button>`;
+        const next = items.slice(i + 1).find(y => y.fresh === fresh);
+        if (!next || next.area !== area || next.k !== kind) { html += '</div>'; kind = null; }
+      });
+      return html;
+    };
+    const some = items.some(x => x.fresh), ex = items.some(x => !x.fresh);
+    const body = list(true) + (ex ? (old ? '<h2>Escluse in precedenza</h2>' + list(false) : '<button class="chip redo" data-a="showold">Mostra anche le escluse in precedenza</button>') : '')
+      + (items.length ? '' : '<div class="empty">Non c\'è niente da aggiungere.</div>');
+    return `<div class="wiz"><div class="top">${this._narrow ? '<button class="ib" data-a="menu" aria-label="Menu">☰</button>' : ''}<div class="dots"></div><button class="ib" data-a="later" aria-label="Chiudi">✕</button></div>
+      <h1>${some ? 'Entità nuove trovate' : 'Aggiungi alle stanze'}</h1><p class="help">Vengono aggiunte solo quelle selezionate. Tocca per sceglierle.</p><div class="body">${body}</div>
+      <div class="foot"><button class="back" data-a="later">Non ora</button>${items.length ? '<button class="main" data-a="addnew">Aggiungi le selezionate</button>' : '<span></span>'}</div></div>`;
   }
   startWizard() {
     const old = this.cfg?.version === 2 ? JSON.parse(JSON.stringify(this.cfg)) : {};
@@ -145,7 +275,7 @@ class PsychoPanel extends HTMLElement {
     });
     return {lang:this.lang, name:c.name, photo:c.photo || '', batteries:c.batteries !== false, home:{weather:has(c.weather) ? c.weather : null, air:has(c.air) ? c.air : null}, cams:cams(c.cams), rooms,
       sheet:open => { const m = this.shadowRoot.querySelector('.menu'); if (m) m.hidden = open || !this._narrow; },
-      setup:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.startWizard(); this.render(); }};
+      setup:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.startWizard(); this.render(); }, add:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openNews(); this.render(); }};
   }
 
   /* ---------- eventi ---------- */
@@ -168,6 +298,10 @@ class PsychoPanel extends HTMLElement {
     if (a === 'batt') d.batteries = !d.batteries;
     if (a === 'nophoto') d.photo = '';
     if (a === 'redo') d.rooms = Object.keys(this.hass.areas).map(x => this.newRoom(x));
+    if (a === 'pick') this.news.items[+v].on = !this.news.items[+v].on;
+    if (a === 'showold') this.news.old = true;
+    if (a === 'later') { this.view = 'app'; delete this.news; }
+    if (a === 'addnew') return this.addNews();
     if (a === 'finish') return this.finish();
     if (a === 'cancel') { this.view = 'app'; delete this.draft; }
     this.render();
@@ -192,7 +326,7 @@ class PsychoPanel extends HTMLElement {
     img.src = url;
   }
   async finish() {
-    const cfg = {...this.draft, version:2, done:true};
+    const cfg = {...this.draft, version:2, rev:1, done:true, known:this.areaMap()};
     try { await this.hass.callWS({type:'psycho/save', config:cfg}); }
     catch (e) { return alert('Salvataggio non riuscito: ' + e.message); }
     this.cfg = cfg; this.view = 'app'; delete this.draft; this.render();
@@ -208,6 +342,7 @@ class PsychoPanel extends HTMLElement {
     }
     let body = '<div class="empty">Carico…</div>';
     if (this.view === 'error') body = `<div class="empty">Psycho non risponde: ${esc(this.err)}</div>`;
+    if (this.view === 'news') body = this.newsPage();
     if (this.view === 'wizard') body = this.hass.user?.is_admin === false ? '<div class="empty">La guida va completata da un amministratore.</div>' : this.wizard();
     const y = this.box.querySelector('.wizbox')?.scrollTop, page = this.step + ':' + this.ri;
     this.box.innerHTML = `<div class="wizbox">${body}</div>`;
