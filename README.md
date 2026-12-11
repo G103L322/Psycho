@@ -37,14 +37,33 @@ Tap the four-arrows button, drag the cards where you want, pull a corner to resi
 
 <p align="center"><img src="media/move.gif" width="320" alt="Move and resize"></p>
 
-## 🔥 Heating
+## 🔥 Heating: how it works
 
-- Weekly programmes with time slots and modes, editable in the dashboard
-- Hold a temperature, boost +2°, or heat **until** it is reached, then go back to the programme
-- Window pause: after 3 minutes with a window open the room is set to 7° (with automatic programming on)
-- Optional gas and cost estimate: enter your boiler use and gas price in the wizard
+*No scripts, automations or helpers to create: the engine is built into Psycho.*
 
-Automatic programming is **off** by default: Psycho does not drive your thermostats until you switch it on or use a heating button.
+**1. Programmes.** Three are ready, *“Work”*, *“Mild”* and *“Christmas”*, plus *“Off”*. You can create, duplicate and rename them.
+
+**2. The day.** Each day of the week is split into time slots, and each slot has a mode: *“Morning”*, *“Comfort”* or *“Night”*.
+
+> *Starting times (change them as you like): Morning 06:30–08:30, Comfort 17:00–22:30, Night for the rest of the day.*
+
+**3. Temperatures.** For each mode you set the temperature of every room (for example bedroom 19° and living room 20° in “Comfort”).
+
+**4. Switching it on.** *“Automatic programming”* is **off** at first. Once on, Psycho checks every minute and sets the thermostats.
+
+**5. Manual changes.** With **−/+**, **+2°** or **“until…”** you change the temperature for a limited time (*“until…”* stops as soon as the room gets there), then the programme takes over again. With automatic programming off, the thermostat goes back to how it was.
+
+**6. Open window.** After 3 minutes the room is set to 7° (*only with automatic programming on*). **“Heat anyway”** skips the pause.
+
+**7. Gas** (*optional, an estimate*). Enter your boiler use and gas price in the setup wizard.
+
+> *Good to know before switching automatic programming on:*
+> - *if you change the temperature on the physical thermostat, the programme sets it back: make manual changes in Psycho;*
+> - *with the “Off” programme and automatic programming on, thermostats are switched off;*
+> - *thermostats with two setpoints (heat/cool) are not adjusted;*
+> - *do not run it alongside other heating automations: they would fight over the thermostats.*
+
+*Where to find it: heating button in the top bar → “Edit programme, slots and temperatures”.*
 
 <p align="center"><img src="media/heating.gif" width="320" alt="Heating"></p>
 

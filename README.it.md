@@ -37,14 +37,33 @@ Tocca il pulsante con le quattro frecce, trascina le card dove vuoi, tira l’an
 
 <p align="center"><img src="media/move.gif" width="320" alt="Sposta e ridimensiona"></p>
 
-## 🔥 Riscaldamento
+## 🔥 Riscaldamento: come funziona
 
-- Programmi settimanali con fasce e modalità, modificabili dalla dashboard
-- Temperatura manuale, +2°, oppure **fino a** una temperatura e poi torna al programma
-- Pausa finestra: dopo 3 minuti di finestra aperta la stanza va a 7° (con la programmazione automatica accesa)
-- Stima di gas e spesa, facoltativa: nella guida inserisci consumo della caldaia e prezzo
+*Non devi creare script, automazioni o aiutanti: il motore è già dentro Psycho.*
 
-La programmazione automatica parte **spenta**: Psycho non comanda i termostati finché non la accendi o usi un tasto del riscaldamento.
+**1. I programmi.** Ce ne sono tre pronti, *“Lavoro”*, *“Tiepido”* e *“Natale”*, più *“Spento”*. Puoi crearne, duplicarli e rinominarli.
+
+**2. La giornata.** Ogni giorno della settimana è diviso in fasce, e ogni fascia ha una modalità: *“Mattina”*, *“Comfort”* o *“Notte”*.
+
+> *Orari di partenza (li cambi come vuoi): Mattina 06:30–08:30, Comfort 17:00–22:30, Notte nel resto del giorno.*
+
+**3. Le temperature.** Per ogni modalità scegli i gradi di ogni stanza (per esempio camera a 19° e soggiorno a 20° in “Comfort”).
+
+**4. L’accensione.** La *“Programmazione automatica”* parte **spenta**. Quando la accendi, Psycho controlla ogni minuto e regola i termostati.
+
+**5. Il manuale.** Con **−/+**, **+2°** o **“fino a…”** cambi la temperatura per un tempo limitato (*“fino a…”* si ferma appena la stanza ci arriva), poi si torna al programma. A programmazione spenta, il termostato torna com’era prima.
+
+**6. La finestra aperta.** Dopo 3 minuti la stanza va a 7° (*solo con la programmazione automatica accesa*). Con **“Scalda comunque”** ignori la pausa.
+
+**7. Il gas** (*facoltativo, è una stima*). Nella guida inserisci il consumo della caldaia e il prezzo del gas.
+
+> *Da sapere prima di accendere la programmazione automatica:*
+> - *se cambi la temperatura dal termostato fisico, il programma la rimette com’era: il manuale va dato da Psycho;*
+> - *con il programma “Spento” e l’automatica accesa, i termostati vengono spenti;*
+> - *i termostati con doppia soglia (caldo/freddo) non vengono regolati;*
+> - *non usarla insieme ad altre automazioni del riscaldamento: si contenderebbero i termostati.*
+
+*Dove si trova: tasto del riscaldamento nella barra in alto → “Modifica programma, fasce e temperature”.*
 
 <p align="center"><img src="media/heating.gif" width="320" alt="Riscaldamento"></p>
 
