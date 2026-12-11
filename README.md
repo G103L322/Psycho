@@ -17,11 +17,13 @@ Tocca l'icona di modifica, trascina le stanze dove vuoi e tira l'angolo per farl
 
 <p align="center"><img src="media/sposta.gif" width="320" alt="Trascinamento e ridimensionamento"></p>
 
-## 💡 Tutto a portata di dito
+## 💡 Pop-up, riscaldamento e luci
 
-Luci, prese, termostati, finestre, tapparelle, TV, telecamere, batterie scariche, allarme e robot.
+Tocca una stanza: la finestra sale dal basso. Regoli la temperatura, accendi e spegni il riscaldamento, trascini il cursore delle luci. Dai riquadri in alto apri tutto il riscaldamento, le finestre aperte e le luci accese.
 
-<p align="center"><img src="media/comandi.gif" width="320" alt="Comandi"></p>
+<p align="center"><img src="media/popup.gif" width="320" alt="Apertura dei pop-up, riscaldamento e luci"></p>
+
+Ci sono anche prese, finestre, tapparelle, TV, telecamere, batterie scariche, allarme e robot.
 
 ## 🧭 Si installa rispondendo a sei domande
 
