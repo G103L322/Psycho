@@ -1,6 +1,23 @@
 // Lingue di Psycho: le scritte sono in italiano nel codice, qui c'è la versione en / fr / de.
 // {} = parte variabile (numero, ora, nome). Una riga: italiano~inglese~francese~tedesco
 const DICT = `
+Stanze, icone e sensori~Rooms, icons and sensors~Pièces, icônes et capteurs~Räume, Symbole und Sensoren
+Scegli cosa si vede in alto, quali stanze mostrare, in che ordine e con quale icona.~Choose what shows at the top, which rooms to show, in what order and with which icon.~Choisissez ce qui s'affiche en haut, les pièces, leur ordre et leur icône.~Wähle, was oben erscheint, welche Räume, in welcher Reihenfolge und mit welchem Symbol.
+Sulla foto in alto~On the top picture~Sur la photo du haut~Auf dem Bild oben
+Dal meteo~From the weather~D'après la météo~Vom Wetter
+Media delle stanze~Average of the rooms~Moyenne des pièces~Mittel der Räume
+Scegli l'icona di ogni stanza, oppure carica una tua immagine.~Pick an icon for each room, or upload your own image.~Choisissez l'icône de chaque pièce ou importez votre image.~Wähle für jeden Raum ein Symbol oder lade ein eigenes Bild hoch.
+Carica immagine~Upload image~Importer une image~Bild hochladen
+La tua immagine~Your image~Votre image~Dein Bild
+Esterno / giardino~Outdoors / garden~Extérieur / jardin~Außen / Garten
+Psycho è stato aggiornato~Psycho has been updated~Psycho a été mis à jour~Psycho wurde aktualisiert
+Ricarica~Reload~Recharger~Neu laden
+Ci sono entità nuove~There are new entities~Il y a de nouvelles entités~Es gibt neue Entitäten
+Vedi~View~Voir~Ansehen
+Temperatura fuori~Outside temperature~Température extérieure~Außentemperatur
+Umidità fuori~Outside humidity~Humidité extérieure~Außenluftfeuchtigkeit
+Temperatura in casa~Indoor temperature~Température intérieure~Innentemperatur
+Umidità in casa~Indoor humidity~Humidité intérieure~Innenluftfeuchtigkeit
 Aggiungi entità alle stanze~Add entities to rooms~Ajouter des entités aux pièces~Entitäten zu Räumen hinzufügen
 Entità nuove trovate~New entities found~Nouvelles entités trouvées~Neue Entitäten gefunden
 Aggiungi alle stanze~Add to rooms~Ajouter aux pièces~Zu Räumen hinzufügen

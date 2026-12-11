@@ -1,15 +1,17 @@
-const VERSION = '0.5.3';
+const VERSION = '0.5.4';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.5.3';
+import {psychoI18n} from './i18n.js?v=0.5.4';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
-const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante']];
-const GUESS = [['soggiorno','Soggiorno'],['salotto','Soggiorno'],['living','Soggiorno'],['sala','Soggiorno'],['cucina','Cucina'],['kitchen','Cucina'],['cameretta','Cameretta'],['camera','Camera'],['bedroom','Camera'],['vespa','Vespa'],['moto','Vespa'],['cabinet','Cabinet'],['esterno','Cabinet'],['giardino','Cabinet'],['garden','Cabinet'],['jardin','Cabinet'],['garten','Cabinet'],['bagnetto','Bagnetto'],['lavanderia','Bagnetto'],['bagno','Bagno'],['bath','Bagno'],['ingresso','Ingresso'],['entrata','Ingresso'],['corridoio','Ingresso'],['ripostiglio','Ripostiglio'],['cantina','Cantina'],['palestra','Vespa'],['gym','Vespa'],['fitness','Vespa'],['garage','Ripostiglio'],['piante','Cabinet'],['salon','Soggiorno'],['séjour','Soggiorno'],['wohnzimmer','Soggiorno'],['cuisine','Cucina'],['küche','Cucina'],['kinderzimmer','Cameretta'],['chambre','Camera'],['schlafzimmer','Camera'],['salle de bain','Bagno'],['bad','Bagno'],['entrée','Ingresso'],['flur','Ingresso'],['keller','Cantina'],['cave','Cantina']];
+const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante'],['Esterno','Esterno / giardino']];
+const GUESS = [['soggiorno','Soggiorno'],['salotto','Soggiorno'],['living','Soggiorno'],['sala','Soggiorno'],['cucina','Cucina'],['kitchen','Cucina'],['cameretta','Cameretta'],['camera','Camera'],['bedroom','Camera'],['vespa','Vespa'],['moto','Vespa'],['cabinet','Cabinet'],['esterno','Esterno'],['giardino','Esterno'],['garden','Esterno'],['jardin','Esterno'],['garten','Esterno'],['terrazz','Esterno'],['balcon','Esterno'],['terrasse','Esterno'],['bagnetto','Bagnetto'],['lavanderia','Bagnetto'],['bagno','Bagno'],['bath','Bagno'],['ingresso','Ingresso'],['entrata','Ingresso'],['corridoio','Ingresso'],['ripostiglio','Ripostiglio'],['cantina','Cantina'],['palestra','Vespa'],['gym','Vespa'],['fitness','Vespa'],['garage','Ripostiglio'],['piante','Cabinet'],['salon','Soggiorno'],['séjour','Soggiorno'],['wohnzimmer','Soggiorno'],['cuisine','Cucina'],['küche','Cucina'],['kinderzimmer','Cameretta'],['chambre','Camera'],['schlafzimmer','Camera'],['salle de bain','Bagno'],['bad','Bagno'],['entrée','Ingresso'],['flur','Ingresso'],['keller','Cantina'],['cave','Cantina']];
 const LIGHT_ICON = [[/piantana|lampada|lamp\b/i,'lampada'],[/comodino|abat/i,'abat'],[/scrivania|desk/i,'scriv'],[/strip/i,'striscia'],[/applique|parete/i,'appl'],[/specchio/i,'glowbar']];
 const APPL = [[/lavatrice|washer|washing/i,'lavatrice'],[/asciugatrice|dryer/i,'asciugatrice'],[/lavastoviglie|dishwasher/i,'lavastoviglie'],[/frigo|fridge|freezer|congelatore/i,'frigorifero'],[/microonde|microwave/i,'microonde'],[/friggitrice|fryer/i,'friggitrice'],[/induzione|piano cottura/i,'induzione'],[/stufa|stufetta|heater/i,'stufetta'],[/ventilatore/i,'ventilatore']];
 // aree che indicano tutta la casa: non sono una stanza
 const WHOLE_HOME = /^(casa|home|house|maison|haus|zuhause|generale|general|général|allgemein)$/i;
 // temperature che non sono quella dell'aria della stanza
+const OUTDOOR = /^(esterno|esterni|fuori|outside|outdoor|outdoors|extérieur|exterieur|außen|aussen)$/i;
+const OUT_NAME = /estern|outdoor|outside|\bfuori\b|extérieur|exterieur|außen|aussen/i;
 const NOT_ROOM_T = /dew|rugiada|rosée|taupunkt|processor|\bcpu\b|frigo|fridge|freezer|congelatore|forno|oven|dispositivo|device|allagamento|flood|leak|batter/i;
 const ROOM_T = /termometro|thermomet|termostato|thermostat/i;
 // aperture che non sono finestre né porte della stanza
@@ -32,14 +34,42 @@ class PsychoPanel extends HTMLElement {
     super();
     this.attachShadow({mode:'open'});
     this.cfg = undefined; this.view = 'load'; this.step = 0; this.ri = 0;
-    this.shadowRoot.innerHTML = `<style>${CSS}</style><div id="box"></div>`;
+    this.shadowRoot.innerHTML = `<style>${CSS}</style><div id="box"></div><div class="bar" hidden></div>`;
     this.box = this.shadowRoot.getElementById('box');
     this.shadowRoot.addEventListener('click', e => this.onClick(e));
     this.shadowRoot.addEventListener('change', e => this.onChange(e));
     this.shadowRoot.addEventListener('input', e => { if (e.target.dataset.in) this.draft[e.target.dataset.in] = e.target.value; });
   }
   set narrow(v) { this._narrow = v; const m = this.shadowRoot.querySelector('.menu'); if (m) m.hidden = !v; }
-  set hass(h) { const first = !this._hass; this._hass = h; if (first) this.load(); }
+  set hass(h) { const first = !this._hass; this._hass = h; if (first) this.load(); else this.watch(); }
+  // aree o dispositivi cambiati, oppure Psycho aggiornato: si avvisa in alto senza ricaricare
+  watch() {
+    const h = this.hass, reg = [h.entities, h.devices, h.areas, h.panels];
+    if (this.reg0 && reg.every((x, i) => x === this.reg0[i])) return;
+    this.reg0 = reg; clearTimeout(this.waitT);
+    this.waitT = setTimeout(() => this.check(), 1500);
+  }
+  async check() {
+    const url = this.hass.panels?.psycho?.config?._panel_custom?.module_url || '', v = url.split('?v=')[1];
+    this.newer = !!v && v !== VERSION;
+    this.pending = [];
+    const c = this.cfg;
+    if (!this.newer && c?.done && c.version === 2 && this.view === 'app' && this.hass.user?.is_admin !== false) {
+      if (this.sync(c)) { try { await this.hass.callWS({type:'psycho/save', config:c}); } catch (e) { console.error('psycho', e); } }
+      this.pending = this.offer(c).filter(x => x.fresh).map(x => x.area + ' ' + x.id);
+    }
+    this.updateBar();
+  }
+  dismissed() { try { return JSON.parse(localStorage.getItem('psy-news-off') || '[]'); } catch (e) { return []; } }
+  dismiss() { try { localStorage.setItem('psy-news-off', JSON.stringify(this.pending || [])); } catch (e) {} this.pending = []; }
+  updateBar() {
+    const bar = this.shadowRoot.querySelector('.bar'), off = this.dismissed();
+    const news = (this.pending || []).some(x => !off.includes(x));
+    const html = this.view !== 'app' ? '' : this.newer ? '<span>Psycho è stato aggiornato</span><button data-a="reload">Ricarica</button>'
+      : news ? '<span>Ci sono entità nuove</span><button data-a="shownews">Vedi</button><button class="x" data-a="nonews" aria-label="Chiudi">✕</button>' : '';
+    bar.hidden = !html;
+    if (this.barHtml !== html) { this.barHtml = html; bar.innerHTML = html; }
+  }
   get lang() {
     const l = this.draft?.lang || this.cfg?.lang || (this.hass?.locale?.language || this.hass?.language || 'en').slice(0, 2);
     return LANGS.some(x => x[0] === l) ? l : 'en';
@@ -59,9 +89,9 @@ class PsychoPanel extends HTMLElement {
     }
     if (this.cfg?.done && this.cfg.version === 2) {
       this.view = 'app';
-      if (this.hass.user?.is_admin !== false && this.offer(this.cfg).some(x => x.fresh)) this.openNews();
     } else this.startWizard();
     this.render();
+    this.check();
   }
 
   /* ---------- dati ---------- */
@@ -109,7 +139,7 @@ class PsychoPanel extends HTMLElement {
     const temp = this.roomTemp(f.temps);
     const r = {area, icon:(GUESS.find(g => n.includes(g[0])) || [0, 'Soggiorno'])[1], lights:f.lights.filter((i, k, L) => L.findIndex(j => this.name(j, area).trim().toLowerCase() === this.name(i, area).trim().toLowerCase()) === k), switches:rest.filter(i => this.isLight(i, area)), appliances:appl,
       climate:this.roomClimate(f.climates), temp, hum:this.roomHum(f.hums, temp), openings:f.openings.filter(i => !NOT_WINDOW.test(i + ' ' + this.name(i))), fans:f.fans, media:f.media, more:[], icons:[], hide:[]};
-    r.on = !WHOLE_HOME.test(n.trim()) && !!(r.lights.length + r.switches.length + r.climate.length + r.openings.length + r.temp.length + r.media.length + r.fans.length + r.appliances.length);
+    r.on = !WHOLE_HOME.test(n.trim()) && !OUTDOOR.test(n.trim()) && !!(r.lights.length + r.switches.length + r.climate.length + r.openings.length + r.temp.length + r.media.length + r.fans.length + r.appliances.length);
     return r;
   }
   // la stessa telecamera in HD, SD, Direct ecc. conta una volta sola
@@ -122,16 +152,23 @@ class PsychoPanel extends HTMLElement {
     return ids.filter(i => best.get(this.camBase(i)) === i);
   }
   mainCams() { return this.oneEach(this.all('camera')); }
+  // il proprio sensore esterno vale piu del meteo
+  outdoor(dc) {
+    const label = i => i + ' ' + this.name(i);
+    return this.sensors(dc).filter(i => !NOT_ROOM_T.test(label(i)) && (OUT_NAME.test(label(i)) || OUTDOOR.test(this.hass.areas[this.areaOf(i)]?.name?.trim() || '')));
+  }
+  outdoorTemp() { const ok = this.outdoor('temperature'); return ok.find(i => ROOM_T.test(i + ' ' + this.name(i))) || ok[0] || ''; }
+  outdoorHum(temp) { return this.roomHum(this.outdoor('humidity'), temp); }
   // chi aggiorna tiene le scelte salvate: gli errori delle vecchie scelte automatiche si correggono una volta sola
   migrate(c) {
-    if (!c?.done || c.version !== 2 || c.rev >= 1) return false;
+    if (!c?.done || c.version !== 2 || c.rev >= 3) return false;
     const has = i => !!this.hass.states[i], label = i => i + ' ' + this.name(i), same = (a, b) => this.name(a).trim().toLowerCase() === this.name(b).trim().toLowerCase();
     for (const r of c.rooms || []) {
       if (!this.hass.areas[r.area]) continue;
       const f = this.groups(r.area), n = this.hass.areas[r.area].name.toLowerCase(), guess = GUESS.find(g => n.includes(g[0]))?.[1];
       for (const k of ['lights', 'switches', 'appliances', 'openings', 'more']) r[k] = r[k] || [];
-      if (WHOLE_HOME.test(n.trim())) r.on = false;
-      if (guess && (!r.icon || r.icon === 'Soggiorno')) r.icon = guess;
+      if (WHOLE_HOME.test(n.trim()) || OUTDOOR.test(n.trim())) r.on = false;
+      if (guess && (!r.icon || r.icon === 'Soggiorno' || (guess === 'Esterno' && r.icon === 'Cabinet'))) r.icon = guess;
       const t = r.temp && has(r.temp) ? r.temp : '', good = this.roomTemp(f.temps);
       if (!r.temp || (t && (NOT_ROOM_T.test(label(t)) || (!ROOM_T.test(label(t)) && good && ROOM_T.test(label(good)))))) { r.temp = good; r.hum = this.roomHum(f.hums, good); }
       else if (!r.hum || !has(r.hum)) r.hum = this.roomHum(f.hums, r.temp);
@@ -146,7 +183,9 @@ class PsychoPanel extends HTMLElement {
     }
     const cams = (c.cams || []).filter(has), keep = this.oneEach(cams);
     c.cams = (c.cams || []).filter(i => !has(i) || keep.includes(i));
-    c.rev = 1;
+    if (c.out_temp === undefined) c.out_temp = this.outdoorTemp();
+    if (c.out_hum === undefined) c.out_hum = this.outdoorHum(c.out_temp);
+    c.rev = 3;
     return true;
   }
   // in quale area stava ogni entità l'ultima volta: serve a riconoscere quelle appena assegnate
@@ -168,7 +207,8 @@ class PsychoPanel extends HTMLElement {
       if (!this.hass.areas[r.area]) continue;
       const empty = !r.climate && !r.temp && LISTS.every(k => !r[k]?.length);
       // le stanze spente a mano (o quella che indica tutta la casa) non vengono riproposte
-      if (!r.on && (!empty || WHOLE_HOME.test(this.hass.areas[r.area].name.trim()))) continue;
+      const an = this.hass.areas[r.area].name.trim();
+      if (!r.on && (!empty || WHOLE_HOME.test(an) || OUTDOOR.test(an))) continue;
       const n = this.newRoom(r.area), have = new Set(LISTS.flatMap(k => r[k] || []));
       const put = (k, i) => { if (!have.has(i)) { have.add(i); out.push({area:r.area, k, id:i, fresh:!old || old[i] !== now[i]}); } };
       for (const i of n.lights) if (!(r.lights || []).some(j => this.hass.states[j] && low(j) === low(i))) put('lights', i);
@@ -216,7 +256,7 @@ class PsychoPanel extends HTMLElement {
     c.known = this.areaMap();
     try { await this.hass.callWS({type:'psycho/save', config:c}); }
     catch (e) { alert('Non riesco a salvare: ' + (e.message || e.code)); return; }
-    this.view = 'app'; this.render();
+    this.pending = []; this.view = 'app'; this.render(); this.updateBar();
   }
   newsPage() {
     const {items, old} = this.news;
@@ -244,7 +284,7 @@ class PsychoPanel extends HTMLElement {
     const old = this.cfg?.version === 2 ? JSON.parse(JSON.stringify(this.cfg)) : {};
     const rooms = (old.rooms || []).filter(r => this.hass.areas[r.area]).map(r => ({...this.newRoom(r.area), ...r}));
     for (const a of Object.keys(this.hass.areas)) if (!rooms.some(r => r.area === a)) rooms.push(this.newRoom(a));
-    this.draft = {name:this.hass.user?.name || '', photo:'', weather:this.all('weather')[0] || '', air:this.sensors('pm25')[0] || '', cams:this.mainCams(), batteries:true, ...old, rooms};
+    this.draft = {name:this.hass.user?.name || '', photo:'', weather:this.all('weather')[0] || '', air:this.sensors('pm25')[0] || '', cams:this.mainCams(), batteries:true, out_temp:this.outdoorTemp(), out_hum:this.outdoorHum(this.outdoorTemp()), in_temp:'', in_hum:'', ...old, rooms};
     this.view = 'wizard'; this.step = 0; this.ri = 0;
   }
   get onRooms() { return this.draft.rooms.filter(r => r.on); }
@@ -266,16 +306,16 @@ class PsychoPanel extends HTMLElement {
         OPEN:L(r.openings).map(i => [i, nm(i), this.dc(i) === 'door' || this.dc(i) === 'garage_door' ? 'd' : 'w']),
         FANS:L(r.fans).map(i => [i, nm(i)]),
         AP:L(r.appliances).map(i => ({sw:i, n:nm(i), k:(APPL.find(x => x[0].test(this.name(i))) || [0, 'ciabatta'])[1], pw:this.power(i)})),
-        MEDIA:L(r.media).map(i => [i, this.kind(i), nm(i)]), MORE:L(r.more), icons:L(r.icons), hide:r.hide || []};
+        MEDIA:L(r.media).filter((i, k, all) => this.hass.states[i].state !== 'unavailable' || !all.some(j => j !== i && this.hass.states[j].state !== 'unavailable' && nm(j).trim().toLowerCase() === nm(i).trim().toLowerCase())).map(i => [i, this.kind(i), nm(i)]), MORE:L(r.more), icons:L(r.icons), hide:r.hide || []};
     });
     const cams = L2 => (L2 || []).filter(has).map(i => {
       const dev = this.reg(i).device_id;
       const motion = dev && this.all('binary_sensor').find(b => this.reg(b).device_id === dev && ['motion', 'occupancy'].includes(this.dc(b)));
       return [i, this.name(i), motion || ''];
     });
-    return {lang:this.lang, name:c.name, photo:c.photo || '', batteries:c.batteries !== false, home:{weather:has(c.weather) ? c.weather : null, air:has(c.air) ? c.air : null}, cams:cams(c.cams), rooms,
+    return {lang:this.lang, name:c.name, photo:c.photo || '', batteries:c.batteries !== false, home:{weather:has(c.weather) ? c.weather : null, air:has(c.air) ? c.air : null, to:has(c.out_temp) ? c.out_temp : null, ho:has(c.out_hum) ? c.out_hum : null, tc:has(c.in_temp) ? c.in_temp : null, hc:has(c.in_hum) ? c.in_hum : null}, cams:cams(c.cams), rooms,
       sheet:open => { const m = this.shadowRoot.querySelector('.menu'); if (m) m.hidden = open || !this._narrow; },
-      setup:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.startWizard(); this.render(); }, add:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openNews(); this.render(); }};
+      setup:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.startWizard(); this.render(); }, add:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openNews(); this.render(); }, icons:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openIcons(); this.render(); }};
   }
 
   /* ---------- eventi ---------- */
@@ -300,8 +340,12 @@ class PsychoPanel extends HTMLElement {
     if (a === 'redo') d.rooms = Object.keys(this.hass.areas).map(x => this.newRoom(x));
     if (a === 'pick') this.news.items[+v].on = !this.news.items[+v].on;
     if (a === 'showold') this.news.old = true;
-    if (a === 'later') { this.view = 'app'; delete this.news; }
+    if (a === 'later') { this.view = 'app'; delete this.news; this.dismiss(); }
+    if (a === 'reload') return location.reload();
+    if (a === 'nonews') { this.dismiss(); return this.updateBar(); }
+    if (a === 'shownews') this.openNews();
     if (a === 'addnew') return this.addNews();
+    if (a === 'saveicons') return this.saveIcons();
     if (a === 'finish') return this.finish();
     if (a === 'cancel') { this.view = 'app'; delete this.draft; }
     this.render();
@@ -309,6 +353,7 @@ class PsychoPanel extends HTMLElement {
   onChange(e) {
     const t = e.target, d = this.draft;
     if (t.dataset.photo !== undefined) return this.photo(t.files[0]);
+    if (t.dataset.roomimg !== undefined) return this.roomImage(+t.dataset.roomimg, t.files[0]);
     if (t.dataset.f) d[t.dataset.f] = t.value;
     if (t.dataset.gas) d.gas = {...d.gas, [t.dataset.gas]:t.value};
     if (t.dataset.f === 'lang') { this.box.innerHTML = ''; return this.render(); }
@@ -326,7 +371,7 @@ class PsychoPanel extends HTMLElement {
     img.src = url;
   }
   async finish() {
-    const cfg = {...this.draft, version:2, rev:1, done:true, known:this.areaMap()};
+    const cfg = {...this.draft, version:2, rev:3, done:true, known:this.areaMap()};
     try { await this.hass.callWS({type:'psycho/save', config:cfg}); }
     catch (e) { return alert('Salvataggio non riuscito: ' + e.message); }
     this.cfg = cfg; this.view = 'app'; delete this.draft; this.render();
@@ -335,6 +380,7 @@ class PsychoPanel extends HTMLElement {
   /* ---------- disegno ---------- */
   render() {
     this.translate();
+    if (this.view !== 'app') this.updateBar();
     if (this.view === 'app') {
       window.PSYCHO = this.appCfg();
       this.box.innerHTML = `<iframe title="Psycho" src="${BASE}app.html?v=${VERSION}"></iframe><button class="menu" data-a="menu" aria-label="Menu"${this._narrow ? '' : ' hidden'}>☰</button>`;
@@ -343,6 +389,7 @@ class PsychoPanel extends HTMLElement {
     let body = '<div class="empty">Carico…</div>';
     if (this.view === 'error') body = `<div class="empty">Psycho non risponde: ${esc(this.err)}</div>`;
     if (this.view === 'news') body = this.newsPage();
+    if (this.view === 'icons') body = this.iconsPage();
     if (this.view === 'wizard') body = this.hass.user?.is_admin === false ? '<div class="empty">La guida va completata da un amministratore.</div>' : this.wizard();
     const y = this.box.querySelector('.wizbox')?.scrollTop, page = this.step + ':' + this.ri;
     this.box.innerHTML = `<div class="wizbox">${body}</div>`;
@@ -352,6 +399,49 @@ class PsychoPanel extends HTMLElement {
   options(ids, value, none = 'Nessuno') { return `<option value="">${none}</option>` + ids.map(i => `<option value="${esc(i)}"${i === value ? ' selected' : ''}>${esc(this.name(i))}</option>`).join(''); }
   chips(ids, chosen, k, area) { return `<div class="chips">${ids.map(i => `<button class="chip${chosen.includes(i) ? ' on' : ''}" data-a="chip" data-k="${k}" data-v="${esc(i)}">${esc(this.name(i, area))}</button>`).join('')}</div>`; }
   sw(on, a, v = '') { return `<button class="sw${on ? ' on' : ''}" data-a="${a}" data-v="${esc(v)}" aria-pressed="${on}"></button>`; }
+  artPick(r, i) {
+    const own = String(r.icon || '').startsWith('data:');
+    const btn = (id, src, label) => `<button class="art${(r.icon || 'Soggiorno') === id ? ' on' : ''}" data-a="art" data-v="${i}" data-k="${id}" aria-pressed="${(r.icon || 'Soggiorno') === id}"><img src="${src}" alt=""><span>${label}</span></button>`;
+    return `<div class="arts">${ARTS.map(([id, n]) => btn(id, `${BASE}art/${id}.webp?v=${VERSION}`, n)).join('')}${own ? btn(r.icon, r.icon, 'La tua immagine') : ''}<label class="art up"><b>＋</b><span>Carica immagine</span><input type="file" accept="image/*" data-roomimg="${i}" hidden></label></div>`;
+  }
+  openIcons() {
+    const c = this.cfg;
+    this.draft = {rooms:JSON.parse(JSON.stringify(c.rooms)), weather:c.weather || '', air:c.air || '', out_temp:c.out_temp || '', out_hum:c.out_hum || '', in_temp:c.in_temp || '', in_hum:c.in_hum || ''};
+    this.view = 'icons';
+  }
+  homePickers(d) {
+    const pick = (label, f, ids, none) => `<label class="f">${label}<select data-f="${f}">${this.options(ids, d[f], none)}</select></label>`;
+    return pick('Temperatura fuori', 'out_temp', this.sensors('temperature'), 'Dal meteo') + pick('Umidità fuori', 'out_hum', this.sensors('humidity'), 'Dal meteo')
+      + pick('Temperatura in casa', 'in_temp', this.sensors('temperature'), 'Media delle stanze') + pick('Umidità in casa', 'in_hum', this.sensors('humidity'), 'Media delle stanze')
+      + pick('Meteo', 'weather', this.all('weather'), 'Nessuno') + pick("Qualità dell'aria (PM2.5)", 'air', this.sensors('pm25'), 'Nessuno');
+  }
+  iconsPage() {
+    const d = this.draft;
+    const rooms = d.rooms.map((r, i) => this.hass.areas[r.area] ? `<div class="row room"><div class="head"><div class="grow"><b>${esc(this.hass.areas[r.area].name)}</b></div>
+        <button class="arrow" data-a="up" data-v="${i}">▲</button><button class="arrow" data-a="down" data-v="${i}">▼</button>${this.sw(r.on, 'room-on', i)}</div>${r.on ? this.artPick(r, i) : ''}</div>` : '').join('');
+    return `<div class="wiz"><div class="top">${this._narrow ? '<button class="ib" data-a="menu" aria-label="Menu">☰</button>' : ''}<div class="dots"></div><button class="ib" data-a="cancel" aria-label="Chiudi">✕</button></div>
+      <h1>Stanze, icone e sensori</h1><p class="help">Scegli cosa si vede in alto, quali stanze mostrare, in che ordine e con quale icona.</p>
+      <div class="body"><h2>Sulla foto in alto</h2>${this.homePickers(d)}<h2>Stanze</h2>${rooms}</div>
+      <div class="foot"><button class="back" data-a="cancel">Annulla</button><button class="main" data-a="saveicons">Salva</button></div></div>`;
+  }
+  async saveIcons() {
+    const c = {...this.cfg, ...this.draft};
+    try { await this.hass.callWS({type:'psycho/save', config:c}); }
+    catch (e) { alert('Non riesco a salvare: ' + (e.message || e.code)); return; }
+    this.cfg = c; delete this.draft; this.view = 'app'; this.render(); this.updateBar();
+  }
+  roomImage(i, file) {
+    if (!file) return;
+    const img = new Image(), url = URL.createObjectURL(file), draft = this.draft;
+    img.onload = () => {
+      const k = Math.min(1, 320 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url); draft.rooms[i].icon = cv.toDataURL('image/webp', .85); this.render();
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); alert('Non riesco a leggere questa immagine.'); };
+    img.src = url;
+  }
   wizard() {
     const d = this.draft, s = this.step;
     let title = STEPS[s], body = '', next = `<button class="main" data-a="next">${s ? 'Avanti' : 'Inizia'}</button>`, back = s ? 'prev' : '';
@@ -359,12 +449,11 @@ class PsychoPanel extends HTMLElement {
       <label class="f">Nome nel saluto<input data-in="name" value="${esc(d.name)}"></label>
       <label class="f">Foto in alto (facoltativa)<input type="file" accept="image/*" data-photo></label>
       ${d.photo ? `<div class="prev" style="background-image:url(${d.photo})"><button data-a="nophoto">Togli</button></div>` : ''}
-      <label class="f">Meteo<select data-f="weather">${this.options(this.all('weather'), d.weather)}</select></label>
-      <label class="f">Qualità dell'aria (PM2.5)<select data-f="air">${this.options(this.sensors('pm25'), d.air)}</select></label>${this.cfg?.done ? '<button class="chip redo" data-a="redo">Rifai le scelte automatiche di stanze e dispositivi</button>' : ''}`;
+      ${this.homePickers(d)}${this.cfg?.done ? '<button class="chip redo" data-a="redo">Rifai le scelte automatiche di stanze e dispositivi</button>' : ''}`;
     if (s === 1) {
       body = d.rooms.map((r, i) => {
         const f = this.groups(r.area);
-        const arts = r.on ? `<div class="arts">${ARTS.map(([id, n]) => `<button class="art${(r.icon || 'Soggiorno') === id ? ' on' : ''}" data-a="art" data-v="${i}" data-k="${id}" aria-pressed="${(r.icon || 'Soggiorno') === id}"><img src="${BASE}art/${id}.webp?v=${VERSION}" alt=""><span>${n}</span></button>`).join('')}</div>` : '';
+        const arts = r.on ? this.artPick(r, i) : '';
         return `<div class="row room"><div class="head"><div class="grow"><b>${esc(this.hass.areas[r.area].name)}</b><small>${f.all.length} entità</small></div>
           <button class="arrow" data-a="up" data-v="${i}">▲</button><button class="arrow" data-a="down" data-v="${i}">▼</button>${this.sw(r.on, 'room-on', i)}</div>${arts}</div>`;
       }).join('') || '<div class="empty">Non ci sono aree. Creale in Impostazioni → Aree, etichette e zone, poi riapri Psycho.</div>';
@@ -408,10 +497,12 @@ class PsychoPanel extends HTMLElement {
 }
 
 const CSS = `
-:host{display:block;height:100vh;height:100dvh;font-family:Outfit,Roboto,system-ui,sans-serif;--bg:#e6efe4;--card:#f7faf5;--ink:#1f3a2a;--sub:#6d8174;--acc:#2f5c3d;--line:#d3dfd1}
+:host{display:block;position:relative;height:100vh;height:100dvh;font-family:Outfit,Roboto,system-ui,sans-serif;--bg:#e6efe4;--card:#f7faf5;--ink:#1f3a2a;--sub:#6d8174;--acc:#2f5c3d;--line:#d3dfd1}
 #box{height:100%;position:relative}iframe{border:0;width:100%;height:100%;display:block}
 .menu{position:absolute;left:14px;bottom:14px;width:44px;height:44px;border-radius:22px;border:0;background:var(--card);color:var(--ink);font-size:20px;box-shadow:0 2px 10px #0003}
 .menu[hidden]{display:none}
+.bar{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);white-space:nowrap;padding:6px 6px 6px 16px;border-radius:24px;background:var(--ink);color:#fff;font-size:13px;box-shadow:0 4px 16px #0004}
+.bar[hidden]{display:none}.bar button{border:0;border-radius:18px;padding:7px 14px;background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.bar button.x{padding:7px 10px;background:transparent;color:#fff}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .wizbox{height:100%;overflow:auto;background:var(--bg);color:var(--ink)}
 .wiz{max-width:560px;margin:0 auto;padding:14px 16px 0;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column}
@@ -420,7 +511,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 h1{margin:4px 0 0;font-size:28px;font-weight:600}h3{margin:18px 0 8px;font-size:15px}small{color:var(--sub);display:block}.help{color:var(--sub);line-height:1.45}
 .body{flex:1}.row{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:10px 12px;margin-bottom:8px}.grow{flex:1;min-width:0}
 .row.room{flex-direction:column;align-items:stretch}.head{display:flex;align-items:center;gap:8px}
-.arts{display:flex;flex-wrap:wrap;gap:6px}.art{width:76px;padding:4px 2px;background:transparent;border:2px solid transparent;border-radius:12px;font-size:10px;line-height:1.2}.art img{width:100%;height:52px;object-fit:contain;display:block}.art.on{border-color:var(--acc);background:var(--bg,transparent)}
+.arts{display:flex;flex-wrap:wrap;gap:6px}.art{width:76px;padding:4px 2px;background:transparent;border:2px solid transparent;border-radius:12px;font-size:10px;line-height:1.2}.art img{width:100%;height:52px;object-fit:contain;display:block}.art.up{text-align:center;cursor:pointer}.art.up b{display:block;font-size:30px;line-height:52px;font-weight:400}.art.on{border-color:var(--acc);background:var(--bg,transparent)}
 .f{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:14px}
 input,select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;width:100%;box-sizing:border-box}
 .redo{margin-top:16px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:8px 13px}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
