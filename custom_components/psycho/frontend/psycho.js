@@ -1,6 +1,6 @@
-const VERSION = '0.5.1';
+const VERSION = '0.5.2';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.5.1';
+import {psychoI18n} from './i18n.js?v=0.5.2';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante']];
@@ -99,16 +99,22 @@ class PsychoPanel extends HTMLElement {
     const appl = f.switches.filter(i => APPL.some(a => a[0].test(this.name(i))));
     const rest = f.switches.filter(i => !appl.includes(i));
     const temp = this.roomTemp(f.temps);
-    const r = {area, icon:(GUESS.find(g => n.includes(g[0])) || [0, 'Soggiorno'])[1], lights:f.lights, switches:rest.filter(i => this.isLight(i, area)), appliances:appl,
+    const r = {area, icon:(GUESS.find(g => n.includes(g[0])) || [0, 'Soggiorno'])[1], lights:f.lights.filter((i, k, L) => L.findIndex(j => this.name(j, area).trim().toLowerCase() === this.name(i, area).trim().toLowerCase()) === k), switches:rest.filter(i => this.isLight(i, area)), appliances:appl,
       climate:this.roomClimate(f.climates), temp, hum:this.roomHum(f.hums, temp), openings:f.openings.filter(i => !NOT_WINDOW.test(i + ' ' + this.name(i))), fans:f.fans, media:f.media, more:[], icons:[], hide:[]};
     r.on = !WHOLE_HOME.test(n.trim()) && !!(r.lights.length + r.switches.length + r.climate.length + r.openings.length + r.temp.length + r.media.length + r.fans.length + r.appliances.length);
     return r;
+  }
+  // di serie una sola voce per telecamera (HD, SD, Direct sono la stessa) e niente telecamere spente
+  mainCams() {
+    const base = i => this.name(i).toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[_-]/g, ' ').replace(/\b(hd|sd|stream|direct|sub|main|substream|mainstream|fluent|clear|snapshot|live)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    const seen = new Set();
+    return this.all('camera').filter(i => this.hass.states[i].state !== 'unavailable').sort((a, b) => this.name(a).length - this.name(b).length).filter(i => { const k = base(i) || i; return !seen.has(k) && !!seen.add(k); });
   }
   startWizard() {
     const old = this.cfg?.version === 2 ? JSON.parse(JSON.stringify(this.cfg)) : {};
     const rooms = (old.rooms || []).filter(r => this.hass.areas[r.area]).map(r => ({...this.newRoom(r.area), ...r}));
     for (const a of Object.keys(this.hass.areas)) if (!rooms.some(r => r.area === a)) rooms.push(this.newRoom(a));
-    this.draft = {name:this.hass.user?.name || '', photo:'', weather:this.all('weather')[0] || '', air:this.sensors('pm25')[0] || '', cams:this.all('camera'), batteries:true, ...old, rooms};
+    this.draft = {name:this.hass.user?.name || '', photo:'', weather:this.all('weather')[0] || '', air:this.sensors('pm25')[0] || '', cams:this.mainCams(), batteries:true, ...old, rooms};
     this.view = 'wizard'; this.step = 0; this.ri = 0;
   }
   get onRooms() { return this.draft.rooms.filter(r => r.on); }

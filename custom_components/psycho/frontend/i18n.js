@@ -288,6 +288,20 @@ Automatiche~Automatic~Automatiques~Automatisch
 Seconda colonna~Second column~Deuxième colonne~Zweite Spalte
 Terza colonna~Third column~Troisième colonne~Dritte Spalte
 La scelta vale solo per questo dispositivo.~This choice applies to this device only.~Ce choix ne vaut que pour cet appareil.~Diese Wahl gilt nur für dieses Gerät.
+Offline~Offline~Hors ligne~Offline
+tutto online~all online~tout en ligne~alles online
+Aperte~Open~Ouverts~Offen
+Valvole che scaldano~Heating valves~Vannes qui chauffent~Heizende Ventile
+nessuna sta scaldando~none is heating~aucune ne chauffe~keines heizt
+Riscaldamento a riposo~Heating idle~Chauffage au repos~Heizung ruht
+nessuna zona sta scaldando~no zone is heating~aucune zone ne chauffe~keine Zone heizt
+1 valvola scalda~1 valve heating~1 vanne chauffe~1 Ventil heizt
+Luci accese~Lights on~Lumières allumées~Lichter an
+Elettrodomestici in funzione~Appliances running~Appareils en marche~Geräte in Betrieb
+Dispositivi e altro~Devices and more~Appareils et plus~Geräte und mehr
+Stanza~Room~Pièce~Raum
+Stanza in colonna~Room in column~Pièce en colonne~Raum in der Spalte
+Quale stanza vuoi in questa colonna?~Which room do you want in this column?~Quelle pièce voulez-vous dans cette colonne ?~Welchen Raum möchten Sie in dieser Spalte?
 Tutto spento~Everything is off~Tout est éteint~Alles ist aus
 Piante~Plants~Plantes~Pflanzen
 Ingresso~Entrance~Entrée~Eingang
