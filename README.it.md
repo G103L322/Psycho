@@ -77,6 +77,8 @@ Serve Home Assistant **2026.12** o successivo e un account GitHub gratuito. La g
 
 Prima assegna le entità alle aree: la guida parte da lì.
 
+<p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Offrimi_un_caff%C3%A8-PayPal-ffdd00?style=for-the-badge" alt="Offrimi un caffè"></a></p>
+
 ## 🌿 Hai un cabinet per le piante?
 
 È in programma una card dedicata con guida piante, in una repository a parte: indicherai le varietà che hai e dove le tieni, per regolare temperatura e umidità.
@@ -96,3 +98,5 @@ Prima assegna le entità alle aree: la guida parte da lì.
 - [Material Symbols](https://github.com/google/material-design-icons), Apache 2.0
 
 Le schermate sono dell’interfaccia in inglese.
+
+<p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Offrimi_un_caff%C3%A8-PayPal-ffdd00?style=for-the-badge" alt="Offrimi un caffè"></a></p>

@@ -79,6 +79,8 @@ You need Home Assistant **2026.12** or newer and a free GitHub account. An admin
 
 Assign your entities to areas first: the wizard starts from them.
 
+<p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-ffdd00?style=for-the-badge" alt="Buy me a coffee"></a></p>
+
 ## 🌿 Got a plant cabinet?
 
 A dedicated cabinet card with a plant guide is planned, in a separate repository: you list the plants you own and where they live, to tune temperature and humidity.
@@ -96,3 +98,5 @@ This is a test version. If something is unclear or does not work, open an [issue
 - [Tabler Icons](https://tabler.io/icons), MIT
 - [Phosphor](https://phosphoricons.com), MIT
 - [Material Symbols](https://github.com/google/material-design-icons), Apache 2.0
+
+<p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-ffdd00?style=for-the-badge" alt="Buy me a coffee"></a></p>
