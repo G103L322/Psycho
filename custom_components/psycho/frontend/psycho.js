@@ -1,6 +1,6 @@
-const VERSION = '0.5.0';
+const VERSION = '0.5.1';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.5.0';
+import {psychoI18n} from './i18n.js?v=0.5.1';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante']];
@@ -12,6 +12,10 @@ const WHOLE_HOME = /^(casa|home|house|maison|haus|zuhause|generale|general|gén�
 // temperature che non sono quella dell'aria della stanza
 const NOT_ROOM_T = /dew|rugiada|rosée|taupunkt|processor|\bcpu\b|frigo|fridge|freezer|congelatore|forno|oven|dispositivo|device|allagamento|flood|leak|batter/i;
 const ROOM_T = /termometro|thermomet|termostato|thermostat/i;
+// aperture che non sono finestre né porte della stanza
+const NOT_WINDOW = /armadio|wardrobe|closet|armoire|schrank|buca|cassetta|mailbox|letter|briefkasten|cupboard|cassetto|drawer|frigo|fridge/i;
+// "interruttore" che non accende una luce
+const NOT_LIGHT = /presa|plug|outlet|prise|steckdose|principale|\bmain\b/i;
 const OPEN_CLASSES = ['door','window','opening','garage_door'];
 const STEPS = ['La tua casa','Quali stanze?','Le stanze','Extra'];
 const HELP = ['Come ti salutiamo, che foto vuoi in alto e quali sensori usare. Puoi lasciare tutto com\'è.',
@@ -75,12 +79,28 @@ class PsychoPanel extends HTMLElement {
     const label = i => i + ' ' + this.name(i), ok = ids.filter(i => !NOT_ROOM_T.test(label(i)));
     return ok.find(i => ROOM_T.test(label(i))) || ok[0] || '';
   }
+  // il sensore di umidità deve essere quello dello stesso termometro
+  roomHum(ids, temp) {
+    const dev = temp && this.reg(temp).device_id;
+    return (dev && ids.find(i => this.reg(i).device_id === dev)) || this.roomTemp(ids);
+  }
+  // un gruppo di valvole comanda tutta la stanza: va preferito alla valvola singola
+  roomClimate(ids) {
+    return ids.find(i => this.hass.states[i].attributes.entity_id?.length || /valvole|gruppo|group/i.test(this.name(i))) || ids[0] || '';
+  }
+  // interruttori a muro: hanno il nome della stanza o dicono che sono luci
+  isLight(id, area) {
+    const n = this.name(id).trim().toLowerCase(), a = this.hass.areas[area].name.toLowerCase();
+    if (n === a || GUESS.some(g => g[0] === n)) return true;
+    return /luce|lamp|faretti|plafon|specchio|light|interruttor/i.test(n) && !NOT_LIGHT.test(n);
+  }
   newRoom(area) {
     const f = this.groups(area), n = this.hass.areas[area].name.toLowerCase();
     const appl = f.switches.filter(i => APPL.some(a => a[0].test(this.name(i))));
     const rest = f.switches.filter(i => !appl.includes(i));
-    const r = {area, icon:(GUESS.find(g => n.includes(g[0])) || [0, 'Soggiorno'])[1], lights:f.lights, switches:rest.filter(i => /luce|lamp|faretti|plafon|specchio|light|interruttor/i.test(this.name(i))), appliances:appl,
-      climate:f.climates[0] || '', temp:this.roomTemp(f.temps), hum:f.hums[0] || '', openings:f.openings, fans:f.fans, media:f.media, more:[], icons:[], hide:[]};
+    const temp = this.roomTemp(f.temps);
+    const r = {area, icon:(GUESS.find(g => n.includes(g[0])) || [0, 'Soggiorno'])[1], lights:f.lights, switches:rest.filter(i => this.isLight(i, area)), appliances:appl,
+      climate:this.roomClimate(f.climates), temp, hum:this.roomHum(f.hums, temp), openings:f.openings.filter(i => !NOT_WINDOW.test(i + ' ' + this.name(i))), fans:f.fans, media:f.media, more:[], icons:[], hide:[]};
     r.on = !WHOLE_HOME.test(n.trim()) && !!(r.lights.length + r.switches.length + r.climate.length + r.openings.length + r.temp.length + r.media.length + r.fans.length + r.appliances.length);
     return r;
   }
@@ -141,6 +161,7 @@ class PsychoPanel extends HTMLElement {
     if (a === 'cam') flip(d.cams, v);
     if (a === 'batt') d.batteries = !d.batteries;
     if (a === 'nophoto') d.photo = '';
+    if (a === 'redo') d.rooms = Object.keys(this.hass.areas).map(x => this.newRoom(x));
     if (a === 'finish') return this.finish();
     if (a === 'cancel') { this.view = 'app'; delete this.draft; }
     this.render();
@@ -198,7 +219,7 @@ class PsychoPanel extends HTMLElement {
       <label class="f">Foto in alto (facoltativa)<input type="file" accept="image/*" data-photo></label>
       ${d.photo ? `<div class="prev" style="background-image:url(${d.photo})"><button data-a="nophoto">Togli</button></div>` : ''}
       <label class="f">Meteo<select data-f="weather">${this.options(this.all('weather'), d.weather)}</select></label>
-      <label class="f">Qualità dell'aria (PM2.5)<select data-f="air">${this.options(this.sensors('pm25'), d.air)}</select></label>`;
+      <label class="f">Qualità dell'aria (PM2.5)<select data-f="air">${this.options(this.sensors('pm25'), d.air)}</select></label>${this.cfg?.done ? '<button class="chip redo" data-a="redo">Rifai le scelte automatiche di stanze e dispositivi</button>' : ''}`;
     if (s === 1) {
       body = d.rooms.map((r, i) => {
         const f = this.groups(r.area);
@@ -261,7 +282,7 @@ h1{margin:4px 0 0;font-size:28px;font-weight:600}h3{margin:18px 0 8px;font-size:
 .arts{display:flex;flex-wrap:wrap;gap:6px}.art{width:76px;padding:4px 2px;background:transparent;border:2px solid transparent;border-radius:12px;font-size:10px;line-height:1.2}.art img{width:100%;height:52px;object-fit:contain;display:block}.art.on{border-color:var(--acc);background:var(--bg,transparent)}
 .f{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:14px}
 input,select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;width:100%;box-sizing:border-box}
-.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:8px 13px}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.redo{margin-top:16px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:8px 13px}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .sw{flex:none;width:46px;height:28px;border-radius:14px;border:0;background:var(--line);position:relative}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:left .2s}.sw.on{background:var(--acc)}.sw.on::after{left:21px}
 .arrow{border:0;background:transparent;color:var(--sub);padding:6px}
 .prev{height:130px;border-radius:16px;background-size:cover;background-position:center;margin-top:10px;position:relative}.prev button{position:absolute;right:8px;top:8px;border:0;border-radius:14px;padding:6px 12px}

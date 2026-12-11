@@ -1078,7 +1078,7 @@ body.psy-phone{max-width:480px!important;margin-left:auto!important;margin-right
 .psyscr .r{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.psyscr button{border:0;border-radius:16px;padding:7px 12px;font:inherit;font-size:12.5px;background:var(--card,#f7faf4);color:var(--ink);cursor:pointer;box-shadow:0 1px 4px #0001}.psyscr button.on{background:var(--on);color:#fff}.psyscr small{display:block;color:var(--mut)}
 </style><script>
 const PSYV={key:'psy-vista',ids:[['fun','In funzione'],['luci','Luci'],['zone','Riscaldamento'],['fan','Ventilatori'],['varchi','Aperture'],['batt','Batterie'],['cam','Telecamere']],
- get(){let o={};try{o=JSON.parse(localStorage.getItem(this.key)||'{}')||{}}catch(e){}return Object.assign({view:'auto',n:0,c2:['fun'],c3:['cam','zone']},o)},
+ get(){let o={};try{o=JSON.parse(localStorage.getItem(this.key)||'{}')||{}}catch(e){}return Object.assign({view:'auto',n:0,c2:['fun'],c3:['cam','varchi','batt']},o)},
  set(o){try{localStorage.setItem(this.key,JSON.stringify(o))}catch(e){}},
  cols(){const o=this.get(),w=innerWidth;if(o.view==='phone')return 1;let n=o.n||(w>=1200?3:w>=820?2:1);if(o.view==='pc')n=o.n||(w>=1100?3:2);return Math.max(1,Math.min(n,Math.floor(w/300)||1))},
  body(){const o=this.get(),n=this.cols(),c=document.body.classList;c.toggle('psy-phone',o.view==='phone');c.toggle('psy-wide',n>1)}};
@@ -1376,6 +1376,7 @@ Bagnetto~Small bathroom~Salle d'eau~Gästebad
 Lavanderia / bagnetto~Laundry / small bathroom~Buanderie / salle d'eau~Waschraum / Gästebad
 Vespa~Scooter~Scooter~Roller
 Palestra~Gym~Salle de sport~Fitnessraum
+Rifai le scelte automatiche di stanze e dispositivi~Redo the automatic room and device choices~Refaire les choix automatiques des pièces et appareils~Automatische Auswahl der Räume und Geräte wiederholen
 Schermo~Screen~Écran~Bildschirm
 Vista~View~Affichage~Ansicht
 Automatica~Automatic~Automatique~Automatisch
@@ -2286,6 +2287,8 @@ function wrap(n){if(A.querySelector('.ecoCols'))return;const pad=A.querySelector
  const W=mk('ecoCols n'+n),c1=mk('ecoC');const o=PSYV.get();
  const col=L=>{const c=mk('ecoC ecoFun');c.innerHTML=PSYV.ids.filter(x=>L.includes(x[0])).map(x=>{try{return SG.block(x[0])}catch(e){console.log('BLOCKERR',x[0],e.message);return ''}}).join('');return c};
  const extra=[col(o.c2)];if(n===3)extra.push(col(o.c3));
+ for(let i=extra.length-1;i>=0;i--)if(!extra[i].innerHTML)extra.splice(i,1);
+ W.className='ecoCols n'+(1+extra.length);
  hero.replaceWith(W);c1.append(hero,pad);W.append(c1,...extra);
  fit()}
 function fit(){const W=A.querySelector('.ecoCols');if(!W)return;const c1=W.children[0],c2=W.querySelector('.ecoCab'),ph=c2&&c2.querySelector('.photo');if(!ph)return;

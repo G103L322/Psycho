@@ -280,6 +280,7 @@ Bagnetto~Small bathroom~Salle d'eau~Gästebad
 Lavanderia / bagnetto~Laundry / small bathroom~Buanderie / salle d'eau~Waschraum / Gästebad
 Vespa~Scooter~Scooter~Roller
 Palestra~Gym~Salle de sport~Fitnessraum
+Rifai le scelte automatiche di stanze e dispositivi~Redo the automatic room and device choices~Refaire les choix automatiques des pièces et appareils~Automatische Auswahl der Räume und Geräte wiederholen
 Schermo~Screen~Écran~Bildschirm
 Vista~View~Affichage~Ansicht
 Automatica~Automatic~Automatique~Automatisch

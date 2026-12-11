@@ -6,6 +6,7 @@ nulla da solo.
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta
 
 from homeassistant.core import HomeAssistant, callback
@@ -15,6 +16,9 @@ from homeassistant.util import dt as dt_util
 
 WINDOW_DELAY = timedelta(minutes=3)
 DAYS = 7
+
+
+WINDOW_NAME = re.compile(r"finestra|window|fen[eê]tre|fenster", re.I)
 
 
 def _defaults(zones):
@@ -53,9 +57,16 @@ class Heating:
             climate = room.get("climate")
             if not room.get("on") or not climate:
                 continue
-            windows = [e for e in room.get("openings", []) if (s := self.hass.states.get(e)) and s.attributes.get("device_class") == "window"]
+            windows = [e for e in room.get("openings", []) if self._is_window(e)]
             out[climate.split(".", 1)[1]] = {"climate": climate, "windows": windows}
         return out
+
+    def _is_window(self, e) -> bool:
+        """Classe window, oppure sensore "opening" che nel nome dice di essere una finestra."""
+        if not (s := self.hass.states.get(e)):
+            return False
+        dc = s.attributes.get("device_class")
+        return dc == "window" or (dc == "opening" and bool(WINDOW_NAME.search(f"{e} {s.name}")))
 
     async def _ensure(self, zones) -> None:
         d = self.data
