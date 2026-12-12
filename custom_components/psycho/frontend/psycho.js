@@ -1,6 +1,6 @@
-const VERSION = '0.5.6';
+const VERSION = '0.5.7';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.5.6';
+import {psychoI18n} from './i18n.js?v=0.5.7';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante'],['Esterno','Esterno / giardino']];
@@ -315,7 +315,7 @@ class PsychoPanel extends HTMLElement {
     });
     return {lang:this.lang, name:c.name, photo:c.photo || '', batteries:c.batteries !== false, home:{weather:has(c.weather) ? c.weather : null, air:has(c.air) ? c.air : null, to:has(c.out_temp) ? c.out_temp : null, ho:has(c.out_hum) ? c.out_hum : null, tc:has(c.in_temp) ? c.in_temp : null, hc:has(c.in_hum) ? c.in_hum : null}, cams:cams(c.cams), rooms,
       sheet:open => { const m = this.shadowRoot.querySelector('.menu'); if (m) m.hidden = open || !this._narrow; },
-      setup:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.startWizard(); this.render(); }, add:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openNews(); this.render(); }, icons:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openIcons(); this.render(); }};
+      setup:room => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.startWizard(); if (room) { const k = this.onRooms.findIndex(r => this.hass.areas[r.area]?.name === room); if (k >= 0) { this.step = 2; this.ri = k; } } this.render(); }, add:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openNews(); this.render(); }, icons:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openIcons(); this.render(); }};
   }
 
   /* ---------- eventi ---------- */

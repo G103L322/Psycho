@@ -13,7 +13,10 @@ Sposta nella colonna 2~Move to column 2~Déplacer dans la colonne 2~In Spalte 2 
 Sposta nella colonna 3~Move to column 3~Déplacer dans la colonne 3~In Spalte 3 verschieben
 Nascondi~Hide~Masquer~Ausblenden
 Mostra di nuovo~Show again~Afficher à nouveau~Wieder anzeigen
+Nascoste ({})~Hidden ({})~Masquées ({})~Ausgeblendet ({})
+Chiudi nascoste~Close hidden~Fermer les masquées~Ausgeblendete schließen
 Cambia entità…~Change entities…~Changer les entités…~Entitäten ändern…
+Stanze, icone e sensori…~Rooms, icons and sensors…~Pièces, icônes et capteurs…~Räume, Symbole und Sensoren…
 Aspetto e stile…~Look and style…~Apparence et style…~Aussehen und Stil…
 Scegli cosa si vede in alto, quali stanze mostrare, in che ordine e con quale icona.~Choose what shows at the top, which rooms to show, in what order and with which icon.~Choisissez ce qui s'affiche en haut, les pièces, leur ordre et leur icône.~Wähle, was oben erscheint, welche Räume, in welcher Reihenfolge und mit welchem Symbol.
 Sulla foto in alto~On the top picture~Sur la photo du haut~Auf dem Bild oben
