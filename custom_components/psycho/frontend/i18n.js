@@ -701,6 +701,10 @@ Forma dei misuratori circolari della pagina Sistema.~Shape of the round gauges o
 Cornice della pagina. Non è in anteprima: si vede sulla pagina.~Page frame. Not previewed: you'll see it on the page.~Cadre de la page. Pas d'aperçu : visible sur la page.~Seitenrahmen. Keine Vorschau: auf der Seite sichtbar.
 Colore principale al posto di quello della palette.~Main colour instead of the palette one.~Couleur principale à la place de celle de la palette.~Hauptfarbe statt der Palettenfarbe.
 Look pronti~Ready-made looks~Looks prêts~Fertige Looks
+Layout e foto~Layout and photo~Mise en page et photo~Layout und Foto
+2 colonne~2 columns~2 colonnes~2 Spalten
+Foto sì~Photo on~Photo oui~Foto an
+Foto no~Photo off~Sans photo~Foto aus
 Stile card~Card style~Style des cartes~Kartenstil
 Colore libero~Custom colour~Couleur libre~Eigene Farbe
 Applica~Apply~Appliquer~Anwenden
