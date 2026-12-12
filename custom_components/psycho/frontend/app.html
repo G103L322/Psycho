@@ -2620,9 +2620,11 @@ function setSize(it,v,par){
  if(!v){if(it.dataset.lz)clearSize(it);return}it.dataset.lz=1;
  if(free(it)){moveFree(it,v.tx||0,v.ty||0);it.style.scale=v.sc&&v.sc!==1?v.sc:'';return}
  const grid=getComputedStyle(par).display.indexOf('grid')>=0;
- sp(it,'grid-column',grid&&v.c?'span '+v.c:'');
+ const fx=getComputedStyle(document.body).getPropertyValue('--lay-fixed').trim()==='1';
+ const nc=grid&&it.parentElement?Math.max(1,getComputedStyle(it.parentElement).gridTemplateColumns.split(' ').length):1;
+ sp(it,'grid-column',grid&&v.c&&!fx&&nc>1?'span '+Math.min(v.c,nc):'');
  sp(it,'width',!grid&&v.w?v.w+'%':'');
- sp(it,'min-height',v.h?v.h+'px':'')}
+ sp(it,'min-height',v.h&&!fx?v.h+'px':'')}
 function applyAll(){applying=true;try{const o=rd();applyMeta(o);groups().forEach((list,par)=>{applyOrder(par,o.o);
  const ck=ckeyOf(par),all=sibs(par),ks=keysOf(all);all.forEach((it,i)=>setSize(it,o.s[ck+'|'+ks[i]],par))})}finally{applying=false}}
 const HL=document.createElement('div');HL.id='ecoLayH';HL.style.cssText='position:fixed;left:0;top:0;width:0;height:0;z-index:99995;pointer-events:none';document.body.appendChild(HL);

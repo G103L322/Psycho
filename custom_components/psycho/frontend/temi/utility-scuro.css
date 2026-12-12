@@ -1,4 +1,5 @@
 
+@@{--lay-fixed:1}
 body[data-col="utility-scuro"]{--bg:#0E1013;--bg0:#0E101300;--card:#181B21;--ink:#ECEFF4;--mut:#8A93A3;--line:#262B34;--deep:#E6EAF2;--on:#B6F24B;--soft:#B6F24B66;--halo:#B6F24B40;--heat:#FF8A3D;--heatbg:#2C2218;--t1:#FFB070;--t2:#FF8A3D;--h1:#7CD4FF;--h2:#35A6E8;--w1:#3B4250;--w2:#596273;--l1:#FFE27A;--l2:#FFC21A;--lit:#2B2812;--onink:#0E1013}
 body[data-col="utility-scuro"] .hero::after{opacity:.35}
 @@{--th-r:12px;--th-sh:none;--th-sh2:0 1px 3px rgba(0,0,0,.5);--th-seg:#12151a;--th-trk:#2B313B}
@@ -130,3 +131,5 @@ body[data-col="utility-scuro"] .hero::after{opacity:.35}
 @@ .mo.act{border-bottom-color:var(--on)!important}
 @@ .mo b{font-family:ui-monospace,Menlo,monospace!important}
 @@ .mo small{font-family:ui-monospace,Menlo,monospace!important;text-transform:uppercase;font-size:7px!important;letter-spacing:.3px}
+@@ .card.rm{align-content:center!important;align-items:center!important}
+@@ .card.rm .top>.ri{align-self:center!important;margin:0!important}
