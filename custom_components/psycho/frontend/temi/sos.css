@@ -205,3 +205,4 @@ body[data-col="sos-az"]{--bg:#EEF0F3;--bg0:#EEF0F300;--card:#FFFFFF;--ink:#171B2
 @@ .card.rm.lit .top>.svgi.ri{color:color-mix(in srgb,var(--sos-amb) 55%,#7a5200)!important}
 @@ .card.rm .vl .svgi{transform:none!important;position:static!important;animation:none!important;width:15px!important;height:15px!important;overflow:visible;margin:0!important}
 @@ .card.rm .vl .svgi svg{width:15px!important;height:15px!important}
+@@[data-a-di="righe"] .cp>.g2,@@ .cp>.g2{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:9px!important}
