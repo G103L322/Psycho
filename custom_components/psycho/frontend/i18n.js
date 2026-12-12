@@ -17,6 +17,147 @@ Nascoste ({})~Hidden ({})~Masquées ({})~Ausgeblendet ({})
 Chiudi nascoste~Close hidden~Fermer les masquées~Ausgeblendete schließen
 Cambia entità…~Change entities…~Changer les entités…~Entitäten ändern…
 Stanze, icone e sensori…~Rooms, icons and sensors…~Pièces, icônes et capteurs…~Räume, Symbole und Sensoren…
+Cambia icona…~Change icon…~Changer l’icône…~Symbol ändern…
+Icona più grande~Larger icon~Icône plus grande~Größeres Symbol
+Icona più piccola~Smaller icon~Icône plus petite~Kleineres Symbol
+Icona originale~Original icon~Icône d’origine~Originalsymbol
+Icona cambiata~Icon changed~Icône modifiée~Symbol geändert
+Icona non applicata~Icon not applied~Icône non appliquée~Symbol nicht angewendet
+Scegli l’icona~Choose the icon~Choisis l’icône~Symbol wählen
+Lavatrice~Washing machine~Lave-linge~Waschmaschine
+Asciugatrice~Dryer~Sèche-linge~Trockner
+Lavastoviglie~Dishwasher~Lave-vaisselle~Geschirrspüler
+Frigorifero~Fridge~Réfrigérateur~Kühlschrank
+Microonde~Microwave~Micro-ondes~Mikrowelle
+Friggitrice~Air fryer~Friteuse~Heißluftfritteuse
+Piano a induzione~Induction hob~Plaque à induction~Induktionskochfeld
+Ventilatore~Fan~Ventilateur~Ventilator
+Stufetta~Heater~Radiateur d’appoint~Heizlüfter
+Icona~Icon~Icône~Symbol
+Testo~Text~Texte~Text
+Card~Card~Carte~Karte
+Posizione e misura~Position and size~Position et taille~Position und Größe
+Testo più grande~Larger text~Texte plus grand~Größerer Text
+Testo più piccolo~Smaller text~Texte plus petit~Kleinerer Text
+Carattere normale~Normal font~Police normale~Normale Schrift
+Carattere con grazie~Serif font~Police à empattement~Serifenschrift
+Carattere monospazio~Monospace font~Police à chasse fixe~Monospace-Schrift
+Carattere tondo~Rounded font~Police arrondie~Runde Schrift
+Carattere a mano~Handwriting font~Police manuscrite~Handschrift
+Testo originale~Original text~Texte d’origine~Originaltext
+Senza bordo~No border~Sans bordure~Ohne Rahmen
+Bordo sottile~Thin border~Bordure fine~Dünner Rahmen
+Bordo spesso~Thick border~Bordure épaisse~Dicker Rahmen
+Bordo tratteggiato~Dashed border~Bordure en pointillés~Gestrichelter Rahmen
+Bordo originale~Original border~Bordure d’origine~Originalrahmen
+Tipo di icone…~Icon style…~Style des icônes…~Symbolstil…
+3D originali~Original 3D~3D d'origine~Original-3D
+Emoji colorate~Colourful emoji~Emoji colorés~Bunte Emojis
+Finestre e porte~Windows and doors~Fenêtres et portes~Fenster und Türen
+Luci e prese~Lights and sockets~Lumières et prises~Lichter und Steckdosen
+Cabinet~Cabinet~Cabinet~Vitrine
+Finestra chiusa~Closed window~Fenêtre fermée~Geschlossenes Fenster
+Finestra aperta~Open window~Fenêtre ouverte~Offenes Fenster
+Armadio~Wardrobe~Armoire~Schrank
+Porta~Door~Porte~Tür
+Ventola~Fan unit~Ventilateur de boîtier~Lüftereinheit
+TV~TV~TV~TV
+Purificatore~Purifier~Purificateur~Luftreiniger
+Barra luminosa~Light bar~Barre lumineuse~Leuchtleiste
+Striscia LED~LED strip~Bande LED~LED-Streifen
+Lampada~Lamp~Lampe~Lampe
+Luce rotonda~Round light~Lumière ronde~Runde Leuchte
+Luce a sfera~Globe light~Lumière sphérique~Kugelleuchte
+Presa~Socket~Prise~Steckdose
+Letto~Bed~Lit~Bett
+Doccia~Shower~Douche~Dusche
+Pianta~Plant~Plante~Pflanze
+Libreria~Bookcase~Bibliothèque~Bücherregal
+Fuoco~Fire~Feu~Feuer
+Goccia~Drop~Goutte~Tropfen
+Lampadina~Light bulb~Ampoule~Glühbirne
+Termometro~Thermometer~Thermomètre~Thermometer
+Stoviglie~Dishes~Vaisselle~Geschirr
+Piano cottura~Hob~Plaque de cuisson~Kochfeld
+Torcia~Torch~Torche~Taschenlampe
+LED~LED~LED~LED
+Sfera~Orb~Sphère~Kugel
+Piastra~Plate~Plaque~Platte
+Telecamera~Camera~Caméra~Kamera
+Paralume~Lampshade~Abat-jour~Lampenschirm
+Applique~Wall lamp~Applique~Wandlampe
+Scrivania~Desk~Bureau~Schreibtisch
+Altoparlante~Speaker~Haut-parleur~Lautsprecher
+Smart display~Smart display~Écran connecté~Smart Display
+Cestino~Bin~Poubelle~Mülleimer
+Termosifone~Radiator~Radiateur~Heizkörper
+Contatore~Meter~Compteur~Zähler
+Batteria~Battery~Batterie~Batterie
+Robot~Robot~Robot~Roboter
+Protezione~Protection~Protection~Schutz
+Router~Router~Routeur~Router
+Server~Server~Serveur~Server
+Telefono~Phone~Téléphone~Telefon
+Orologio~Watch~Montre~Uhr
+Verde chiaro~Light green~Vert clair~Hellgrün
+Fumetto~Cartoon~Dessin animé~Cartoon
+Fumetto colorato~Colourful cartoon~Dessin coloré~Bunter Cartoon
+Scuro e oro~Dark and gold~Sombre et or~Dunkel und Gold
+Naturale~Natural~Naturel~Natürlich
+Stanze e mobili~Rooms and furniture~Pièces et meubles~Räume und Möbel
+Casa smart~Smart home~Maison connectée~Smart Home
+Tapis roulant~Treadmill~Tapis de course~Laufband
+Scaffale~Shelf~Étagère~Regal
+Portabottiglie~Wine rack~Porte-bouteilles~Flaschenregal
+Finestra~Window~Fenêtre~Fenster
+Finestra con tapparella~Window with shutter~Fenêtre avec volet~Fenster mit Rollladen
+Forno~Oven~Four~Backofen
+Macchina del caffè~Coffee machine~Machine à café~Kaffeemaschine
+Bollitore~Kettle~Bouilloire~Wasserkocher
+Radiatore a olio~Oil radiator~Radiateur à bain d’huile~Ölradiator
+Aspiratore~Extractor fan~Extracteur~Abluftventilator
+Robot aspirapolvere~Robot vacuum~Robot aspirateur~Saugroboter
+Diffusore di aromi~Aroma diffuser~Diffuseur d’arômes~Aroma-Diffusor
+Rotolo LED~LED roll~Rouleau LED~LED-Rolle
+Lampadario~Chandelier~Lustre~Kronleuchter
+Plafoniera tonda~Round ceiling light~Plafonnier rond~Runde Deckenleuchte
+Plafoniera ovale~Oval ceiling light~Plafonnier ovale~Ovale Deckenleuchte
+Pannello LED~LED panel~Panneau LED~LED-Panel
+Faretti~Spotlights~Spots~Spots
+Binario faretti~Track spotlights~Rail de spots~Schienenspots
+Sospensione lineare~Linear pendant~Suspension linéaire~Lineare Pendelleuchte
+Sospensione ondulata~Wavy pendant~Suspension ondulée~Wellenförmige Pendelleuchte
+Lampada da terra~Floor lamp~Lampadaire~Stehlampe
+Lampada da tavolo~Table lamp~Lampe de table~Tischlampe
+Lampada da scrivania~Desk lamp~Lampe de bureau~Schreibtischlampe
+Interruttore~Switch~Interrupteur~Schalter
+Barra smart~Smart bar~Barre connectée~Smarte Leiste
+Condizionatore~Air conditioner~Climatiseur~Klimaanlage
+Videocitofono~Video doorbell~Visiophone~Video-Türklingel
+Serratura smart~Smart lock~Serrure connectée~Smartes Schloss
+Hub~Hub~Hub~Hub
+TV box~TV box~Box TV~TV-Box
+Proiettore~Projector~Projecteur~Beamer
+Pannello solare~Solar panel~Panneau solaire~Solarpanel
+Wallbox~Wallbox~Wallbox~Wallbox
+Portone garage~Garage door~Porte de garage~Garagentor
+Tagliaerba robot~Robot mower~Tondeuse robot~Mähroboter
+Rubinetto smart~Smart tap~Robinet connecté~Smarter Wasserhahn
+Rilevatore di fumo~Smoke detector~Détecteur de fumée~Rauchmelder
+Distributore crocchette~Pet feeder~Distributeur de croquettes~Futterautomat
+Fumetto vivace~Vivid cartoon~Dessin vif~Lebhafter Cartoon
+Blueprint~Blueprint~Plan technique~Bauplan
+Usa questo stile su tutta la dashboard~Use this style across the whole dashboard~Utiliser ce style sur tout le tableau de bord~Diesen Stil im gesamten Dashboard verwenden
+Usa i 3D originali su tutta la dashboard~Use the original 3D across the whole dashboard~Utiliser les 3D d'origine sur tout le tableau de bord~Die Original-3D im gesamten Dashboard verwenden
+Segui il tema~Follow the theme~Suivre le thème~Dem Thema folgen
+Neumorfico~Neumorphic~Néomorphique~Neumorph
+Neon~Neon~Néon~Neon
+Legno~Wood~Bois~Holz
+Acquerello~Watercolour~Aquarelle~Aquarell
+Mattoncini~Bricks~Briques~Bausteine
+Bianco e nero~Black and white~Noir et blanc~Schwarzweiß
+Segui il tema~Follow the theme~Suivre le thème~Dem Thema folgen
+Classico a linea~Classic line~Classique à lignes~Klassische Linien
 Aspetto e stile…~Look and style…~Apparence et style…~Aussehen und Stil…
 Scegli cosa si vede in alto, quali stanze mostrare, in che ordine e con quale icona.~Choose what shows at the top, which rooms to show, in what order and with which icon.~Choisissez ce qui s'affiche en haut, les pièces, leur ordre et leur icône.~Wähle, was oben erscheint, welche Räume, in welcher Reihenfolge und mit welchem Symbol.
 Sulla foto in alto~On the top picture~Sur la photo du haut~Auf dem Bild oben

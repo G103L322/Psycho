@@ -1,6 +1,6 @@
-const VERSION = '0.5.7';
+const VERSION = '0.5.8';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.5.7';
+import {psychoI18n} from './i18n.js?v=0.5.8';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante'],['Esterno','Esterno / giardino']];
@@ -305,7 +305,7 @@ class PsychoPanel extends HTMLElement {
         T:has(r.temp) ? r.temp : null, U:has(r.hum) ? r.hum : null, CL:has(r.climate) ? r.climate : null, LIGHTS:lights,
         OPEN:L(r.openings).map(i => [i, nm(i), this.dc(i) === 'door' || this.dc(i) === 'garage_door' ? 'd' : 'w']),
         FANS:L(r.fans).map(i => [i, nm(i)]),
-        AP:L(r.appliances).map(i => ({sw:i, n:nm(i), k:(APPL.find(x => x[0].test(this.name(i))) || [0, 'ciabatta'])[1], pw:this.power(i)})),
+        AP:L(r.appliances).map(i => ({sw:i, n:nm(i), k:(c.ik || {})[i] || (APPL.find(x => x[0].test(this.name(i))) || [0, 'ciabatta'])[1], pw:this.power(i)})),
         MEDIA:L(r.media).filter((i, k, all) => this.hass.states[i].state !== 'unavailable' || !all.some(j => j !== i && this.hass.states[j].state !== 'unavailable' && nm(j).trim().toLowerCase() === nm(i).trim().toLowerCase())).map(i => [i, this.kind(i), nm(i)]), MORE:L(r.more), icons:L(r.icons), hide:r.hide || []};
     });
     const cams = L2 => (L2 || []).filter(has).map(i => {
@@ -315,7 +315,8 @@ class PsychoPanel extends HTMLElement {
     });
     return {lang:this.lang, name:c.name, photo:c.photo || '', batteries:c.batteries !== false, home:{weather:has(c.weather) ? c.weather : null, air:has(c.air) ? c.air : null, to:has(c.out_temp) ? c.out_temp : null, ho:has(c.out_hum) ? c.out_hum : null, tc:has(c.in_temp) ? c.in_temp : null, hc:has(c.in_hum) ? c.in_hum : null}, cams:cams(c.cams), rooms,
       sheet:open => { const m = this.shadowRoot.querySelector('.menu'); if (m) m.hidden = open || !this._narrow; },
-      setup:room => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.startWizard(); if (room) { const k = this.onRooms.findIndex(r => this.hass.areas[r.area]?.name === room); if (k >= 0) { this.step = 2; this.ri = k; } } this.render(); }, add:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openNews(); this.render(); }, icons:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openIcons(); this.render(); }};
+      setup:room => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.startWizard(); if (room) { const k = this.onRooms.findIndex(r => this.hass.areas[r.area]?.name === room); if (k >= 0) { this.step = 2; this.ri = k; } } this.render(); }, add:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openNews(); this.render(); }, icons:() => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); this.openIcons(); this.render(); },
+      setkind:async (id, k) => { if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.'); const c = {...this.cfg, ik:{...(this.cfg.ik || {})}}; if (k) c.ik[id] = k; else delete c.ik[id]; try { await this.hass.callWS({type:'psycho/save', config:c}); } catch (e) { return alert('Non riesco a salvare: ' + (e.message || e.code)); } this.cfg = c; this.render(); }};
   }
 
   /* ---------- eventi ---------- */

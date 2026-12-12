@@ -31,6 +31,30 @@ One tap changes everything. Then adjust shape, fill, buttons, layout, sliders, c
 
 <p align="center"><img src="media/customise.gif" width="320" alt="Customise"></p>
 
+## 🖼️ Icons that match your theme
+
+Every look now brings its own icon pack: neon for the night looks, wood for the retro and ebony ones, watercolour for the soft pink dawn, bricks, black and white, neumorphic, glass and more. Change the look and the icons follow. And every single icon is yours to change.
+
+<p align="center"><img src="media/screens/icons-themes.png" width="640" alt="Eight looks, each with its own icon pack"></p>
+
+### Step by step
+
+**1. Pick a look.** *Look and personalisation* → choose a look. The icons switch to the matching pack by themselves.
+
+**2. Want a different pack?** *Look and personalisation* → **Icon set**. Choose one of 17 packs (Original 3D, Light green, Cartoon, Colourful cartoon, Vivid cartoon, Pastel, Dark and gold, Natural, Glass, Blueprint, Neumorphic, Neon, Cream, Wood, Watercolour, Bricks, Black and white), or **Follow the theme** to go back to the automatic choice.
+
+**3. Change one icon.** Tap the four-arrows button, then **right-click** an icon and choose **Change icon…**. Pick the pack on top, then the picture. The icon is replaced and a short *Icon changed* message confirms it. It stays after you close and reopen the dashboard.
+
+<p align="center"><img src="media/screens/icons-menu.png" width="250" alt="Right-click menu"> <img src="media/screens/icons-gallery.png" width="250" alt="Choose the icon"></p>
+
+**4. Make an icon bigger or smaller.** In the same right-click menu, **Larger icon** and **Smaller icon** change that icon by a small step each time (from half the size to two and a half times). **Original icon** puts it back.
+
+<p align="center"><img src="media/screens/icons-size.png" width="520" alt="Before and after making an icon larger"></p>
+
+**5. Press Save.** Nothing is kept until you press **Save**; **Cancel** throws the changes away.
+
+> The right-click menu works on a computer. On a phone the menu is the next thing being worked on.
+
 ## ✋ Move and resize
 
 Tap the four-arrows button, drag the cards where you want, pull a corner to resize them and press **Save**.
