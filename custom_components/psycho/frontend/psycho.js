@@ -1,6 +1,6 @@
-const VERSION = '0.5.5';
+const VERSION = '0.5.6';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.5.5';
+import {psychoI18n} from './i18n.js?v=0.5.6';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante'],['Esterno','Esterno / giardino']];

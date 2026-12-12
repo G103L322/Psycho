@@ -1,6 +1,6 @@
 <p align="center"><img src="custom_components/psycho/brand/icon.png" width="110" alt="Psycho"></p>
 <h1 align="center">Psycho</h1>
-<p align="center"><b>Your whole home in one dashboard, built by a setup wizard. No code.</b><br>For Home Assistant · phone and desktop · English, Italiano, Français, Deutsch · <b>Beta 0.4.2</b></p>
+<p align="center"><b>Your whole home in one dashboard, built by a setup wizard. No code.</b><br>For Home Assistant · phone and desktop · English, Italiano, Français, Deutsch · <b>Beta</b></p>
 
 <p align="center"><img src="media/copertina.png" alt="The same home in four looks"></p>
 
