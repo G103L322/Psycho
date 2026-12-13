@@ -1,6 +1,18 @@
 // Lingue di Psycho: le scritte sono in italiano nel codice, qui c'è la versione en / fr / de.
 // {} = parte variabile (numero, ora, nome). Una riga: italiano~inglese~francese~tedesco
 const DICT = `
+Seconda umidità~Second humidity~Deuxième humidité~Zweite Luftfeuchtigkeit
+Seconda temperatura~Second temperature~Deuxième température~Zweite Temperatur
+temperatura~temperature~température~Temperatur
+Fatto~Done~Terminé~Fertig
+Senza stanza~No room~Sans pièce~Ohne Raum
+Assegna~Assign~Attribuer~Zuweisen
+Non compaiono in nessuna stanza finché non le assegni.~They won't appear in any room until you assign them.~Elles n'apparaissent dans aucune pièce tant que vous ne les attribuez pas.~Sie erscheinen in keinem Raum, bis du sie zuweist.
+Scegli la stanza…~Choose a room…~Choisir une pièce…~Raum wählen…
+Entità di ogni stanza~Entities in each room~Entités de chaque pièce~Entitäten jedes Raums
+Accessori e impostazioni senza stanza~Accessories and settings without a room~Accessoires et réglages sans pièce~Zubehör und Einstellungen ohne Raum
+Controlla le entità e assegna quelle senza stanza~Check entities and assign those without a room~Vérifier les entités et attribuer celles sans pièce~Entitäten prüfen und solche ohne Raum zuweisen
+Entità e stanze~Entities and rooms~Entités et pièces~Entitäten und Räume
 Stanze, icone e sensori~Rooms, icons and sensors~Pièces, icônes et capteurs~Räume, Symbole und Sensoren
 Più grande~Larger~Plus grand~Größer
 Più piccola~Smaller~Plus petit~Kleiner

@@ -1,6 +1,6 @@
-const VERSION = '0.5.9';
+const VERSION = '0.5.10';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.5.9';
+import {psychoI18n} from './i18n.js?v=0.5.10';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante'],['Esterno','Esterno / giardino']];
@@ -18,6 +18,9 @@ const ROOM_T = /termometro|thermomet|termostato|thermostat/i;
 const NOT_WINDOW = /armadio|wardrobe|closet|armoire|schrank|buca|cassetta|mailbox|letter|briefkasten|cupboard|cassetto|drawer|frigo|fridge/i;
 // "interruttore" che non accende una luce
 const NOT_LIGHT = /presa|plug|outlet|prise|steckdose|principale|\bmain\b/i;
+// accessori e impostazioni: restano nelle liste, ma non entrano da soli nei comandi della stanza
+const SIDE = /floodlight|effect[_ ](light|sound|status)|[_ .]dnd\b|auto[_ -]?off|auto[_ -]?update|aggiornamento|shuffle|repeat|notifiche|notification|blocco[_ ]bambini|child[_ ]lock|overcharge|overtemp|protection|trigger|detection|privacy|siren|accesso a internet|internet access|pre.?release|^switch\.cloud|report[_ ]state/i;
+const EXTRA_DOM = ['sensor', 'device_tracker', 'update', 'button', 'number', 'select', 'text', 'time', 'event'];
 const LISTS = ['lights', 'switches', 'appliances', 'openings', 'fans', 'media', 'more'];
 const OPEN_CLASSES = ['door','window','opening','garage_door'];
 const STEPS = ['La tua casa','Quali stanze?','Le stanze','Extra'];
@@ -113,6 +116,54 @@ class PsychoPanel extends HTMLElement {
     return {all, lights:d('light'), switches:d('switch'), climates:d('climate'), temps:s('temperature'), hums:s('humidity'),
       openings:d('binary_sensor').filter(i => OPEN_CLASSES.includes(this.dc(i))), fans:d('fan'), media:d('media_player'), cameras:d('camera')};
   }
+  side(i) {
+    const label = i + ' ' + this.name(i);
+    if (SIDE.test(label) || (dom(i) === 'switch' && /(^|[_ .])led\b/i.test(label))) return true;
+    if (dom(i) === 'camera') return false;
+    const dev = this.reg(i).device_id;
+    return !!dev && Object.keys(this.hass.states).some(c => dom(c) === 'camera' && this.reg(c).device_id === dev);
+  }
+  // entità che possono stare in una stanza
+  ctrl(id) { const d = dom(id); return ['light','switch','climate','fan','media_player','camera'].includes(d) || (d === 'sensor' && ['temperature','humidity'].includes(this.dc(id))) || (d === 'binary_sensor' && OPEN_CLASSES.includes(this.dc(id))); }
+  orphans() { return Object.keys(this.hass.states).filter(i => this.usable(i) && this.ctrl(i) && !this.areaOf(i)).sort((a, b) => this.name(a).localeCompare(this.name(b))); }
+  entitiesPage() {
+    const areas = Object.entries(this.hass.areas).sort((a, b) => a[1].name.localeCompare(b[1].name));
+    const opt = (cur, none) => `<option value="">${none}</option>` + areas.map(([id, a]) => `<option value="${esc(id)}"${id === cur ? ' selected' : ''}>${esc(a.name)}</option>`).join('');
+    const sel = (key, cur, none) => `<select data-chk="${esc(key)}" style="max-width:46%">${opt(cur, none)}</select>`;
+    const orph = this.orphans(), main = orph.filter(i => !this.side(i)), side = orph.filter(i => this.side(i));
+    const group = ids => {
+      const byDev = new Map(), solo = [];
+      for (const i of ids) { const dv = this.reg(i).device_id; if (dv && this.hass.devices[dv]) (byDev.get(dv) || byDev.set(dv, []).get(dv)).push(i); else solo.push(i); }
+      const dn = dv => this.hass.devices[dv].name_by_user || this.hass.devices[dv].name || dv;
+      return [...byDev].map(([dv, l]) => `<div class="row ent"><div class="grow"><b>${esc(dn(dv))}</b><small>Dispositivo · ${l.length} entità: ${esc(l.slice(0, 3).map(i => this.name(i)).join(', '))}${l.length > 3 ? '…' : ''}</small></div>${sel('d:' + dv, '', 'Scegli la stanza…')}</div>`).join('')
+        + solo.map(i => `<div class="row ent"><div class="grow"><b>${esc(this.name(i))}</b><small>${esc(i)}</small></div>${sel('e:' + i, '', 'Scegli la stanza…')}</div>`).join('');
+    };
+    const rows = areas.map(([id, a]) => {
+      const l = this.inArea(id).filter(i => this.ctrl(i));
+      return `<details class="row"><summary><b>${esc(a.name)}</b> · ${l.length} entità</summary>${l.map(i => `<div class="row ent"><div class="grow"><b>${esc(this.name(i, id))}</b><small>${esc(i)}${this.side(i) ? ' · accessorio o impostazione: non compare di default' : ''}</small></div>${sel('e:' + i, id, 'Senza stanza')}</div>`).join('') || '<small>Nessuna entità.</small>'}</details>`;
+    }).join('');
+    return `<div class="wiz"><div class="top"><div class="dots"></div><button class="ib" data-a="chkback" aria-label="Chiudi">✕</button></div>
+      <h1>Entità e stanze</h1><p class="help">Psycho mostra in ogni stanza solo le entità assegnate a quell'area in Home Assistant. Qui vedi quelle che non ne hanno nessuna e puoi assegnarle: la scelta viene salvata in Home Assistant.</p>
+      <div class="body">${this.chkMsg ? `<div class="row"><div class="grow"><small>Fatto: ${esc(this.chkMsg)}</small></div></div>` : ''}
+      <h2>Senza stanza (${main.length})</h2>${group(main) || '<div class="empty">Tutte le entità hanno una stanza.</div>'}
+      ${side.length ? `<details class="row"><summary><b>Accessori e impostazioni senza stanza</b> · ${side.length}</summary><small>Di solito non servono sulle card: interruttori di rete, cloud, telecamere, Alexa.</small>${group(side)}</details>` : ''}
+      <h2>Entità di ogni stanza</h2>${rows}</div>
+      <div class="foot"><span></span><button class="main" data-a="chkback">Fatto</button></div></div>`;
+  }
+  async assign(t) {
+    if (this.hass.user?.is_admin === false) return alert('Serve un amministratore.');
+    const [kind, ...r] = t.dataset.chk.split(':'), id = r.join(':'), area = t.value || null;
+    const who = kind === 'd' ? (this.hass.devices[id]?.name_by_user || this.hass.devices[id]?.name || id) : this.name(id);
+    try { await this.hass.callWS(kind === 'd' ? {type:'config/device_registry/update', device_id:id, area_id:area} : {type:'config/entity_registry/update', entity_id:id, area_id:area}); }
+    catch (e) { alert('Non riesco a cambiare stanza: ' + (e.message || e.code)); return; }
+    this.chkMsg = who + ' → ' + (area ? this.hass.areas[area].name : 'senza stanza');
+    setTimeout(() => {
+      // la stanza appena riempita prende le sue entità nuove
+      const room = area && this.draft?.rooms?.find(x => x.area === area);
+      if (room) { const n = this.newRoom(area); for (const k of LISTS) room[k] = [...new Set([...(room[k] || []), ...(n[k] || [])])]; for (const k of ['climate', 'temp', 'hum']) if (!room[k] && n[k]) room[k] = n[k]; }
+      this.render();
+    }, 700);
+  }
   roomTemp(ids) {
     const label = i => i + ' ' + this.name(i), ok = ids.filter(i => !NOT_ROOM_T.test(label(i)));
     return ok.find(i => ROOM_T.test(label(i))) || ok[0] || '';
@@ -134,11 +185,17 @@ class PsychoPanel extends HTMLElement {
   }
   newRoom(area) {
     const f = this.groups(area), n = this.hass.areas[area].name.toLowerCase();
+    for (const k of ['lights', 'switches', 'fans', 'media']) f[k] = f[k].filter(i => !this.side(i));
+    f.media = f.media.filter((i, k, L) => L.findIndex(j => this.name(j, area).trim().toLowerCase() === this.name(i, area).trim().toLowerCase()) === k);
     const appl = f.switches.filter(i => APPL.some(a => a[0].test(this.name(i))));
     const rest = f.switches.filter(i => !appl.includes(i));
     const temp = this.roomTemp(f.temps);
+    // secondo termometro (altro dispositivo): solo come proposta iniziale, si cambia da "Stanze, icone e sensori"
+    const thermo = i => /termometro|thermomet|thermomètre/i.test(i + ' ' + this.name(i));
+    const temp2 = (temp && thermo(temp) && f.temps.find(i => i !== temp && thermo(i) && !NOT_ROOM_T.test(i + ' ' + this.name(i)) && this.reg(i).device_id !== this.reg(temp).device_id)) || '';
+    const hum2 = temp2 ? (f.hums.find(i => this.reg(i).device_id === this.reg(temp2).device_id) || '') : '';
     const r = {area, icon:(GUESS.find(g => n.includes(g[0])) || [0, 'Soggiorno'])[1], lights:f.lights.filter((i, k, L) => L.findIndex(j => this.name(j, area).trim().toLowerCase() === this.name(i, area).trim().toLowerCase()) === k), switches:rest.filter(i => this.isLight(i, area)), appliances:appl,
-      climate:this.roomClimate(f.climates), temp, hum:this.roomHum(f.hums, temp), openings:f.openings.filter(i => !NOT_WINDOW.test(i + ' ' + this.name(i))), fans:f.fans, media:f.media, more:[], icons:[], hide:[]};
+      climate:this.roomClimate(f.climates), temp, hum:this.roomHum(f.hums, temp), temp2, hum2, openings:f.openings.filter(i => !NOT_WINDOW.test(i + ' ' + this.name(i))), fans:f.fans, media:f.media, more:[], icons:[], hide:[]};
     r.on = !WHOLE_HOME.test(n.trim()) && !OUTDOOR.test(n.trim()) && !!(r.lights.length + r.switches.length + r.climate.length + r.openings.length + r.temp.length + r.media.length + r.fans.length + r.appliances.length);
     return r;
   }
@@ -213,7 +270,7 @@ class PsychoPanel extends HTMLElement {
       const put = (k, i) => { if (!have.has(i)) { have.add(i); out.push({area:r.area, k, id:i, fresh:!old || old[i] !== now[i]}); } };
       for (const i of n.lights) if (!(r.lights || []).some(j => this.hass.states[j] && low(j) === low(i))) put('lights', i);
       for (const k of ['switches', 'appliances', 'openings', 'fans', 'media']) for (const i of n[k]) put(k, i);
-      for (const i of this.groups(r.area).switches) if (!n.switches.includes(i) && !n.appliances.includes(i)) put('more', i);
+      for (const i of this.groups(r.area).switches) if (!n.switches.includes(i) && !n.appliances.includes(i) && !this.side(i)) put('more', i);
       for (const k of ['climate', 'temp', 'hum']) if (!r[k] && n[k]) put(k, n[k]);
     }
     const seen = new Set((c.cams || []).filter(i => this.hass.states[i]).map(i => this.camBase(i)));
@@ -228,9 +285,9 @@ class PsychoPanel extends HTMLElement {
     for (const area of Object.keys(this.hass.areas)) if (!c.rooms.some(r => r.area === area)) c.rooms.push({...this.newRoom(area), on:false, lights:[], switches:[], appliances:[], openings:[], fans:[], media:[], more:[], climate:'', temp:'', hum:''});
     for (const r of c.rooms) {
       const moved = i => known[i] === r.area && !!this.hass.states[i] && this.areaOf(i) !== r.area;
-      const gone = [...LISTS.flatMap(k => r[k] || []), r.climate, r.temp, r.hum].filter(i => i && moved(i));
+      const gone = [...LISTS.flatMap(k => r[k] || []), r.climate, r.temp, r.hum, r.temp2, r.hum2].filter(i => i && moved(i));
       for (const k of LISTS) r[k] = (r[k] || []).filter(i => !gone.includes(i));
-      for (const k of ['climate', 'temp', 'hum']) if (gone.includes(r[k])) r[k] = '';
+      for (const k of ['climate', 'temp', 'hum', 'temp2', 'hum2']) if (gone.includes(r[k])) r[k] = '';
       for (const i of gone) delete known[i];
     }
     c.known = c.known ? known : undefined;
@@ -302,7 +359,7 @@ class PsychoPanel extends HTMLElement {
       const nm = i => this.name(i, r.area), L = a => (a || []).filter(has);
       const lights = [...L(r.lights), ...L(r.switches)].map(i => [i, nm(i), (LIGHT_ICON.find(x => x[0].test(this.name(i))) || [0, 'plafoniera'])[1]]);
       return {name:this.hass.areas[r.area].name, art:r.icon || 'Soggiorno',
-        T:has(r.temp) ? r.temp : null, U:has(r.hum) ? r.hum : null, CL:has(r.climate) ? r.climate : null, LIGHTS:lights,
+        T:has(r.temp) ? r.temp : null, U:has(r.hum) ? r.hum : null, T2:has(r.temp2) ? r.temp2 : null, U2:has(r.hum2) ? r.hum2 : null, CL:has(r.climate) ? r.climate : null, LIGHTS:lights,
         OPEN:L(r.openings).map(i => [i, nm(i), this.dc(i) === 'door' || this.dc(i) === 'garage_door' ? 'd' : 'w']),
         FANS:L(r.fans).map(i => [i, nm(i)]),
         AP:L(r.appliances).map(i => ({sw:i, n:nm(i), k:(c.ik || {})[i] || (APPL.find(x => x[0].test(this.name(i))) || [0, 'ciabatta'])[1], pw:this.power(i)})),
@@ -325,6 +382,8 @@ class PsychoPanel extends HTMLElement {
     if (!el) return;
     const {a, v, k} = el.dataset, d = this.draft;
     if (a === 'menu') return this.dispatchEvent(new CustomEvent('hass-toggle-menu', {bubbles:true, composed:true}));
+    if (a === 'chkopen') { this.back = this.view; this.view = 'entities'; this.chkMsg = ''; }
+    if (a === 'chkback') { this.view = this.back || 'wizard'; delete this.chkMsg; }
     if (a === 'next') { this.step++; this.ri = 0; }
     if (a === 'prev') this.step--;
     if (a === 'nextroom') { if (this.ri < this.onRooms.length - 1) this.ri++; else this.step++; }
@@ -353,6 +412,7 @@ class PsychoPanel extends HTMLElement {
   }
   onChange(e) {
     const t = e.target, d = this.draft;
+    if (t.dataset.chk) return this.assign(t);
     if (t.dataset.photo !== undefined) return this.photo(t.files[0]);
     if (t.dataset.roomimg !== undefined) return this.roomImage(+t.dataset.roomimg, t.files[0]);
     if (t.dataset.f) d[t.dataset.f] = t.value;
@@ -391,6 +451,7 @@ class PsychoPanel extends HTMLElement {
     if (this.view === 'error') body = `<div class="empty">Psycho non risponde: ${esc(this.err)}</div>`;
     if (this.view === 'news') body = this.newsPage();
     if (this.view === 'icons') body = this.iconsPage();
+    if (this.view === 'entities') body = this.entitiesPage();
     if (this.view === 'wizard') body = this.hass.user?.is_admin === false ? '<div class="empty">La guida va completata da un amministratore.</div>' : this.wizard();
     const y = this.box.querySelector('.wizbox')?.scrollTop, page = this.step + ':' + this.ri;
     this.box.innerHTML = `<div class="wizbox">${body}</div>`;
@@ -422,7 +483,7 @@ class PsychoPanel extends HTMLElement {
         <button class="arrow" data-a="up" data-v="${i}">▲</button><button class="arrow" data-a="down" data-v="${i}">▼</button>${this.sw(r.on, 'room-on', i)}</div>${r.on ? this.artPick(r, i) : ''}</div>` : '').join('');
     return `<div class="wiz"><div class="top">${this._narrow ? '<button class="ib" data-a="menu" aria-label="Menu">☰</button>' : ''}<div class="dots"></div><button class="ib" data-a="cancel" aria-label="Chiudi">✕</button></div>
       <h1>Stanze, icone e sensori</h1><p class="help">Scegli cosa si vede in alto, quali stanze mostrare, in che ordine e con quale icona.</p>
-      <div class="body"><h2>Sulla foto in alto</h2>${this.homePickers(d)}<h2>Stanze</h2>${rooms}</div>
+      <div class="body"><h2>Sulla foto in alto</h2>${this.homePickers(d)}<button class="chip redo" data-a="chkopen">Controlla le entità e assegna quelle senza stanza</button><h2>Stanze</h2>${rooms}</div>
       <div class="foot"><button class="back" data-a="cancel">Annulla</button><button class="main" data-a="saveicons">Salva</button></div></div>`;
   }
   async saveIcons() {
@@ -450,9 +511,10 @@ class PsychoPanel extends HTMLElement {
       <label class="f">Nome nel saluto<input data-in="name" value="${esc(d.name)}"></label>
       <label class="f">Foto in alto (facoltativa)<input type="file" accept="image/*" data-photo></label>
       ${d.photo ? `<div class="prev" style="background-image:url(${d.photo})"><button data-a="nophoto">Togli</button></div>` : ''}
-      ${this.homePickers(d)}${this.cfg?.done ? '<button class="chip redo" data-a="redo">Rifai le scelte automatiche di stanze e dispositivi</button>' : ''}`;
+      ${this.homePickers(d)}<button class="chip redo" data-a="chkopen">Controlla le entità e assegna quelle senza stanza${(n => n ? ' (' + n + ')' : '')(this.orphans().filter(i => !this.side(i)).length)}</button>${this.cfg?.done ? '<button class="chip redo" data-a="redo">Rifai le scelte automatiche di stanze e dispositivi</button>' : ''}`;
     if (s === 1) {
-      body = d.rooms.map((r, i) => {
+      const no = this.orphans().filter(i => !this.side(i)).length;
+      body = (no ? `<div class="row"><div class="grow"><b>${no} entità senza stanza</b><small>Non compaiono in nessuna stanza finché non le assegni.</small></div><button class="chip" data-a="chkopen">Assegna</button></div>` : '') + d.rooms.map((r, i) => {
         const f = this.groups(r.area);
         const arts = r.on ? this.artPick(r, i) : '';
         return `<div class="row room"><div class="head"><div class="grow"><b>${esc(this.hass.areas[r.area].name)}</b><small>${f.all.length} entità</small></div>
@@ -468,12 +530,12 @@ class PsychoPanel extends HTMLElement {
         title = this.hass.areas[r.area].name;
         const group = (label, ids, k) => ids.length ? `<h3>${label}</h3>${this.chips(ids, r[k], k, r.area)}` : '';
         const pick = (label, k, ids) => ids.length ? `<label class="f">${label}<select data-r="${k}">${this.options(ids, r[k])}</select></label>` : '';
-        const main = new Set([...r.lights, ...r.switches, ...r.appliances, ...r.openings, ...r.fans, ...r.media, r.climate, r.temp, r.hum]);
-        const other = f.all.filter(i => !main.has(i) && !['sensor', 'device_tracker', 'update'].includes(dom(i)));
+        const main = new Set([...r.lights, ...r.switches, ...r.appliances, ...r.openings, ...r.fans, ...r.media, r.climate, r.temp, r.hum, r.temp2, r.hum2]);
+        const other = f.all.filter(i => !main.has(i) && !EXTRA_DOM.includes(dom(i)));
         const chosen = [...new Set([...r.lights, ...r.switches, ...r.appliances, ...r.fans, ...r.media, ...r.more])];
         body = `<small class="count">Stanza ${this.ri + 1} di ${rooms.length}</small>`
           + group('Luci', f.lights, 'lights') + group('Interruttori delle luci', f.switches, 'switches') + group('Elettrodomestici', f.switches, 'appliances')
-          + pick('Termostato', 'climate', f.climates) + pick('Temperatura', 'temp', f.temps) + pick('Umidità', 'hum', f.hums)
+          + pick('Termostato', 'climate', f.climates) + pick('Temperatura', 'temp', f.temps) + pick('Umidità', 'hum', f.hums) + (f.temps.length > 1 ? pick('Seconda temperatura', 'temp2', f.temps) + pick('Seconda umidità', 'hum2', f.hums) : '')
           + group('Porte e finestre', f.openings, 'openings') + group('Ventilatori', f.fans, 'fans') + group('TV, Alexa e audio', f.media, 'media')
           + group('Altre entità della stanza', other, 'more') + group('Icone in più sulla card', chosen, 'icons')
           + `<h3>Cosa si vede sulla card</h3><div class="chips">${HIDE.map(([id, n]) => `<button class="chip${r.hide.includes(id) ? '' : ' on'}" data-a="hide" data-v="${id}">${n}</button>`).join('')}</div>`
