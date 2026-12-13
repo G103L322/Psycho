@@ -1119,6 +1119,20 @@ Nascoste ({})~Hidden ({})~Masquées ({})~Ausgeblendet ({})
 Chiudi nascoste~Close hidden~Fermer les masquées~Ausgeblendete schließen
 Cambia entità…~Change entities…~Changer les entités…~Entitäten ändern…
 Stanze, icone e sensori…~Rooms, icons and sensors…~Pièces, icônes et capteurs…~Räume, Symbole und Sensoren…
+Tocca l'icona da cambiare~Tap the icon to change~Touchez l'icône à changer~Tippe auf das Symbol
+✓ Salva~✓ Save~✓ Enregistrer~✓ Speichern
+Cambia icone~Change icons~Changer les icônes~Symbole ändern
+Psycho mostra in ogni stanza solo le entità assegnate a quell'area in Home Assistant. Qui vedi quelle che non ne hanno nessuna e puoi assegnarle: la scelta viene salvata in Home Assistant.~Psycho only shows in each room the entities assigned to that area in Home Assistant. Here you see those with no area and can assign them: your choice is saved in Home Assistant.~Psycho n’affiche dans chaque pièce que les entités attribuées à cette zone dans Home Assistant. Vous voyez ici celles qui n’en ont aucune et pouvez les attribuer : le choix est enregistré dans Home Assistant.~Psycho zeigt in jedem Raum nur die Entitäten, die diesem Bereich in Home Assistant zugewiesen sind. Hier siehst du die ohne Bereich und kannst sie zuweisen: die Wahl wird in Home Assistant gespeichert.
+Senza stanza ({})~No room ({})~Sans pièce ({})~Ohne Raum ({})
+Tutte le entità hanno una stanza.~Every entity has a room.~Toutes les entités ont une pièce.~Alle Entitäten haben einen Raum.
+Nessuna entità.~No entities.~Aucune entité.~Keine Entitäten.
+Fatto: {}~Done: {}~Terminé : {}~Fertig: {}
+Dispositivo~Device~Appareil~Gerät
+{} entità: {}~{} entities: {}~{} entités : {}~{} Entitäten: {}
+accessorio o impostazione: non compare di default~accessory or setting: hidden by default~accessoire ou réglage : masqué par défaut~Zubehör oder Einstellung: standardmäßig ausgeblendet
+Di solito non servono sulle card: interruttori di rete, cloud, telecamere, Alexa.~Usually not needed on cards: network, cloud, camera and Alexa switches.~En général inutiles sur les cartes : interrupteurs réseau, cloud, caméras, Alexa.~Auf Karten meist unnötig: Netzwerk-, Cloud-, Kamera- und Alexa-Schalter.
+{} entità senza stanza~{} entities without a room~{} entités sans pièce~{} Entitäten ohne Raum
+Controlla le entità e assegna quelle senza stanza ({})~Check entities and assign those without a room ({})~Vérifier les entités et attribuer celles sans pièce ({})~Entitäten prüfen und solche ohne Raum zuweisen ({})
 Cambia icona…~Change icon…~Changer l’icône…~Symbol ändern…
 Icona più grande~Larger icon~Icône plus grande~Größeres Symbol
 Icona più piccola~Smaller icon~Icône plus petite~Kleineres Symbol
@@ -2575,7 +2589,7 @@ let draft=null;
 const rdS=()=>{try{const o=JSON.parse(localStorage.getItem(LK)||'{}');return{o:o.o||{},s:o.s||{},m:o.m||{},h:o.h||{},t:o.t||{}}}catch(e){return{o:{},s:{},m:{},h:{},t:{}}}};
 const rd=()=>draft||rdS();
 let UND=[],CUR='';
-const undoBtn=()=>{const b=document.querySelector('#ecoLayUI [data-ecolay=undo]');if(b){b.disabled=!UND.length;b.style.opacity=UND.length?1:.4}};
+const undoBtn=()=>{const b=document.querySelector('#ecoLayUI [data-ecolay=undo]');if(b){b.disabled=!UND.length;b.style.opacity=UND.length?1:.7}};
 const wr=o=>{if(on&&draft){draft=o;const j=JSON.stringify(o);if(j!==CUR){UND.push(CUR);if(UND.length>60)UND.shift();CUR=j;undoBtn()}return}try{localStorage.setItem(LK,JSON.stringify(o))}catch(e){}};
 const sheet=()=>A.querySelector(':scope>.sheet');
 const sp=(e,p,v)=>{if(v)e.style.setProperty(p,v,'important');else e.style.removeProperty(p)};
@@ -2868,6 +2882,40 @@ MN.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!MN.
  else if(a==='tbig')setSt(it,v=>{v.fs=Math.min(1.9,Math.round(((v.fs||1)+.1)*100)/100)});else if(a==='tsmall')setSt(it,v=>{v.fs=Math.max(.6,Math.round(((v.fs||1)-.1)*100)/100)});else if(a==='treset')setSt(it,v=>{delete v.fs;delete v.ff});else if(a.indexOf('f_')===0)setSt(it,v=>{v.ff=a.slice(2)});else if(a==='b_orig')setSt(it,v=>{delete v.bd});else if(a.indexOf('b_')===0)setSt(it,v=>{v.bd=a.slice(2)});else if(a==='pickic')pickIcon(it,MN._tg);else if(a==='icbig'||a==='icsmall'||a==='icnorm')icScale(it,a,MN._tg);else if(a==='icstyle'){try{document.querySelector('[data-go="x:stile"]').click()}catch(x){}}else if(a==='up')moveBy(it,-1);else if(a==='down')moveBy(it,1);else if(a==='hide')toggleHide(it);else if(/^x\d+$/.test(a)){const x=(window.LAYX||[])[+a.slice(1)];if(x)x[1](it)}else if(a.indexOf('col')===0)toCol(it,+a.slice(3))});
 addEventListener('pointerdown',e=>{if(MN.style.display!=='none'&&!(e.target instanceof Element&&e.target.closest('#ecoLayMenu')))closeMenu()},true);
 document.addEventListener('contextmenu',e=>{if(!(on&&e.target instanceof Element))return;const it=itemOf(e.target);if(!it)return;e.preventDefault();if(!isHead(it))openMenu(it,e.clientX,e.clientY,e.target)},true);
+/* cambia icona col dito: un tasto accanto alle frecce, si tocca l'icona */
+(()=>{const bt=document.createElement('button');bt.type='button';bt.className='lf ic';bt.setAttribute('aria-label','Cambia icone');
+ const ON='<b>&#10003; Salva</b>',OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>';
+ bt.innerHTML=OFF;const lf=ui.querySelector('.lf');lf.parentNode.insertBefore(bt,lf);
+ const tip=document.createElement('div');tip.className='icm-tip';tip.textContent="Tocca l'icona da cambiare";ui.insertBefore(tip,ui.firstChild);
+ const st=document.createElement('style');st.textContent="#ecoLayUI .lf.ic b{font-size:13px}body.eco-icm #ecoLayUI .lf.ic{width:auto;padding:0 16px;opacity:1;background:var(--on,#2f6b4f);color:#fff;border-color:transparent}body.eco-icm #ecoLayUI .lf:not(.ic){display:none}#ecoLayUI .icm-b{display:none;padding:9px 12px;font-size:12.5px}body.eco-icm #ecoLayUI .icm-b{display:block}body.eco-icm #ecoLayUI{flex-wrap:wrap}#ecoLayUI .icm-tip{display:none;position:absolute;right:0;bottom:calc(100% + 8px);white-space:nowrap;padding:9px 14px;border-radius:999px;background:var(--card,#fff);color:var(--ink,#222);box-shadow:0 4px 14px rgba(0,0,0,.22)}body.eco-icm #ecoLayUI .icm-tip{display:block}body.eco-icm .icm-ic{outline:2px dashed var(--on,#2f6b4f)!important;outline-offset:1px;border-radius:8px}";document.head.appendChild(st);
+ let icm=false,t0=0;
+ const els=it=>icEls(it).filter(e=>!e.closest('.psyAtm')&&e.getBoundingClientRect().width<150);
+ const mark=()=>{document.querySelectorAll('.icm-ic').forEach(e=>e.classList.remove('icm-ic'));if(icm)items().forEach(it=>els(it).forEach(e=>{const r=e.getBoundingClientRect();if(r.width>=12&&r.width<150)e.classList.add('icm-ic')}))};
+ const set=v=>{icm=v;closeMenu();document.body.classList.toggle('eco-icm',v);bt.innerHTML=v?ON:OFF;bt.setAttribute('aria-label',v?'Salva':'Cambia icone');mark();v?hStart():hStop()};
+ // cronologia della modalita icone: un passo per ogni modifica
+ const KS=[LK,'eco-ic','psy-icst'],snap=()=>JSON.stringify(KS.map(k=>localStorage.getItem(k)));
+ const bk=document.createElement('button'),no=document.createElement('button');
+ bk.type=no.type='button';bk.className=no.className='icm-b';bk.innerHTML='&#8630; Indietro';no.textContent='Annulla';ui.insertBefore(bk,bt);ui.insertBefore(no,bt);
+ let base='',last='',hist=[],tm=0;
+ const upd=()=>{bk.disabled=!hist.length;bk.style.opacity=hist.length?1:.7};
+ const note=()=>{const c=snap();if(c!==last){hist.push(last);if(hist.length>60)hist.shift();last=c;upd()}};
+ const back=p=>{try{JSON.parse(p).forEach((v,i)=>v===null?localStorage.removeItem(KS[i]):localStorage.setItem(KS[i],v))}catch(e){}last=p;closeMenu();items().forEach(clearSize);draw();setTimeout(mark,150)};
+ const hStart=()=>{base=last=snap();hist=[];upd();tm=setInterval(note,250)};
+ const hStop=()=>{clearInterval(tm);hist=[]};
+ bk.addEventListener('click',e=>{e.stopPropagation();note();if(hist.length)back(hist.pop());upd()});
+ no.addEventListener('click',e=>{e.stopPropagation();note();if(last!==base)back(base);set(false)});
+ new MutationObserver(()=>{if(!icm)return;clearTimeout(t0);t0=setTimeout(mark,120)}).observe(document.body,{childList:true,subtree:true});
+ // l'icona toccata, o quella a pochi millimetri dal dito
+ const near=(it,t,x,y)=>{const L=els(it);const hit=L.find(e=>e===t||e.contains(t));if(hit)return hit;let best=null,d=18;L.forEach(e=>{const r=e.getBoundingClientRect();if(r.width<12)return;const k=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(k<d){d=k;best=e}});return best};
+ const skip=t=>!(t instanceof Element)||t.closest('#ecoLayUI,#ecoLayMenu')||!(A.contains(t));
+ addEventListener('pointerdown',e=>{if(!icm||skip(e.target))return;e.stopPropagation()},true);
+ addEventListener('click',e=>{const t=e.target;if(t instanceof Element&&t.closest('#ecoLayUI .lf.ic')){e.preventDefault();e.stopPropagation();set(!icm);return}
+  if(t instanceof Element&&t.closest('#ecoLayUI [data-ecolay=on]')){set(false);return}
+  if(!icm||skip(t))return;const it=itemOf(t),ic=it&&near(it,t,e.clientX,e.clientY);
+  if(ic){e.preventDefault();e.stopImmediatePropagation();openMenu(it,e.clientX,e.clientY,ic);const hr=MN.querySelector('hr');if(hr){while(hr.nextSibling)hr.nextSibling.remove();hr.remove()}return}
+  // in questa modalita non si accende e non si spegne nulla
+  if(t.closest('[data-sga],.sl,input,select')){e.preventDefault();e.stopImmediatePropagation()}},true);
+})();
 setTimeout(refresh,0);
 })();
 

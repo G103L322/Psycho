@@ -51,6 +51,14 @@ Every look now brings its own icon pack: neon for the night looks, wood for the 
 
 <p align="center"><img src="media/screens/icons-size.png" width="520" alt="Before and after making an icon larger"></p>
 
+**On a phone** there is no right click: tap the picture button at the bottom, next to the move button, then tap the icon you want to change. **Back** undoes one step, **Cancel** drops everything, **Save** keeps it.
+
+<p align="center"><img src="media/screens/phone-icons-1.png" width="230" alt="The new button next to the move button"> <img src="media/screens/phone-icons-2.png" width="230" alt="Icon mode"> <img src="media/screens/phone-icons-3.png" width="230" alt="Icon menu on a phone"></p>
+
+**Entities and rooms:** from the setup you can see the entities that have no area and assign them.
+
+<p align="center"><img src="media/screens/entities.png" width="230" alt="Entities and rooms"></p>
+
 **5. Press Save.** Nothing is kept until you press **Save**; **Cancel** throws the changes away.
 
 > The right-click menu works on a computer. On a phone the menu is the next thing being worked on.

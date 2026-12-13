@@ -1,6 +1,20 @@
 // Lingue di Psycho: le scritte sono in italiano nel codice, qui c'è la versione en / fr / de.
 // {} = parte variabile (numero, ora, nome). Una riga: italiano~inglese~francese~tedesco
 const DICT = `
+Controlla le entità e assegna quelle senza stanza ({})~Check entities and assign those without a room ({})~Vérifier les entités et attribuer celles sans pièce ({})~Entitäten prüfen und solche ohne Raum zuweisen ({})
+{} entità senza stanza~{} entities without a room~{} entités sans pièce~{} Entitäten ohne Raum
+Di solito non servono sulle card: interruttori di rete, cloud, telecamere, Alexa.~Usually not needed on cards: network, cloud, camera and Alexa switches.~En général inutiles sur les cartes : interrupteurs réseau, cloud, caméras, Alexa.~Auf Karten meist unnötig: Netzwerk-, Cloud-, Kamera- und Alexa-Schalter.
+accessorio o impostazione: non compare di default~accessory or setting: hidden by default~accessoire ou réglage : masqué par défaut~Zubehör oder Einstellung: standardmäßig ausgeblendet
+{} entità: {}~{} entities: {}~{} entités : {}~{} Entitäten: {}
+Dispositivo~Device~Appareil~Gerät
+Fatto: {}~Done: {}~Terminé : {}~Fertig: {}
+Nessuna entità.~No entities.~Aucune entité.~Keine Entitäten.
+Tutte le entità hanno una stanza.~Every entity has a room.~Toutes les entités ont une pièce.~Alle Entitäten haben einen Raum.
+Senza stanza ({})~No room ({})~Sans pièce ({})~Ohne Raum ({})
+Psycho mostra in ogni stanza solo le entità assegnate a quell'area in Home Assistant. Qui vedi quelle che non ne hanno nessuna e puoi assegnarle: la scelta viene salvata in Home Assistant.~Psycho only shows in each room the entities assigned to that area in Home Assistant. Here you see those with no area and can assign them: your choice is saved in Home Assistant.~Psycho n’affiche dans chaque pièce que les entités attribuées à cette zone dans Home Assistant. Vous voyez ici celles qui n’en ont aucune et pouvez les attribuer : le choix est enregistré dans Home Assistant.~Psycho zeigt in jedem Raum nur die Entitäten, die diesem Bereich in Home Assistant zugewiesen sind. Hier siehst du die ohne Bereich und kannst sie zuweisen: die Wahl wird in Home Assistant gespeichert.
+Cambia icone~Change icons~Changer les icônes~Symbole ändern
+✓ Salva~✓ Save~✓ Enregistrer~✓ Speichern
+Tocca l'icona da cambiare~Tap the icon to change~Touchez l'icône à changer~Tippe auf das Symbol
 Seconda umidità~Second humidity~Deuxième humidité~Zweite Luftfeuchtigkeit
 Seconda temperatura~Second temperature~Deuxième température~Zweite Temperatur
 temperatura~temperature~température~Temperatur
