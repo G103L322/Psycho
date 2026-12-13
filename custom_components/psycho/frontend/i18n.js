@@ -194,6 +194,7 @@ Carica immagine~Upload image~Importer une image~Bild hochladen
 La tua immagine~Your image~Votre image~Dein Bild
 Esterno / giardino~Outdoors / garden~Extérieur / jardin~Außen / Garten
 Psycho è stato aggiornato~Psycho has been updated~Psycho a été mis à jour~Psycho wurde aktualisiert
+Riavvia Home Assistant per completare l’aggiornamento~Restart Home Assistant to finish the update~Redémarrez Home Assistant pour terminer la mise à jour~Starten Sie Home Assistant neu, um das Update abzuschließen
 Ricarica~Reload~Recharger~Neu laden
 Ci sono entità nuove~There are new entities~Il y a de nouvelles entités~Es gibt neue Entitäten
 Vedi~View~Voir~Ansehen

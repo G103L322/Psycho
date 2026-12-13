@@ -136,6 +136,14 @@ Assign your entities to areas first: the wizard starts from them.
 
 <p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-ffdd00?style=for-the-badge" alt="Buy me a coffee"></a></p>
 
+## ⚡ New in 0.5.12
+
+- **Much lighter to open:** the pictures are now in their own file, so the page itself went from 7.8 MB to 1.7 MB.
+- **Less work for your phone:** the glow around the sun and moon no longer redraws the page all the time.
+- **Clear update notice:** if an update needs a restart, Psycho now says so instead of asking you to reload.
+
+<p align="center"><img src="media/screens/restart-notice.png" width="300" alt="Restart notice"></p>
+
 ## 🌿 Got a plant cabinet?
 
 A dedicated cabinet card with a plant guide is planned, in a separate repository: you list the plants you own and where they live, to tune temperature and humidity.

@@ -1,4 +1,4 @@
-const VERSION = '0.5.11';
+const VERSION = '0.5.12';
 const BASE = new URL('.', import.meta.url).pathname;
 import {psychoI18n} from './i18n.js?v=0.5.11';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
@@ -54,7 +54,10 @@ class PsychoPanel extends HTMLElement {
   }
   async check() {
     const url = this.hass.panels?.psycho?.config?._panel_custom?.module_url || '', v = url.split('?v=')[1];
+    // il server ha ancora la versione vecchia: ricaricare non basta, serve un riavvio
+    const num = x => x.split('.').reduce((a, n) => a * 1000 + (parseInt(n, 10) || 0), 0);
     this.newer = !!v && v !== VERSION;
+    this.restart = this.newer && num(v) < num(VERSION);
     this.pending = [];
     const c = this.cfg;
     if (!this.newer && c?.done && c.version === 2 && this.view === 'app' && this.hass.user?.is_admin !== false) {
@@ -68,7 +71,8 @@ class PsychoPanel extends HTMLElement {
   updateBar() {
     const bar = this.shadowRoot.querySelector('.bar'), off = this.dismissed();
     const news = (this.pending || []).some(x => !off.includes(x));
-    const html = this.view !== 'app' ? '' : this.newer ? '<span>Psycho è stato aggiornato</span><button data-a="reload">Ricarica</button>'
+    const html = this.view !== 'app' ? '' : this.restart ? '<span>Riavvia Home Assistant per completare l’aggiornamento</span>'
+      : this.newer ? '<span>Psycho è stato aggiornato</span><button data-a="reload">Ricarica</button>'
       : news ? '<span>Ci sono entità nuove</span><button data-a="shownews">Vedi</button><button class="x" data-a="nonews" aria-label="Chiudi">✕</button>' : '';
     bar.hidden = !html;
     if (this.barHtml !== html) { this.barHtml = html; bar.innerHTML = html; }
