@@ -1,6 +1,6 @@
-const VERSION = '0.5.12';
+const VERSION = '0.6.0';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.5.11';
+import {psychoI18n} from './i18n.js?v=0.6.0';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante'],['Esterno','Esterno / giardino']];
@@ -118,7 +118,7 @@ class PsychoPanel extends HTMLElement {
   groups(area) {
     const all = this.inArea(area), d = x => all.filter(i => dom(i) === x), s = dc => d('sensor').filter(i => this.dc(i) === dc);
     return {all, lights:d('light'), switches:d('switch'), climates:d('climate'), temps:s('temperature'), hums:s('humidity'),
-      openings:d('binary_sensor').filter(i => OPEN_CLASSES.includes(this.dc(i))), fans:d('fan'), media:d('media_player'), cameras:d('camera')};
+      openings:d('binary_sensor').filter(i => OPEN_CLASSES.includes(this.dc(i))), fans:d('fan'), media:d('media_player'), cameras:d('camera'), vacuums:d('vacuum')};
   }
   side(i) {
     const label = i + ' ' + this.name(i);
@@ -128,7 +128,7 @@ class PsychoPanel extends HTMLElement {
     return !!dev && Object.keys(this.hass.states).some(c => dom(c) === 'camera' && this.reg(c).device_id === dev);
   }
   // entità che possono stare in una stanza
-  ctrl(id) { const d = dom(id); return ['light','switch','climate','fan','media_player','camera'].includes(d) || (d === 'sensor' && ['temperature','humidity'].includes(this.dc(id))) || (d === 'binary_sensor' && OPEN_CLASSES.includes(this.dc(id))); }
+  ctrl(id) { const d = dom(id); return ['light','switch','climate','fan','media_player','camera','vacuum'].includes(d) || (d === 'sensor' && ['temperature','humidity'].includes(this.dc(id))) || (d === 'binary_sensor' && OPEN_CLASSES.includes(this.dc(id))); }
   orphans() { return Object.keys(this.hass.states).filter(i => this.usable(i) && this.ctrl(i) && !this.areaOf(i)).sort((a, b) => this.name(a).localeCompare(this.name(b))); }
   entitiesPage() {
     const areas = Object.entries(this.hass.areas).sort((a, b) => a[1].name.localeCompare(b[1].name));
@@ -191,7 +191,7 @@ class PsychoPanel extends HTMLElement {
     const f = this.groups(area), n = this.hass.areas[area].name.toLowerCase();
     for (const k of ['lights', 'switches', 'fans', 'media']) f[k] = f[k].filter(i => !this.side(i));
     f.media = f.media.filter((i, k, L) => L.findIndex(j => this.name(j, area).trim().toLowerCase() === this.name(i, area).trim().toLowerCase()) === k);
-    const appl = f.switches.filter(i => APPL.some(a => a[0].test(this.name(i))));
+    const appl = [...f.switches.filter(i => APPL.some(a => a[0].test(this.name(i)))), ...f.vacuums];
     const rest = f.switches.filter(i => !appl.includes(i));
     const temp = this.roomTemp(f.temps);
     // secondo termometro (altro dispositivo): solo come proposta iniziale, si cambia da "Stanze, icone e sensori"
@@ -254,7 +254,7 @@ class PsychoPanel extends HTMLElement {
     const m = {};
     for (const i of Object.keys(this.hass.states)) {
       const d = dom(i);
-      if (!['light','switch','climate','sensor','binary_sensor','fan','media_player','camera'].includes(d) || !this.usable(i)) continue;
+      if (!['light','switch','climate','sensor','binary_sensor','fan','media_player','camera','vacuum'].includes(d) || !this.usable(i)) continue;
       if (d === 'sensor' && !['temperature','humidity'].includes(this.dc(i))) continue;
       if (d === 'binary_sensor' && !OPEN_CLASSES.includes(this.dc(i))) continue;
       m[i] = this.areaOf(i) || '';
@@ -366,7 +366,7 @@ class PsychoPanel extends HTMLElement {
         T:has(r.temp) ? r.temp : null, U:has(r.hum) ? r.hum : null, T2:has(r.temp2) ? r.temp2 : null, U2:has(r.hum2) ? r.hum2 : null, CL:has(r.climate) ? r.climate : null, LIGHTS:lights,
         OPEN:L(r.openings).map(i => [i, nm(i), this.dc(i) === 'door' || this.dc(i) === 'garage_door' ? 'd' : 'w']),
         FANS:L(r.fans).map(i => [i, nm(i)]),
-        AP:L(r.appliances).map(i => ({sw:i, n:nm(i), k:(c.ik || {})[i] || (APPL.find(x => x[0].test(this.name(i))) || [0, 'ciabatta'])[1], pw:this.power(i)})),
+        AP:L(r.appliances).map(i => ({sw:i, n:nm(i), k:(c.ik || {})[i] || (dom(i) === 'vacuum' ? 'robot' : (APPL.find(x => x[0].test(this.name(i))) || [0, 'ciabatta'])[1]), pw:dom(i) === 'vacuum' ? null : this.power(i)})),
         MEDIA:L(r.media).filter((i, k, all) => this.hass.states[i].state !== 'unavailable' || !all.some(j => j !== i && this.hass.states[j].state !== 'unavailable' && nm(j).trim().toLowerCase() === nm(i).trim().toLowerCase())).map(i => [i, this.kind(i), nm(i)]), MORE:L(r.more), icons:L(r.icons), hide:r.hide || []};
     });
     const cams = L2 => (L2 || []).filter(has).map(i => {
@@ -538,7 +538,7 @@ class PsychoPanel extends HTMLElement {
         const other = f.all.filter(i => !main.has(i) && !EXTRA_DOM.includes(dom(i)));
         const chosen = [...new Set([...r.lights, ...r.switches, ...r.appliances, ...r.fans, ...r.media, ...r.more])];
         body = `<small class="count">Stanza ${this.ri + 1} di ${rooms.length}</small>`
-          + group('Luci', f.lights, 'lights') + group('Interruttori delle luci', f.switches, 'switches') + group('Elettrodomestici', f.switches, 'appliances')
+          + group('Luci', f.lights, 'lights') + group('Interruttori delle luci', f.switches, 'switches') + group('Elettrodomestici', [...f.switches, ...f.vacuums], 'appliances')
           + pick('Termostato', 'climate', f.climates) + pick('Temperatura', 'temp', f.temps) + pick('Umidità', 'hum', f.hums) + (f.temps.length > 1 ? pick('Seconda temperatura', 'temp2', f.temps) + pick('Seconda umidità', 'hum2', f.hums) : '')
           + group('Porte e finestre', f.openings, 'openings') + group('Ventilatori', f.fans, 'fans') + group('TV, Alexa e audio', f.media, 'media')
           + group('Altre entità della stanza', other, 'more') + group('Icone in più sulla card', chosen, 'icons')

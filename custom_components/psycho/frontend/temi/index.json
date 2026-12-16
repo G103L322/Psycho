@@ -1,9 +1,9 @@
 {
- "v": 3,
+ "v": 4,
  "temi": [
   {
    "id": "clay",
-   "label": "Argilla Soft",
+   "label": "Argilla",
    "css": "argilla.css",
    "stile": false,
    "pal": [
@@ -14,11 +14,28 @@
      "#FDEFE6",
      0
     ]
-   ]
+   ],
+   "look": {
+    "pal": "clay",
+    "sty": "bubble",
+    "fo": "round",
+    "ri": "tinta",
+    "bt": "pil",
+    "de": "ampia",
+    "di": "gri",
+    "sl": "sott",
+    "nv": "card",
+    "gr": "mor",
+    "te": "img",
+    "ca": "auto",
+    "ic": "3d",
+    "wm": "no",
+    "rl": "clay"
+   }
   },
   {
    "id": "aurora",
-   "label": "Aurora Vetro",
+   "label": "Aurora",
    "css": "aurora.css",
    "stile": false,
    "pal": [
@@ -29,7 +46,24 @@
      "#14122B",
      1
     ]
-   ]
+   ],
+   "look": {
+    "pal": "aurora",
+    "sty": "fluvy",
+    "fo": "round",
+    "ri": "tinta",
+    "bt": "pil",
+    "de": "ampia",
+    "di": "gri",
+    "sl": "sott",
+    "nv": "card",
+    "gr": "mor",
+    "te": "img",
+    "ca": "auto",
+    "ic": "3d",
+    "wm": "no",
+    "rl": "glass"
+   }
   },
   {
    "id": "bento-chiaro",
@@ -109,7 +143,7 @@
   },
   {
    "id": "lampo",
-   "label": "Lampo Netto",
+   "label": "Lampo",
    "css": "lampo.css",
    "stile": false,
    "pal": [
@@ -120,7 +154,23 @@
      "#FFEFE4",
      0
     ]
-   ]
+   ],
+   "look": {
+    "pal": "lampo",
+    "sty": "mushroom",
+    "fo": "crisp",
+    "ri": "pieno",
+    "bt": "net",
+    "de": "com",
+    "di": "comp",
+    "sl": "sott",
+    "nv": "sott",
+    "gr": "seg",
+    "te": "img",
+    "ca": "inter",
+    "ic": "3d",
+    "wm": "no"
+   }
   },
   {
    "id": "menta-capsula",
@@ -143,7 +193,7 @@
   },
   {
    "id": "robot-dark",
-   "label": "Robot Scuro",
+   "label": "Robot",
    "css": "robot.css",
    "stile": false,
    "pal": [
@@ -154,7 +204,23 @@
      "#1B1C1E",
      1
     ]
-   ]
+   ],
+   "look": {
+    "pal": "robot-dark",
+    "sty": "casa",
+    "fo": "round",
+    "ri": "pieno",
+    "bt": "pil",
+    "de": "com",
+    "di": "gri",
+    "sl": "alto",
+    "nv": "card",
+    "gr": "seg",
+    "te": "img",
+    "ca": "auto",
+    "ic": "3d",
+    "wm": "no"
+   }
   },
   {
    "id": "salvia-eco",
@@ -216,7 +282,7 @@
   },
   {
    "id": "tokyo-night",
-   "label": "Notte Neon",
+   "label": "Neon",
    "css": "tokyo.css",
    "stile": false,
    "pal": [
@@ -227,7 +293,23 @@
      "#1A1B26",
      1
     ]
-   ]
+   ],
+   "look": {
+    "pal": "tokyo-night",
+    "sty": "bubble",
+    "fo": "round",
+    "ri": "pieno",
+    "bt": "pil",
+    "de": "com",
+    "di": "gri",
+    "sl": "alto",
+    "nv": "card",
+    "gr": "seg",
+    "te": "img",
+    "ca": "auto",
+    "ic": "3d",
+    "wm": "no"
+   }
   },
   {
    "id": "utility-scuro",

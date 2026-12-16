@@ -41,7 +41,7 @@ Every look now brings its own icon pack: neon for the night looks, wood for the 
 
 **1. Pick a look.** *Look and personalisation* → choose a look. The icons switch to the matching pack by themselves.
 
-**2. Want a different pack?** *Look and personalisation* → **Icon set**. Choose one of 17 packs (Original 3D, Light green, Cartoon, Colourful cartoon, Vivid cartoon, Pastel, Dark and gold, Natural, Glass, Blueprint, Neumorphic, Neon, Cream, Wood, Watercolour, Bricks, Black and white), or **Follow the theme** to go back to the automatic choice.
+**2. Want a different pack?** *Look and personalisation* → **Icon set**. Choose one of 18 packs (**New Eco**, the default for Forest and Night, then Original 3D, Light green, Cartoon, Colourful cartoon, Vivid cartoon, Pastel, Dark and gold, Natural, Glass, Blueprint, Neumorphic, Neon, Cream, Wood, Watercolour, Bricks, Black and white), or **Follow the theme** to go back to the automatic choice.
 
 **3. Change one icon.** Tap the four-arrows button, then **right-click** an icon and choose **Change icon…**. Pick the pack on top, then the picture. The icon is replaced and a short *Icon changed* message confirms it. It stays after you close and reopen the dashboard.
 
@@ -136,13 +136,23 @@ Assign your entities to areas first: the wizard starts from them.
 
 <p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-ffdd00?style=for-the-badge" alt="Buy me a coffee"></a></p>
 
-## ⚡ New in 0.5.12
+## ⚡ New in 0.6.0
 
-- **Much lighter to open:** the pictures are now in their own file, so the page itself went from 7.8 MB to 1.7 MB.
-- **Less work for your phone:** the glow around the sun and moon no longer redraws the page all the time.
-- **Clear update notice:** if an update needs a restart, Psycho now says so instead of asking you to reload.
+- **New Eco icons, now the default for Forest and Night:** 177 hand-picked icons for rooms, appliances, lights, sensors, bins, meters and more. Pick any of them from **Change icon…** → **New Eco**.
 
-<p align="center"><img src="media/screens/restart-notice.png" width="300" alt="Restart notice"></p>
+<p align="center"><img src="media/screens/new-icons.png" width="250" alt="The New Eco icons"> <img src="media/screens/icons-gallery.png" width="250" alt="New Eco in the icon gallery"></p>
+
+- **Robot vacuum support:** a robot vacuum in a room now shows up as an appliance card. Tap the power button to start it or send it back to its base. On the base (docked or charging) you see the robot sitting on it; while it cleans you see the empty base and the robot beside it, gently turning.
+
+<p align="center"><img src="media/screens/robot-states.png" width="300" alt="Robot on its base, then cleaning"></p>
+
+- **Washing machine and dryer that move:** when they are running, coloured clothes turn inside the porthole.
+
+<p align="center"><img src="media/screens/washer-running.png" width="300" alt="Washing machine running"></p>
+
+- **Badges match the cards:** the open-window and Alexa badges use the same icons you see inside the cards.
+- **Batteries look like batteries:** a phone that is charging shows a bolt and rising bubbles.
+- **Looks aligned with Casa Eco:** Clay, Aurora, Lampo, Robot and Neon now carry their full settings (layout, fonts, icons), like in Casa Eco.
 
 ## 🌿 Got a plant cabinet?
 
@@ -158,6 +168,7 @@ This is a test version. If something is unclear or does not work, open an [issue
 - [OpenMoji](https://openmoji.org), CC BY-SA 4.0
 - [Noto Emoji](https://github.com/googlefonts/noto-emoji), Google
 - [Lucide](https://lucide.dev), ISC
+- New Eco set: illustrations generated with an AI image tool and edited by the author
 - [Tabler Icons](https://tabler.io/icons), MIT
 - [Phosphor](https://phosphoricons.com), MIT
 - [Material Symbols](https://github.com/google/material-design-icons), Apache 2.0

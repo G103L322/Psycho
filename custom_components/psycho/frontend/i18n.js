@@ -1,6 +1,135 @@
 // Lingue di Psycho: le scritte sono in italiano nel codice, qui c'è la versione en / fr / de.
 // {} = parte variabile (numero, ora, nome). Una riga: italiano~inglese~francese~tedesco
 const DICT = `
+Vasca~Bathtub~Baignoire~Badewanne
+Soffione doccia~Shower head~Pommeau de douche~Duschkopf
+Panca ingresso~Hall bench~Banc d'entrée~Flurbank
+Scarpiera~Shoe rack~Meuble à chaussures~Schuhschrank
+Serra~Greenhouse~Serre~Gewächshaus
+Vino (Cantina)~Wine (cellar)~Vin (cave)~Wein (Keller)
+Scatola~Box~Boîte~Kiste
+Orsetto~Teddy bear~Ourson~Teddybär
+Lettino~Cot~Lit bébé~Gitterbett
+Finestre, porte, esterno~Windows, doors, outdoors~Fenêtres, portes, extérieur~Fenster, Türen, draußen
+Finestra da tetto~Roof window~Fenêtre de toit~Dachfenster
+Armadio chiuso~Wardrobe closed~Armoire fermée~Schrank geschlossen
+Armadio aperto~Wardrobe open~Armoire ouverte~Schrank offen
+Porta chiusa~Door closed~Porte fermée~Tür geschlossen
+Porta aperta~Door open~Porte ouverte~Tür offen
+Buca lettere chiusa~Mailbox closed~Boîte aux lettres fermée~Briefkasten geschlossen
+Buca lettere aperta~Mailbox open~Boîte aux lettres ouverte~Briefkasten offen
+Cancello~Gate~Portail~Tor
+Tenda da sole~Awning~Store banne~Markise
+Piscina~Pool~Piscine~Pool
+Idromassaggio~Hot tub~Jacuzzi~Whirlpool
+Frigorifero verde~Fridge (green)~Réfrigérateur vert~Kühlschrank grün
+Congelatore~Freezer~Congélateur~Gefrierschrank
+Cantinetta vino~Wine cooler~Cave à vin~Weinkühlschrank
+Induzione con pentola~Induction hob with pot~Induction avec casserole~Induktion mit Topf
+Piano cottura vetro~Glass hob~Plaque en verre~Glaskochfeld
+Robot da cucina~Food processor~Robot de cuisine~Küchenmaschine
+Cappa~Cooker hood~Hotte~Dunstabzug
+Stufetta a olio~Oil heater~Radiateur à bain d'huile~Ölradiator
+Stufa a pellet~Pellet stove~Poêle à granulés~Pelletofen
+Camino~Fireplace~Cheminée~Kamin
+Scaldasalviette~Towel warmer~Sèche-serviettes~Handtuchheizkörper
+Caldaia~Boiler~Chaudière~Heizkessel
+Pompa di calore~Heat pump~Pompe à chaleur~Wärmepumpe
+Unità esterna~Outdoor unit~Unité extérieure~Außengerät
+Deumidificatore~Dehumidifier~Déshumidificateur~Luftentfeuchter
+Filtro aria~Air filter~Filtre à air~Luftfilter
+Ventilatore a stelo~Pedestal fan~Ventilateur sur pied~Standventilator
+Ventilatore da tavolo~Desk fan~Ventilateur de table~Tischventilator
+Bilancia~Scale~Balance~Waage
+Spazzolino~Toothbrush~Brosse à dents~Zahnbürste
+Dosatore acqua~Water dispenser~Distributeur d'eau~Wasserspender
+Robot e pulizia~Robot and cleaning~Robot et nettoyage~Roboter und Reinigung
+Base robot (vuota)~Robot base (empty)~Base du robot (vide)~Roboterstation (leer)
+Robot sulla base~Robot on its base~Robot sur sa base~Roboter in der Station
+Scopa elettrica~Stick vacuum~Aspirateur balai~Staubsauger
+Faretto~Spotlight~Spot~Spot
+Sospensione~Pendant light~Suspension~Pendelleuchte
+Interruttore 3 tasti~3-button switch~Interrupteur 3 touches~Schalter 3-fach
+Presa smart~Smart plug~Prise connectée~Smart-Steckdose
+Meteo e clima~Weather and climate~Météo et climat~Wetter und Klima
+Sole e nuvole~Sun and clouds~Soleil et nuages~Sonne und Wolken
+Pioggia~Rain~Pluie~Regen
+Neve~Snow~Neige~Schnee
+Fiamma~Flame~Flamme~Flamme
+Termostato tondo~Round thermostat~Thermostat rond~Runder Thermostat
+Stazione meteo~Weather station~Station météo~Wetterstation
+Pluviometro~Rain gauge~Pluviomètre~Regenmesser
+Sicurezza e sensori~Security and sensors~Sécurité et capteurs~Sicherheit und Sensoren
+Rilevatore fumo~Smoke detector~Détecteur de fumée~Rauchmelder
+Rilevatore CO~CO detector~Détecteur de CO~CO-Melder
+Telecamera interna~Indoor camera~Caméra intérieure~Innenkamera
+Telecamera esterna~Outdoor camera~Caméra extérieure~Außenkamera
+Telecamera dome~Dome camera~Caméra dôme~Dome-Kamera
+Serratura~Lock~Serrure~Schloss
+Serratura su legno~Lock on wood~Serrure sur bois~Schloss auf Holz
+Sensore porta/finestra~Door/window sensor~Capteur porte/fenêtre~Tür-/Fenstersensor
+Sensore tondo~Round sensor~Capteur rond~Runder Sensor
+Sensore disco~Disc sensor~Capteur disque~Scheibensensor
+Tastiera allarme~Alarm keypad~Clavier d'alarme~Alarmtastatur
+Sirena~Siren~Sirène~Sirene
+Tag NFC~NFC tag~Badge NFC~NFC-Tag
+Valvola~Valve~Vanne~Ventil
+Estintore~Fire extinguisher~Extincteur~Feuerlöscher
+Pronto soccorso~First aid~Premiers secours~Erste Hilfe
+Energia e consumi~Energy and usage~Énergie et consommation~Energie und Verbrauch
+Contatore corrente~Electricity meter~Compteur électrique~Stromzähler
+Contatore gas~Gas meter~Compteur de gaz~Gaszähler
+Contatore acqua~Water meter~Compteur d'eau~Wasserzähler
+Quadro elettrico~Fuse box~Tableau électrique~Sicherungskasten
+Caricatore USB~USB charger~Chargeur USB~USB-Ladegerät
+Wallbox auto~Car wallbox~Wallbox voiture~Wallbox Auto
+Batteria accumulo~Storage battery~Batterie de stockage~Speicherbatterie
+Batteria piena~Battery full~Batterie pleine~Batterie voll
+Batteria scarica~Battery low~Batterie faible~Batterie schwach
+Audio, video e sistema~Audio, video and system~Audio, vidéo et système~Audio, Video und System
+Hub con schermo~Hub with screen~Hub avec écran~Hub mit Display
+Schermo smart~Smart display~Écran intelligent~Smart Display
+TV con mobile~TV with cabinet~TV avec meuble~TV mit Möbel
+Disco esterno~External drive~Disque externe~Externe Festplatte
+Giradischi~Turntable~Platine vinyle~Plattenspieler
+Ventola PC~PC fan~Ventilateur PC~PC-Lüfter
+Presenza~Presence~Présence~Anwesenheit
+Tavolozza~Palette~Palette~Palette
+Giardino e altro~Garden and more~Jardin et autres~Garten und mehr
+Irrigatore~Sprinkler~Arroseur~Sprinkler
+Rubinetto timer~Tap timer~Programmateur d'arrosage~Bewässerungsuhr
+Tagliaerba~Lawn mower~Tondeuse~Rasenmäher
+Monopattino~Scooter~Trottinette~Roller
+Bidone~Bin~Poubelle~Mülltonne
+Bidone giallo~Yellow bin~Poubelle jaune~Gelbe Tonne
+Bidone marrone~Brown bin~Poubelle marron~Braune Tonne
+Bidone blu~Blue bin~Poubelle bleue~Blaue Tonne
+Bidone nero~Black bin~Poubelle noire~Schwarze Tonne
+Bidone verde~Green bin~Poubelle verte~Grüne Tonne
+Cuccia~Pet bed~Niche~Hundehütte
+Distributore cibo animali~Pet feeder~Distributeur de croquettes~Futterautomat
+Lettiera~Litter box~Litière~Katzenklo
+Lampadina (2)~Light bulb (2)~Ampoule (2)~Glühbirne (2)
+Eco nuovo~New Eco~Nouvel Éco~Neues Eco
+in pulizia~cleaning~en nettoyage~reinigt
+torna alla base~returning to base~retourne à la base~fährt zur Station
+in carica~charging~en charge~lädt
+fermo~idle~à l'arrêt~steht
+errore~error~erreur~Fehler
+Soggiorno (2)~Living room (2)~Séjour (2)~Wohnzimmer (2)
+Cucina (2)~Kitchen (2)~Cuisine (2)~Küche (2)
+Camera (2)~Bedroom (2)~Chambre (2)~Schlafzimmer (2)
+Cameretta (2)~Kids' room (2)~Chambre d'enfant (2)~Kinderzimmer (2)
+Doccia (2)~Shower (2)~Douche (2)~Dusche (2)
+Palestra (2)~Gym (2)~Salle de sport (2)~Fitnessraum (2)
+Ingresso (2)~Entrance (2)~Entrée (2)~Eingang (2)
+Ripostiglio (2)~Storage (2)~Débarras (2)~Abstellraum (2)
+Scarpiera (2)~Shoe rack (2)~Meuble à chaussures (2)~Schuhschrank (2)
+Porta (2)~Door (2)~Porte (2)~Tür (2)
+Scopa elettrica (2)~Stick vacuum (2)~Aspirateur balai (2)~Staubsauger (2)
+Presa smart (2)~Smart plug (2)~Prise connectée (2)~Smart-Steckdose (2)
+Tavolozza (2)~Palette (2)~Palette (2)~Palette (2)
+Doccia (Bagnetto)~Shower (utility room)~Douche (buanderie)~Dusche (Hauswirtschaftsraum)
 Controlla le entità e assegna quelle senza stanza ({})~Check entities and assign those without a room ({})~Vérifier les entités et attribuer celles sans pièce ({})~Entitäten prüfen und solche ohne Raum zuweisen ({})
 {} entità senza stanza~{} entities without a room~{} entités sans pièce~{} Entitäten ohne Raum
 Di solito non servono sulle card: interruttori di rete, cloud, telecamere, Alexa.~Usually not needed on cards: network, cloud, camera and Alexa switches.~En général inutiles sur les cartes : interrupteurs réseau, cloud, caméras, Alexa.~Auf Karten meist unnötig: Netzwerk-, Cloud-, Kamera- und Alexa-Schalter.
@@ -349,6 +478,7 @@ Bosco~Forest~Forêt~Wald
 Lino~Linen~Lin~Leinen
 Nebbia~Mist~Brume~Nebel
 Argilla~Clay~Argile~Ton
+Lampo~Bolt~Éclair~Blitz
 Brace~Ember~Braise~Glut
 Salvia~Sage~Sauge~Salbei
 Pesca~Peach~Pêche~Pfirsich

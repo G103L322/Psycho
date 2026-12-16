@@ -13,11 +13,11 @@ add('binary_sensor.finestra_balcone','on',{friendly_name:'Finestra balcone',devi
 add('light.abat_jour','off',{friendly_name:'Abat-jour',supported_color_modes:['brightness']});add('sensor.camera_temperatura','18.9',{device_class:'temperature',friendly_name:'Temperatura'});add('sensor.camera_umidita','55',{device_class:'humidity',friendly_name:'Umidità'});
 add('climate.camera','heat',{friendly_name:'Termostato',current_temperature:18.9,temperature:18,hvac_action:'idle',hvac_modes:['heat','off']});
 add('light.specchio','off',{friendly_name:'Specchio',supported_color_modes:['onoff']});add('sensor.bagno_temperatura','22.1',{device_class:'temperature',friendly_name:'Temperatura'});add('sensor.bagno_umidita','61',{device_class:'humidity',friendly_name:'Umidità'});
-add('switch.lavatrice_casa','on',{friendly_name:'Lavatrice'});add('sensor.lavatrice_watt','430',{unit_of_measurement:'W'});
+add('switch.lavatrice_casa','on',{friendly_name:'Lavatrice'});add('sensor.lavatrice_watt','430',{unit_of_measurement:'W'});add('vacuum.robot','docked',{friendly_name:'Robot'});add('sensor.telefono_battery_level','46',{device_class:'battery',unit_of_measurement:'%',friendly_name:'Telefono'});add('sensor.telefono_battery_state','charging',{friendly_name:'Telefono stato batteria'});
 add('media_player.alexa_soggiorno','playing',{volume_level:.35,supported_features:21437,media_title:'Radio'});add('weather.forecast_home','cloudy',{temperature:7,humidity:74});
 add('media_player.tv','playing',{friendly_name:'TV',supported_features:21437});add('media_player.alexa_soggiorno','idle',{volume_level:.3});add('scene.cinema','x',{friendly_name:'Cinema'});add('cover.tenda','closed',{friendly_name:'Tenda'});add('switch.ventilatore_x','off',{friendly_name:'Ventilatore'});add('camera.ingresso','idle',{friendly_name:'Ingresso'});add('binary_sensor.ingresso_movimento','off');add('sensor.telefono_batteria','18',{device_class:'battery',unit_of_measurement:'%',friendly_name:'Telefono batteria'});
 const A={},E={};
-for(const [k,n,ids] of [['salotto','Salotto','light.lampada_salotto light.piantana switch.faretti sensor.salotto_temperatura sensor.salotto_umidita climate.salotto binary_sensor.finestra_balcone media_player.alexa_soggiorno media_player.tv'],
+for(const [k,n,ids] of [['salotto','Salotto','light.lampada_salotto light.piantana switch.faretti sensor.salotto_temperatura sensor.salotto_umidita climate.salotto binary_sensor.finestra_balcone media_player.alexa_soggiorno media_player.tv vacuum.robot'],
 ['camera','Camera','light.abat_jour sensor.camera_temperatura sensor.camera_umidita climate.camera'],
 ['bagno','Bagno','light.specchio sensor.bagno_temperatura sensor.bagno_umidita switch.lavatrice_casa']]){A[k]={area_id:k,name:n};for(const id of ids.split(' '))E[id]={entity_id:id,area_id:k}}
 for(const id in S)E[id]=E[id]||{entity_id:id,area_id:null};
@@ -26,7 +26,7 @@ S['media_player.alexa_soggiorno'].attributes.friendly_name='Alexa';
 
 let saved=null;try{saved=JSON.parse(localStorage.getItem('psycho-demo'))}catch(e){}
 if(location.search.includes('guida'))saved=null;
-const q=new URLSearchParams(location.search);
+const q=new URLSearchParams(location.search);if(q.get('robot'))S['vacuum.robot'].state=q.get('robot');
 const ha=document.querySelector('home-assistant');
 const upd=(id,fn)=>{const o=S[id];if(!o)return;const n=JSON.parse(JSON.stringify(o));fn(n);n.last_updated=new Date(Date.now()+Math.random()).toISOString();S[id]=n};
 ha.hass={states:S,user:{name:'Anna',is_admin:true},entities:E,devices:{},areas:A,callService:async(d,s,x)=>{[].concat(x.entity_id||[]).forEach(e=>upd(e,n=>{
