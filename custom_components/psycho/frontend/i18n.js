@@ -493,6 +493,10 @@ Caffè~Coffee~Café~Kaffee
 Vampiro~Vampire~Vampire~Vampir
 Fiordo~Fjord~Fjord~Fjord
 Fiordo Neve~Snow fjord~Fjord enneigé~Schneefjord
+Passa allo scuro~Switch to dark~Passer au sombre~Zum dunklen Modus
+Passa al chiaro~Switch to light~Passer au clair~Zum hellen Modus
+Chiaro/scuro~Light/dark~Clair/sombre~Hell/Dunkel
+Notte lino~Linen night~Nuit de lin~Leinennacht
 Neon Notte~Neon night~Néon nuit~Neon Nacht
 Neon Giorno~Neon day~Néon jour~Neon Tag
 Retrò Scuro~Retro dark~Rétro sombre~Retro dunkel

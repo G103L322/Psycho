@@ -136,6 +136,23 @@ Assign your entities to areas first: the wizard starts from them.
 
 <p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-ffdd00?style=for-the-badge" alt="Buy me a coffee"></a></p>
 
+## ⚡ New in 0.7.0
+
+- **Light and dark with one tap:** the new round button next to *Look and personalisation* switches between your light look and a dark one. You can also just tap the **sun or the moon** in the header photo. Psycho remembers your light look and goes back to it.
+
+<p align="center"><img src="media/screens/toggle-light.png" width="250" alt="Light home with the new button"> <img src="media/screens/dark-home.png" width="250" alt="The same home in dark mode"></p>
+
+- **A new dark look, *Linen night*:** warm, soft dark colours (not black), with readable text in every pop-up. The header title stays readable even on a bright daytime photo, and the header photo fades smoothly into the page.
+
+<p align="center"><img src="media/screens/dark-day.png" width="250" alt="Dark mode in the daytime"> <img src="media/screens/dark-room.png" width="250" alt="Room pop-up in dark mode"></p>
+
+- **Tap the sun or moon:** same switch, right in the photo.
+
+<p align="center"><img src="media/screens/toggle-tap.png" width="250" alt="After tapping the moon in the header"></p>
+
+- **Fixes in dark mode:** socket strips with readable labels, readable active buttons and chips, and clearer "offline" labels.
+- **Adapts to your screen:** one column on a phone, two on a tablet, three in a browser, and you can change everything in *Look and personalisation*.
+
 ## ⚡ New in 0.6.0
 
 - **New Eco icons, now the default for Forest and Night:** 177 hand-picked icons for rooms, appliances, lights, sensors, bins, meters and more. Pick any of them from **Change icon…** → **New Eco**.

@@ -1,3 +1,3 @@
 DOMAIN = "psycho"
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 URL_BASE = "/psycho_files"
