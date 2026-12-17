@@ -136,7 +136,7 @@ Assign your entities to areas first: the wizard starts from them.
 
 <p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-ffdd00?style=for-the-badge" alt="Buy me a coffee"></a></p>
 
-## ⚡ New in 0.7.0
+## ⚡ New in 0.7.1 (and 0.7.0)
 
 - **Light and dark with one tap:** the new round button next to *Look and personalisation* switches between your light look and a dark one. You can also just tap the **sun or the moon** in the header photo. Psycho remembers your light look and goes back to it.
 
