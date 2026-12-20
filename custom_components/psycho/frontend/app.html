@@ -1108,7 +1108,14 @@ addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[dat
  const [k,v]=t.dataset.psv.split(':'),o=PSYV.get();
  if(k==='view')o.view=v;else if(k==='n')o.n=+v;else if(k==='room')o.room=t.dataset.psv.slice(5);else{const i=o[k].indexOf(v);i<0?o[k].push(v):o[k].splice(i,1)}
  PSYV.set(o);PSYV.body();if(typeof draw==='function')draw()},true);
-</script><style>body[data-col=brut] .card:not(.on) .sl{background:#1111111f!important}html body .shot:not(.icon) .st h1{color:#fff!important;text-shadow:0 1px 8px #000b,0 0 2px #0008!important}html body .shot:not(.icon) .st small{color:#fff!important;opacity:1!important;text-shadow:0 1px 6px #000c,0 0 2px #0008!important}@keyframes atmP{50%{opacity:.86}}.psyAtm>svg{animation:atmP 6s ease-in-out infinite;will-change:opacity}</style></head><body><div id="a"></div><script src="images.js?v=3d5c3b44"></script><script>
+</script><style>body[data-col=brut] .card:not(.on) .sl{background:#1111111f!important}html body .shot:not(.icon) .st h1{color:#fff!important;text-shadow:0 1px 8px #000b,0 0 2px #0008!important}html body .shot:not(.icon) .st small{color:#fff!important;opacity:1!important;text-shadow:0 1px 6px #000c,0 0 2px #0008!important}@keyframes atmP{50%{opacity:.86}}.psyAtm>svg{animation:atmP 6s ease-in-out infinite;will-change:opacity}</style><style id="psy-mns">/* the row of 8 round cells at the top must not pile up in the raised looks: space between cells, smaller radius and shadows */
+html body .mns{flex-wrap:nowrap!important;gap:0!important;column-gap:0!important;row-gap:0!important;padding-left:0!important;padding-right:0!important}
+html body .mns>.mo{flex:1 1 0!important;width:auto!important;min-width:0!important;margin:0 3px!important}
+html body[data-a-rl="neu"] .mns>.mo,html body[data-a-rl="clay"] .mns>.mo,html body[data-a-rl="glass"] .mns>.mo{border-radius:16px!important}
+html body[data-a-rl="neu"] .mns>.mo{box-shadow:3px 3px 7px color-mix(in srgb,var(--bg) 55%,#000),-3px -3px 7px color-mix(in srgb,var(--bg) 88%,#fff)!important}
+html body[data-a-rl="clay"] .mns>.mo{box-shadow:3px 4px 8px color-mix(in srgb,var(--bg) 62%,#000),inset -2px -3px 6px color-mix(in srgb,var(--card) 80%,#000),inset 2px 3px 6px color-mix(in srgb,var(--card) 78%,#fff)!important}
+</style>
+</head><body><div id="a"></div><script src="images.js?v=3d5c3b44"></script><script>
 const PS=(()=>{try{return parent.PSYCHO||null}catch(e){return null}})();
 // Lingue di Psycho: le scritte sono in italiano nel codice, qui c'è la versione en / fr / de.
 // {} = parte variabile (numero, ora, nome). Una riga: italiano~inglese~francese~tedesco
