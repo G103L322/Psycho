@@ -1771,6 +1771,11 @@ Ripristina tutto~Reset everything~Tout réinitialiser~Alles zurücksetzen
 Ripristina~Reset~Réinitialiser~Zurücksetzen
 Sicuro?~Sure?~Sûr ?~Sicher?
 In funzione~Running~En marche~In Betrieb
+in funzione~running~en marche~in Betrieb
+niente in funzione~nothing running~rien en marche~nichts in Betrieb
+1 dispositivo~1 device~1 appareil~1 Gerät
+{} dispositivi~{} devices~{} appareils~{} Geräte
+Nessun elettrodomestico in funzione.~No appliance running.~Aucun appareil en marche.~Kein Gerät in Betrieb.
 piante esotiche~exotic plants~plantes exotiques~exotische Pflanzen
 luci accese~lights on~lumières allumées~Lichter an
 luci spente~lights off~lumières éteintes~Lichter aus
@@ -2984,7 +2989,16 @@ function heroAtm(){let H=null;try{H=parent.document.querySelector('home-assistan
   for(const k in S){if(k.startsWith('light.')&&S[k].state==='on'){lit=true;break}}}catch(e){}
  return {night,lit}}
 const HERO4=ED.HERO4;
-async function heroVariant(url,night,lit){return HERO4[(night?'n':'d')+(lit?'l':'a')]}
+async function heroVariant(url,night,lit){
+ // foto di casa predefinita: le 4 immagini pronte. Foto dell'utente: di giorno resta com'è, di notte si scurisce (più calda se ci sono luci accese)
+ if(!url||url===I.chalet)return HERO4[(night?'n':'d')+(lit?'l':'a')];
+ if(!night)return url;
+ const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
+ const w=Math.min(1000,img.naturalWidth||1000),h=Math.round(w*(img.naturalHeight||1)/(img.naturalWidth||1)),c=document.createElement('canvas');c.width=w;c.height=h;
+ const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+ x.globalCompositeOperation='multiply';x.fillStyle=lit?'#6b6f94':'#3c4a78';x.fillRect(0,0,w,h);
+ x.globalCompositeOperation='source-over';x.fillStyle=lit?'rgba(255,184,92,.16)':'rgba(6,12,38,.22)';x.fillRect(0,0,w,h);
+ return c.toDataURL('image/jpeg',.82)}
 function placeAtm(hr,at){const R=hr.getBoundingClientRect(),W=R.width,H=R.height;if(!W||!H)return;const pk=Math.round(W)+'x'+Math.round(H)+':'+hr.querySelectorAll('*').length;if(at.dataset.pk===pk)return;at.dataset.pk=pk;
  const bl=[];hr.querySelectorAll('*').forEach(e=>{if(e===at||at.contains(e)||e.closest('.psyAtm'))return;const r=e.getBoundingClientRect();if(r.width<4||r.height<4||r.width>W*.5||r.height>H*.6)return;const t=e.tagName,leaf=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());const bg=getComputedStyle(e).backgroundColor;const vis=bg&&bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent';if(leaf||vis||t==='IMG'||t==='svg'||t==='BUTTON')bl.push(r)});
  const S=38,c=[];for(const top of [6,14,24,36]){for(let p=6;p<=94;p+=2){const x=W*p/100-S/2;if(x<4||x+S>W-4)continue;c.push([top,x,Math.abs(p-76)])}}
@@ -3446,11 +3460,12 @@ const nLux=()=>Object.values(ROOMS).flatMap(r=>r.LIGHTS).filter(l=>st(l[0]).stat
 
 
 const Q=k=>window.QI()[k];
-function top(){const nv=nOpen(),nb=nLow(),l=nLux(),z=hot().length,f=nFan(),R=Object.values(ROOMS),has=k=>R.some(r=>r[k]&&r[k].length);
- const B=[has('LIGHTS')&&['luci','lamp',l,l===1?'luce':'luci',l>0],R.some(r=>r.CL)&&['zone','rad',z,z===1?'zona':'zone',z>0],has('FANS')&&['fan','fan',f,f===1?'acceso':'accesi',f>0],has('OPEN')&&['varchi','finestra',nv,nv===1?'aperto':'aperti',nv>0],CFG.batteries!==false&&batIds().length&&['batt','batt',nb,nb===1?'scarica':'scariche',nb>0],CAMS.length&&['cam','cam',nMot()?nMot():CAMS.length,nMot()?'movimento':'camere',nMot()>0]].filter(Boolean);
- return '<div class="mns">'+B.map(([p,k,v,t,a])=>'<button class="mo'+(a?' act '+p:'')+'" data-go="x:'+p+'"><span class="mi"><img src="'+(k==='cam'?I.cam3:k==='finestra'?art(nv?'finestra_aperta':'finestra_chiusa'):Q(k))+'" alt=""></span><b>'+v+'</b><small>'+t+'</small></button>').join('')+'</div>'}
+const psyRunList=()=>{const on=e=>st(e).state==='on';return Object.values(ROOMS).flatMap(r=>r.AP).filter(a=>(isVac(a.sw)?VACRUN.includes(st(a.sw).state):on(a.sw))&&(!a.pw||watt(a.pw)>5))};
+ function top(){const nv=nOpen(),nb=nLow(),l=nLux(),z=hot().length,f=nFan(),rn=psyRunList().length,R=Object.values(ROOMS),has=k=>R.some(r=>r[k]&&r[k].length);
+ const B=[has('LIGHTS')&&['luci','lamp',l,l===1?'luce':'luci',l>0],R.some(r=>r.CL)&&['zone','rad',z,z===1?'zona':'zone',z>0],has('FANS')&&['fan','fan',f,f===1?'acceso':'accesi',f>0],has('AP')&&['fun','fun',rn,'in funzione',rn>0],has('OPEN')&&['varchi','finestra',nv,nv===1?'aperto':'aperti',nv>0],CFG.batteries!==false&&batIds().length&&['batt','batt',nb,nb===1?'scarica':'scariche',nb>0],CAMS.length&&['cam','cam',nMot()?nMot():CAMS.length,nMot()?'movimento':'camere',nMot()>0]].filter(Boolean);
+ return '<div class="mns">'+B.map(([p,k,v,t,a])=>'<button class="mo'+(a?' act '+p:'')+'" data-go="x:'+p+'"><span class="mi"><img src="'+(k==='cam'?I.cam3:k==='fun'?art('lavatrice'):k==='finestra'?art(nv?'finestra_aperta':'finestra_chiusa'):Q(k))+'" alt=""></span><b>'+v+'</b><small>'+t+'</small></button>').join('')+'</div>'}
 const cyc=()=>'';
-const head2=(t,sub,k)=>`<div class="gh"><img class="ri" src="${k==='cam'?I.cam3:k==='finestra'?art('finestra_chiusa'):Q(k)}" alt="" style="width:56px;height:60px;object-fit:contain"><span><h1>${t}</h1><small>${sub}</small></span></div>`;
+const head2=(t,sub,k)=>`<div class="gh"><img class="ri" src="${k==='cam'?I.cam3:k==='fun'?art('lavatrice'):k==='finestra'?art('finestra_chiusa'):Q(k)}" alt="" style="width:56px;height:60px;object-fit:contain"><span><h1>${t}</h1><small>${sub}</small></span></div>`;
 const lcard=([e,n,k])=>{if(dial===e)return `<div class="wide">${dialHTML(e)}</div>`;const s=st(e),lit=s.state==='on',na=s.state==='unavailable',d=e.startsWith('light.')&&dim(e),p=drag&&drag.e===e?drag.p:(lit?pct(e):0);
  return `<div class="card lg${lit?' on':''}" style="--p:${lit?(d?p:100):0}%"><div class="lt">${pic(k,e)}${d?`<button class="more" data-sga="dial:${e}" aria-label="altro">⋮</button>`:''}<button class="pw${lit?' on':''}" data-sga="tg:${e}" aria-label="${n}">${pow}</button></div><b>${n}</b><small>${na?'non disponibile':lit?(d?p+'%':'accesa'):'spenta'}</small>${d?`<div class="sl" data-sgs="${e}" style="--p:${p}"><i></i></div>`:''}</div>`};
 
@@ -3610,7 +3625,8 @@ function sheet(id){const p=id.slice(2);
  const R=Object.values(ROOMS),sec=(t,L)=>L.length?'<div class="xh">'+t+'</div><div class="lgr">'+L.map(lcard).join('')+'</div>':'';
  if(p==='luci'){const n=nLux(),A=R.flatMap(r=>r.LIGHTS);LIGHTS=A;
   return head2('Luci',n===0?'nessuna accesa':n===1?'1 accesa':n+' accese','lamp')+'<div class="pad cp"><button class="all" data-sga="luxoff">Spegni tutte le luci</button>'+sec('Luci',A.filter(l=>l[0].startsWith('light.')))+sec('Interruttori',A.filter(l=>!l[0].startsWith('light.')))+'</div>'}
- if(p==='fan'){const L=R.flatMap(r=>r.FANS),n=nFan();return head2('Ventilatori',n===1?'1 acceso':n+' accesi','fan')+'<div class="pad cp">'+L.map(fanCard).join('')+'</div>'}
+ if(p==='fun'){const L=psyRunList(),n=L.length;return head2('In funzione',n===0?'niente in funzione':n===1?'1 dispositivo':n+' dispositivi','fun')+'<div class="pad cp">'+(n?'<div class="apg">'+L.map((a,i)=>apCard(a,n%2===1&&i===n-1)).join('')+'</div>':'<div class="card" style="padding:16px">Nessun elettrodomestico in funzione.</div>')+'</div>'}
+  if(p==='fan'){const L=R.flatMap(r=>r.FANS),n=nFan();return head2('Ventilatori',n===1?'1 acceso':n+' accesi','fan')+'<div class="pad cp">'+L.map(fanCard).join('')+'</div>'}
  if(p==='zone'){const H=hot(),g=gasDay(),pr=price(),sl=slot(),tot=g?Object.values(g.d).reduce((a,v)=>a+(+v||0),0):null,Z=rooms().filter(r=>ROOMS[r[5]].CL);
   return head2('Riscaldamento',H.length===0?'nessuna valvola scalda':H.length===1?'1 zona scalda':H.length+' zone scaldano','rad')+`<div class="pad cp">
 <button class="all" data-go="x:week">Orari e temperature della settimana</button>

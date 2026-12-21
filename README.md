@@ -136,6 +136,17 @@ Assign your entities to areas first: the wizard starts from them.
 
 <p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-ffdd00?style=for-the-badge" alt="Buy me a coffee"></a></p>
 
+## ⚡ New in 0.7.3
+
+- **Your own header photo now stays:** a photo you picked used to be saved but then replaced on the home page by the default chalet. Now your photo is shown, kept as it is in the daytime, and darkened at night (warmer when lights are on). You can also change it from *Rooms, icons and sensors*, and it is saved as soon as you choose it.
+
+<p align="center"><img src="media/screens/photo-field.png" width="250" alt="Header photo field in Rooms, icons and sensors"></p>
+<p align="center"><img src="media/screens/photo-day-night.png" width="750" alt="Own photo: day, night, after reload"></p>
+
+- **New "Running" cell:** the top row now has a cell with the number of appliances running (washing machine, dryer, dishwasher…). Tap it to see which ones.
+
+<p align="center"><img src="media/screens/chip-running.png" width="250" alt="The new Running cell"> <img src="media/screens/page-running.png" width="250" alt="The Running page"></p>
+
 ## ⚡ New in 0.7.2 (and 0.7.1, 0.7.0)
 
 - **Top row no longer piles up:** in the raised looks (Neumorphism, Clay, Glass) the round cells at the top (lights, zone, open, low, cameras…) used to touch and overlap each other. They now have a little space between them and softer shadows.

@@ -1,6 +1,6 @@
-const VERSION = '0.7.2';
+const VERSION = '0.7.3';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.7.2';
+import {psychoI18n} from './i18n.js?v=0.7.3';
 const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante'],['Esterno','Esterno / giardino']];
@@ -400,7 +400,7 @@ class PsychoPanel extends HTMLElement {
     if (a === 'hide') flip(this.onRooms[this.ri].hide, v);
     if (a === 'cam') flip(d.cams, v);
     if (a === 'batt') d.batteries = !d.batteries;
-    if (a === 'nophoto') d.photo = '';
+    if (a === 'nophoto') { d.photo = ''; this.savePhoto(''); }
     if (a === 'redo') d.rooms = Object.keys(this.hass.areas).map(x => this.newRoom(x));
     if (a === 'pick') this.news.items[+v].on = !this.news.items[+v].on;
     if (a === 'showold') this.news.old = true;
@@ -426,14 +426,23 @@ class PsychoPanel extends HTMLElement {
   }
   photo(file) {
     if (!file) return;
-    const img = new Image(), url = URL.createObjectURL(file);
+    const img = new Image(), url = URL.createObjectURL(file), draft = this.draft;
     img.onload = () => {
       const w = Math.min(1200, img.width), c = document.createElement('canvas');
       c.width = w; c.height = Math.round(img.height * w / img.width);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      this.draft.photo = c.toDataURL('image/jpeg', .82); URL.revokeObjectURL(url); this.render();
+      draft.photo = c.toDataURL('image/jpeg', .82); URL.revokeObjectURL(url);
+      this.savePhoto(draft.photo); this.render();
     };
+    img.onerror = () => { URL.revokeObjectURL(url); alert('Non riesco a leggere questa immagine.'); };
     img.src = url;
+  }
+  // a configurazione già fatta la foto si salva subito: se la pagina si ricarica dopo la scelta del file non va persa
+  async savePhoto(v) {
+    if (!this.cfg?.done || this.hass.user?.is_admin === false) return;
+    const c = {...this.cfg, photo:v};
+    try { await this.hass.callWS({type:'psycho/save', config:c}); this.cfg = c; }
+    catch (e) { console.error('psycho', e); }
   }
   async finish() {
     const cfg = {...this.draft, version:2, rev:3, done:true, known:this.areaMap()};
@@ -472,7 +481,7 @@ class PsychoPanel extends HTMLElement {
   }
   openIcons() {
     const c = this.cfg;
-    this.draft = {rooms:JSON.parse(JSON.stringify(c.rooms)), weather:c.weather || '', air:c.air || '', out_temp:c.out_temp || '', out_hum:c.out_hum || '', in_temp:c.in_temp || '', in_hum:c.in_hum || ''};
+    this.draft = {rooms:JSON.parse(JSON.stringify(c.rooms)), photo:c.photo || '', weather:c.weather || '', air:c.air || '', out_temp:c.out_temp || '', out_hum:c.out_hum || '', in_temp:c.in_temp || '', in_hum:c.in_hum || ''};
     this.view = 'icons';
   }
   homePickers(d) {
@@ -487,7 +496,7 @@ class PsychoPanel extends HTMLElement {
         <button class="arrow" data-a="up" data-v="${i}">▲</button><button class="arrow" data-a="down" data-v="${i}">▼</button>${this.sw(r.on, 'room-on', i)}</div>${r.on ? this.artPick(r, i) : ''}</div>` : '').join('');
     return `<div class="wiz"><div class="top">${this._narrow ? '<button class="ib" data-a="menu" aria-label="Menu">☰</button>' : ''}<div class="dots"></div><button class="ib" data-a="cancel" aria-label="Chiudi">✕</button></div>
       <h1>Stanze, icone e sensori</h1><p class="help">Scegli cosa si vede in alto, quali stanze mostrare, in che ordine e con quale icona.</p>
-      <div class="body"><h2>Sulla foto in alto</h2>${this.homePickers(d)}<button class="chip redo" data-a="chkopen">Controlla le entità e assegna quelle senza stanza</button><h2>Stanze</h2>${rooms}</div>
+      <div class="body"><h2>Sulla foto in alto</h2><label class="f">Foto in alto (facoltativa)<input type="file" accept="image/*" data-photo></label>${d.photo ? `<div class="prev" style="background-image:url(${d.photo})"><button data-a="nophoto">Togli</button></div>` : ''}${this.homePickers(d)}<button class="chip redo" data-a="chkopen">Controlla le entità e assegna quelle senza stanza</button><h2>Stanze</h2>${rooms}</div>
       <div class="foot"><button class="back" data-a="cancel">Annulla</button><button class="main" data-a="saveicons">Salva</button></div></div>`;
   }
   async saveIcons() {
