@@ -496,6 +496,8 @@ Fiordo Neve~Snow fjord~Fjord enneigé~Schneefjord
 Passa allo scuro~Switch to dark~Passer au sombre~Zum dunklen Modus
 Passa al chiaro~Switch to light~Passer au clair~Zum hellen Modus
 Chiaro/scuro~Light/dark~Clair/sombre~Hell/Dunkel
+Ottone notte~Brass night~Laiton nuit~Messing Nacht
+Ottone~Brass~Laiton~Messing
 Notte lino~Linen night~Nuit de lin~Leinennacht
 Neon Notte~Neon night~Néon nuit~Neon Nacht
 Neon Giorno~Neon day~Néon jour~Neon Tag
@@ -691,6 +693,9 @@ con luci accese~with lights on~avec lumières allumées~mit Licht an
 1 finestra aperta~1 window open~1 fenêtre ouverte~1 Fenster offen
 {} finestre aperte~{} windows open~{} fenêtres ouvertes~{} Fenster offen
 finestre aperte~windows open~fenêtres ouvertes~Fenster offen
+accesa dalle~on since~allumé depuis~an seit
+{} valvole scaldano~{} valves heating~{} vannes chauffent~{} Ventile heizen
+temperatura~temperature~température~Temperatur
 accesa dalle {}~on since {}~allumé depuis {}~an seit {}
 accesa da~on for~allumé depuis~an seit
 accesa da {}~on for {}~allumé depuis {}~an seit {}

@@ -18,7 +18,7 @@ One card per room with temperature, humidity, lights, windows and devices. Tap i
 
 <p align="center"><img src="media/rooms.gif" width="320" alt="Room pop-up"></p>
 
-## 🎨 28 ready-made looks, then make them yours
+## 🎨 30 ready-made looks, then make them yours
 
 One tap changes everything. Then adjust shape, fill, buttons, layout, sliders, charts, fonts, icon sets, card relief (clay, neumorphism, glass, brutal, tonal), motion and accent colour, with a preview before applying.
 
@@ -41,7 +41,7 @@ Every look now brings its own icon pack: neon for the night looks, wood for the 
 
 **1. Pick a look.** *Look and personalisation* → choose a look. The icons switch to the matching pack by themselves.
 
-**2. Want a different pack?** *Look and personalisation* → **Icon set**. Choose one of 18 packs (**New Eco**, the default for Forest and Night, then Original 3D, Light green, Cartoon, Colourful cartoon, Vivid cartoon, Pastel, Dark and gold, Natural, Glass, Blueprint, Neumorphic, Neon, Cream, Wood, Watercolour, Bricks, Black and white), or **Follow the theme** to go back to the automatic choice.
+**2. Want a different pack?** *Look and personalisation* → **Icon set**. Choose one of 18 packs (**New Eco**, the default for Brass, Forest and Night, then Original 3D, Light green, Cartoon, Colourful cartoon, Vivid cartoon, Pastel, Dark and gold, Natural, Glass, Blueprint, Neumorphic, Neon, Cream, Wood, Watercolour, Bricks, Black and white), or **Follow the theme** to go back to the automatic choice.
 
 **3. Change one icon.** Tap the four-arrows button, then **right-click** an icon and choose **Change icon…**. Pick the pack on top, then the picture. The icon is replaced and a short *Icon changed* message confirms it. It stays after you close and reopen the dashboard.
 
@@ -136,6 +136,33 @@ Assign your entities to areas first: the wizard starts from them.
 
 <p align="center"><a href="https://paypal.me/fedethole"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-ffdd00?style=for-the-badge" alt="Buy me a coffee"></a></p>
 
+## ⚡ New in 0.8.0
+
+- **A new default look, *Brass*:** warm cream, brass and amber instead of green. Rooms with a light on glow amber.
+
+<p align="center"><img src="media/screens/home.png" width="250" alt="Brass, home"> <img src="media/screens/room.png" width="250" alt="Brass, room pop-up"> <img src="media/screens/lights.png" width="250" alt="Brass, lights"></p>
+
+- **And its dark side, *Brass night*:** tap the moon button, or the sun in the header photo, to switch.
+
+<p align="center"><img src="media/screens/brass-night.png" width="250" alt="Brass night, home"> <img src="media/screens/brass-night-room.png" width="250" alt="Brass night, room pop-up"></p>
+
+- **94 new realistic 3D icons:** rooms, appliances, lights, windows, sensors, bins and more, made for Psycho. No halos and no baked shadows, so they look clean on both light and dark cards.
+
+<p align="center"><img src="media/screens/brass-icons.png" width="760" alt="The new icons on light and dark cards"></p>
+
+- **On a tablet or in a browser too:**
+
+<p align="center"><img src="media/screens/brass-desktop.png" width="380" alt="Brass in a browser"> <img src="media/screens/brass-night-desktop.png" width="380" alt="Brass night in a browser"></p>
+
+- **Smoother page:** when a value changes, only that value is updated. Before, the whole page was rebuilt every time.
+- **Right icon at first setup, in every language:** dishwashers no longer get the washing machine picture, and rooms such as *Kids room*, *Entrance*, *Laundry* or *Cellar* get their own icon instead of the sofa. German and French names are recognised too.
+
+<p align="center"><img src="media/screens/brass-kitchen.png" width="250" alt="Kitchen with its appliances"> <img src="media/screens/brass-running.png" width="250" alt="Running page"></p>
+
+- **Missing translations:** a few labels that stayed in Italian are now translated.
+
+**Already using Psycho?** The look you chose stays. If you never chose one, you will see Brass: to go back, open *Look and personalisation* and pick **Forest**. Dishwasher pictures fix themselves; room icons stay as you set them, and you can change them in *Rooms, icons and sensors*.
+
 ## ⚡ New in 0.7.3
 
 - **Your own header photo now stays:** a photo you picked used to be saved but then replaced on the home page by the default chalet. Now your photo is shown, kept as it is in the daytime, and darkened at night (warmer when lights are on). You can also change it from *Rooms, icons and sensors*, and it is saved as soon as you choose it.
@@ -196,6 +223,7 @@ This is a test version. If something is unclear or does not work, open an [issue
 
 ## Icon credits
 
+- **Brass** icons: 3D renders made for Psycho
 - [Twemoji](https://github.com/jdecked/twemoji), CC BY 4.0
 - [OpenMoji](https://openmoji.org), CC BY-SA 4.0
 - [Noto Emoji](https://github.com/googlefonts/noto-emoji), Google
